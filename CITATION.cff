@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Martingales in self-similar growth-fragmentations and their connections with random planar maps: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/growth-fragmentation-martingales
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - growth-fragmentation
+  - self-similar Markov processes
+  - martingales
+  - random planar maps
+  - peeling process
+abstract: >-
+  Lean 4 formalization of "Martingales in self-similar growth-fragmentations and
+  their connections with random planar maps" by Jean Bertoin, Timothy Budd,
+  Nicolas Curien and Igor Kortchemski (Probab. Theory Related Fields 172 (2018),
+  no. 3). All 24 numbered results of the paper are stated and proved, with 14
+  companion statements and the corrections that the report records, and without
+  assuming any result cited by the paper. The main results are the many-to-one
+  formula and the temporal martingales of self-similar growth-fragmentations,
+  the intrinsic area, the spinal decompositions, the characterization of their
+  cumulant functions, and the scaling limits of peeling explorations and of
+  slicings at heights of Boltzmann planar maps with large faces. The proofs use
+  only the axioms propext, Classical.choice and Quot.sound. Produced with AI
+  assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: "Martingales in self-similar growth-fragmentations and their connections with random planar maps"
+    authors:
+      - family-names: Bertoin
+        given-names: Jean
+      - family-names: Budd
+        given-names: Timothy
+      - family-names: Curien
+        given-names: Nicolas
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: Probability Theory and Related Fields
+    volume: 172
+    issue: "3"
+    year: 2018
+    start: 663
+    end: 724
+    doi: 10.1007/s00440-017-0818-5
+    url: https://doi.org/10.1007/s00440-017-0818-5

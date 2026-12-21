@@ -1,0 +1,69 @@
+name: Lean build and axiom check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+          tool-cache: false
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          build: 'true'
+          use-mathlib-cache: 'true'
+          test: 'false'
+          lint: 'false'
+      - name: Build the Solutions
+        run: lake build Solution.A Solution.B Solution.C Solution.D Solution.E Solution.F
+      - name: Elaborate the Challenges (their sorries are deliberate holes)
+        run: lake build Challenge.A Challenge.B Challenge.C Challenge.D Challenge.E Challenge.F
+      - name: Check the axioms of the 38 theorems
+        run: |
+          set -euo pipefail
+          names="
+            existsCellDriving existsShift existsAreaMeasure lemma2_1 proposition2_2 lemma2_3 lemma3_2
+            theorem3_3 lemma3_4 corollary3_5 lemma3_6 theorem3_7 existsTiltedLaw existsMarkedDriver
+            existsAreaTiltedLaw existsEntranceLaw proposition4_1 theorem4_2 lemma4_3 corollary4_4
+            corollary4_5 proposition4_6 theorem4_7 theorem5_1 existsStableProcess proposition5_2
+            weightClassNondegenerate explicitWeightInClass existsInfiniteBoltzmann
+            existsExhaustiveAlgorithm existsPositiveStable existsKappaThetaCell proposition6_1
+            proposition6_3 proposition6_4 proposition6_6 corollary6_7 theorem6_8
+            "
+          {
+            echo 'import GrowthFragmentationMartingales'
+            for n in $names; do echo "#print axioms GrowthFragmentationMartingales.$n"; done
+          } > "$RUNNER_TEMP/Axioms.lean"
+          lake env lean "$RUNNER_TEMP/Axioms.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          python3 -I - "$RUNNER_TEMP/axioms.log" 38 <<'PY'
+          import re
+          import sys
+
+          text = open(sys.argv[1], encoding="utf-8").read()
+          expected = int(sys.argv[2])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
+          found += [(n, "") for n in re.findall(r"'([^']+)' does not depend on any axioms", text)]
+          bad = [n for n, axs in found if not {a.strip() for a in axs.split(",") if a.strip()} <= allowed]
+          if bad or len(found) != expected:
+              sys.exit(f"axiom check failed: {len(found)} of {expected} declarations reported; outside {sorted(allowed)}: {bad}")
+          print(f"{expected} declarations use only {sorted(allowed)}")
+          PY
+
+# This workflow builds and checks axioms; it is not a Comparator run or a Palomar preflight.

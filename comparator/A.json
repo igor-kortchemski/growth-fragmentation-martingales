@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge.A",
+  "solution_module": "Solution.A",
+  "theorem_names": [
+    "GrowthFragmentationMartingales.existsCellDriving",
+    "GrowthFragmentationMartingales.existsShift",
+    "GrowthFragmentationMartingales.existsAreaMeasure",
+    "GrowthFragmentationMartingales.theorem3_3",
+    "GrowthFragmentationMartingales.corollary3_5",
+    "GrowthFragmentationMartingales.theorem3_7"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge.E",
+  "solution_module": "Solution.E",
+  "theorem_names": [
+    "GrowthFragmentationMartingales.existsCellDriving",
+    "GrowthFragmentationMartingales.existsPositiveStable",
+    "GrowthFragmentationMartingales.existsKappaThetaCell",
+    "GrowthFragmentationMartingales.corollary6_7"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

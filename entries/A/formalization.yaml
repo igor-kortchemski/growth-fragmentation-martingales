@@ -1,0 +1,236 @@
+# Metadata of the formalization, schema v0.4. Palomar entry A of six (comparator/A.json).
+version: "v0.4"
+project:
+  name: "Martingales in self-similar growth-fragmentations and their connections with random planar maps"
+  description: >-
+    Lean 4 formalization of "Martingales in self-similar growth-fragmentations
+    and their connections with random planar maps" by Jean Bertoin, Timothy
+    Budd, Nicolas Curien and Igor Kortchemski (Probab. Theory Related Fields 172
+    (2018), no. 3), which proves all 24 numbered results of the paper,
+    self-contained, with 14 companion statements. This entry, A of six, compares
+    Theorem 3.3, Corollary 3.5 and Theorem 3.7, with three companion statements.
+    Setting: characteristics (sigma^2, b, Lambda, k) of a possibly killed Levy
+    process, with Lambda{0} = 0, the integral of min(1, y^2) finite and the
+    integral over y > 1 of e^{ry} Lambda(dy) finite for some r > 0;
+    Psi(q) = -k + sigma^2 q^2/2 + b q + integral of (e^{qy} - 1 + q(1 - e^y)
+    1{y <= 1}) Lambda(dy) (the cut-off convention of the paper's footnote) and
+    kappa(q) = Psi(q) + integral over y < 0 of (1 - e^y)^q Lambda(dy), with values
+    in (-infinity, infinity]. The cell process with characteristics (Psi, alpha),
+    alpha real, started from x > 0, is the Lamperti transform of the Levy
+    process; the growth-fragmentation is built from a cell system with
+    independent drivers indexed by the Ulam tree, and every statement holds for
+    every such cell system on every probability space. Standing assumption:
+    Lambda charges (-infinity, 0), and omega+ > 0 is a root of kappa with kappa
+    finite near omega+ and kappa'(omega+) > 0. Cramer's hypothesis: 0 < omega- <
+    omega+, kappa(omega-) = 0, kappa finite on [omega-, omega+] and a finite right
+    derivative at omega-. Theorem 3.3 (many-to-one): for characteristics c' with
+    Psi'(q) = kappa(q + omega+) for q >= 0, every x > 0, t >= 0 and measurable
+    f >= 0, the expected sum of f(X_i(t)) over the cells alive at time t equals
+    E[(x/Y+(t))^{omega+} f(Y+(t)); Y+(t) alive], Y+ the cell process with
+    characteristics (Psi', alpha) started from x. Corollary 3.5: with M+-(t) the
+    sum of X_i(t)^{omega+-} and the natural filtration of the population, for
+    every x > 0: if alpha <= 0, M+ is a martingale; if alpha > 0, M+ is a
+    supermartingale and E_x M+(t) tends to 0; under Cramer's hypothesis, M- is a
+    martingale if alpha >= 0 and a supermartingale if alpha < 0. Under Cramer's
+    hypothesis, if alpha < 0 and every Levy process with exponent
+    kappa(omega- + .) is non-lattice, there is C > 0 such that, for every x > 0,
+    E_x M-(t) / (x^{omega+} t^{(omega+ - omega-)/alpha}) tends to C as t tends to
+    infinity; if alpha > 0 and every Levy process with exponent kappa(omega+ + .)
+    is non-lattice, there is C' > 0 such that, for every x > 0,
+    E_x M+(t) / (x^{omega-} t^{-(omega+ - omega-)/alpha}) tends to C'. Theorem
+    3.7: under Cramer's hypothesis, for x > 0 and every random measure A on the
+    leaves of the Ulam tree that is almost surely an intrinsic area measure (the
+    A-mass of the leaves descending from u is the limit as n tends to infinity of
+    the sum of X_v(0)^{omega-} over the descendants v of u at generation n): (i)
+    for every t >= 0, the conditional expectation of the terminal value M-(inf)
+    of the intrinsic martingale (the limit of the sums of X_u(0)^{omega-} over the
+    generations) given the enriched filtration at time t is A(leaves born at or
+    before t) + M-(t); (ii) if alpha >= 0, A(leaves born at a finite time) = 0
+    almost surely, sup over t of E[M-(t)^p] is finite for 0 < p < omega+/omega-,
+    and M-(t) tends to M-(inf) almost surely. Companion statements: cell systems
+    exist for all characteristics (existsCellDriving); if kappa(omega) = 0 with
+    omega > 0 and kappa is finite on [omega, omega + r] for some r > 0,
+    characteristics with exponent kappa(omega + .) exist (existsShift); under
+    Cramer's hypothesis every cell system carries a measurable intrinsic area
+    measure (existsAreaMeasure).
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J80, 60G44, 60G18, 60G51, 05C80]
+sources:
+  - title: "Martingales in self-similar growth-fragmentations and their connections with random planar maps"
+    authors: [Jean Bertoin, Timothy Budd, Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1605.00581v2
+    type: paper
+    location: https://arxiv.org/abs/1605.00581v2
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Probab. Theory Related Fields 172 (2018), no. 3, 663-724,
+      doi:10.1007/s00440-017-0818-5, with the same numbering. Igor Kortchemski,
+      a coauthor of the paper, made the formalization; the other three
+      coauthors did not take part in it. The paper is not redistributed in this
+      repository and is not covered by the code license.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/planar-maps-growth-fragmentations
+    relationship: builds-on
+    note: >-
+      Lake dependency, commit 4f3afcd89238acb211458ae574dea8ad35a3b747: the
+      formalization of arXiv:1507.02265, whose growth-fragmentations and peeling
+      this paper builds on; peeling of planar maps, convergence in law on the
+      Skorokhod space, tools for cell systems. The Challenges do not use it.
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      Lake dependency (package bgw), v1.1.0, commit
+      099711584b85c3fbd80ed0601fe9f370fe074f5f: Levy, compound Poisson and stable
+      processes, renewal theory, the Skorokhod space, random walks and trees.
+      The Challenges do not use it.
+  - id: https://github.com/igor-kortchemski/self-similar-markov-chains
+    relationship: builds-on
+    note: >-
+      Lake dependency, commit c9b713cd69849bb387cb3d0ffbec9bbb42d782de: the
+      invariance principle for self-similar Markov chains, used for Proposition
+      6.6. The Challenges do not use it.
+  - id: https://github.com/igor-kortchemski/percolation-looptrees
+    relationship: builds-on
+    note: >-
+      Lake dependency, commit 02f94cff7f342caefcb407fb1f0c53bcdf042eb8: facts on
+      planar submaps, used for Proposition 6.3. The Challenges do not use it.
+  - id: https://github.com/igor-kortchemski/random-stable-looptrees
+    relationship: builds-on
+    note: >-
+      Dependency of the dependencies above, commit
+      2a463e3e244c8fd31676d6b6dbb7047bdf497ab2. The Challenges do not use it.
+status:
+  scope: >-
+    The repository proves 38 theorems: all 24 numbered results of the paper
+    (Lemma 2.1, Proposition 2.2, Lemma 2.3, Lemma 3.2, Theorem 3.3, Lemma 3.4,
+    Corollary 3.5, Lemma 3.6, Theorem 3.7, Proposition 4.1, Theorem 4.2, Lemma
+    4.3, Corollaries 4.4 and 4.5, Proposition 4.6, Theorem 4.7, Theorem 5.1,
+    Proposition 5.2, Propositions 6.1, 6.3, 6.4 and 6.6, Corollary 6.7, Theorem
+    6.8) and 14 companion statements, with no cited result assumed. This entry
+    compares six of them, listed in comparator/A.json and restated in
+    Challenge/A.lean with Mathlib imports only: Theorem 3.3, Corollary 3.5 and
+    Theorem 3.7, and the companion statements existsCellDriving, existsShift and
+    existsAreaMeasure. Corollary 3.5 is in corrected form (non-lattice spines in
+    the tail equivalents) and Cramer's hypothesis requires omega- > 0. The other
+    results are compared in entries B to F or proved in the repository only. The
+    remarks of the paper are not formalized.
+  # The sorries of the Challenges are deliberate and are not counted here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: GrowthFragmentationMartingales.theorem3_3
+      file: GrowthFragmentationMartingales/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/A.json
+    - declaration: GrowthFragmentationMartingales.corollary3_5
+      file: GrowthFragmentationMartingales/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/A.json
+    - declaration: GrowthFragmentationMartingales.theorem3_7
+      file: GrowthFragmentationMartingales/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/A.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus, Claude Sonnet, GPT-6.2 Sol, GPT-6.3 Astra, Gemini Carbon High, Kimi]
+      framework: Claude Code and OpenAI Codex
+      tool_setup: >-
+        Lean 4.35.0 and Mathlib v4.35.0. Claude Code ran Claude Opus and Sonnet as
+        coordinator, workers and auditors; OpenAI Codex ran GPT-6.2 Sol for
+        proofs and GPT-6.3 Astra for proof routes and statement reviews; Kimi
+        (Moonshot AI) models wrote a few routine proofs; Gemini Carbon High
+        (Google) made blind statement reviews. Lean's Comparator, leanchecker
+        and NanoDa check the Challenges against the Solutions.
+      cost:
+        wall_time: three days, 19 to 21 December 2026
+        spend_usd: subscription-based
+        hardware: local workstations for the Lean builds; models through their vendors' services
+      prompting_notes: >-
+        Formalize every numbered result of the paper, self-contained, preserving
+        hypotheses, quantifiers and boundary cases; when a printed statement is
+        faulty, state the corrected form and record the departure.
+  spend_usd: subscription-based
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    As FORMALIZATION_REPORT.md records. Corrections in this entry: the tail
+    equivalents of Corollary 3.5(ii) assume that the Levy process with exponent
+    kappa(omega- + .), resp. kappa(omega+ + .), is non-lattice (a lattice example
+    recorded by the reviews has no such equivalent), and the constants do not
+    depend on x; Cramer's hypothesis requires omega- > 0, which affects
+    Corollary 3.5(ii), Theorem 3.7 and existsAreaMeasure. The martingale and
+    supermartingale assertions of Corollary 3.5 keep the printed hypotheses.
+    Conventions: Psi in the cut-off convention of the paper's footnote, with a
+    positive exponential moment only; laws fixed by quantifying over every
+    probability space carrying the drivers; the L1 convergence of Corollary
+    3.5(i) stated as the convergence of the means of the nonnegative M+. The
+    repository has ten corrections in all, in other entries: Lemma 3.4(ii),
+    Theorems 4.2 and 4.7, Lemma 4.3, Theorem 5.1, Proposition 5.2, Proposition
+    6.4, the weight sequences of Section 6 and the speed of Theorem 6.8.
+review:
+  status: self-assessed
+  notes: >-
+    The statements were audited against the paper by Claude Sonnet auditors and
+    reviewed blind and separately by GPT-6.3 Astra and Gemini Carbon High; a
+    statement was approved provisionally when both approved the same version,
+    before proof work on it (one companion, existsShift, was proved while its
+    second review was pending, which then approved it). Igor Kortchemski
+    ratified the approvals on 20 December 2026, and the decisions on corrected
+    readings P1-P14 the same day (P1-P13 proposed by GPT-6.3 Astra, P14 by the
+    coordinating agent). The kernel checks every proof; no human line-by-line
+    review of the proofs is claimed. Checks of this entry: the local Comparator,
+    leanchecker and NanoDa run of comparator/A.json passed on 21 December 2026, on
+    the Lean sources of the first public commit.
+alignment:
+  namespace: GrowthFragmentationMartingales
+  statements:
+    - source: 'Section 2.2, cell systems'
+      lean: GrowthFragmentationMartingales.existsCellDriving
+      module: GrowthFragmentationMartingales.Statements.Sections23
+      status: proved
+      note: 'Cell systems exist for all characteristics; added; compared'
+    - source: 'Lemma 2.1, shifted characteristics'
+      lean: GrowthFragmentationMartingales.existsShift
+      module: GrowthFragmentationMartingales.Statements.Sections23
+      status: proved
+      note: 'Characteristics with exponent kappa(omega + .) exist; added; compared'
+    - source: 'Section 2.3, intrinsic area measure'
+      lean: GrowthFragmentationMartingales.existsAreaMeasure
+      module: GrowthFragmentationMartingales.Statements.Sections23
+      status: proved
+      note: 'A measurable intrinsic area measure exists; added; compared'
+    - source: 'Theorem 3.3'
+      lean: GrowthFragmentationMartingales.theorem3_3
+      module: GrowthFragmentationMartingales.Statements.Sections23
+      status: proved
+      note: 'Many-to-one formula; compared'
+    - source: 'Corollary 3.5'
+      lean: GrowthFragmentationMartingales.corollary3_5
+      module: GrowthFragmentationMartingales.Statements.Sections23
+      status: proved
+      note: 'Temporal martingales; non-lattice spines added to the tail equivalents (corrected); compared'
+    - source: 'Theorem 3.7'
+      lean: GrowthFragmentationMartingales.theorem3_7
+      module: GrowthFragmentationMartingales.Statements.Sections23
+      status: proved
+      note: 'Intrinsic area and terminal value of M-, with omega- > 0; compared'
+acknowledgements: >-
+  Lean, Mathlib, random-trees-lean, percolation-looptrees,
+  self-similar-markov-chains, planar-maps-growth-fragmentations and
+  random-stable-looptrees.

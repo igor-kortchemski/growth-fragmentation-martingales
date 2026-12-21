@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge.F",
+  "solution_module": "Solution.F",
+  "theorem_names": [
+    "GrowthFragmentationMartingales.existsCellDriving",
+    "GrowthFragmentationMartingales.existsKappaThetaCell",
+    "GrowthFragmentationMartingales.existsTiltedLaw",
+    "GrowthFragmentationMartingales.existsAreaMeasure",
+    "GrowthFragmentationMartingales.existsAreaTiltedLaw",
+    "GrowthFragmentationMartingales.weightClassNondegenerate",
+    "GrowthFragmentationMartingales.explicitWeightInClass",
+    "GrowthFragmentationMartingales.existsInfiniteBoltzmann",
+    "GrowthFragmentationMartingales.theorem6_8"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
