@@ -28,7 +28,7 @@ are in the namespace `GrowthFragmentationMartingales`. Notation is that of the p
 Each statement is a proposition `Name : Prop` in a module `GrowthFragmentationMartingales.Statements.*`
 (`Sections23`, `Section4`, `Section5` or `Section6`), and the theorem `name : Name`, with a
 lowercase initial, is in `GrowthFragmentationMartingales/Results.lean`. All 38 are proved.
-"Entries" lists the Palomar entries whose Challenge, `Challenge/X.lean`, states the result;
+"Entries" lists the Palomar entries whose Challenge, `GrowthFragmentationMartingalesChallenge/X.lean`, states the result;
 C1–C10 refer to the [corrections](#corrections-to-the-paper).
 
 | Paper | Lean | Module | Entries | Statement |
@@ -331,7 +331,8 @@ compares 6 declarations, B 11, C 5, D 9, E 4 and F 9, listed in `comparator/A.js
   `propext`, `Classical.choice` and `Quot.sound`.
 - **Local Comparator:** `scripts/local_compare.py`, run for each configuration, also replays the
   Solution in `leanchecker` and NanoDa. On 21 December 2026, on the
-  Lean sources of the first public commit, statements and reachable constants match and only
+  Lean sources of the first public commit (the next commit only renames the Challenge and Solution
+  modules, whose contents are unchanged), statements and reachable constants match and only
   permitted axioms are used, for all six entries; both kernel replays accept the Solution for
   entries A to E. For entry F the local `leanchecker` replay needed more than 40 GB of memory and
   did not finish; its kernel replay is left to Palomar's preflight.

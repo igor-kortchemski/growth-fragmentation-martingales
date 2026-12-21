@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge.F",
-  "solution_module": "Solution.F",
+  "challenge_module": "GrowthFragmentationMartingalesChallenge.F",
+  "solution_module": "GrowthFragmentationMartingalesSolution.F",
   "theorem_names": [
     "GrowthFragmentationMartingales.existsCellDriving",
     "GrowthFragmentationMartingales.existsKappaThetaCell",

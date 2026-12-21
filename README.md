@@ -82,8 +82,8 @@ of Proposition 5.2, and, for Corollary 6.7, the volume limit and the dependence 
 $\mathcal M^-(\infty)$ on $\kappa$ alone. See the
 [report](FORMALIZATION_REPORT.md#proofs-and-their-relation-to-the-paper).
 
-**Compared statements.** Six Challenges, [Challenge/A.lean](Challenge/A.lean) to
-[Challenge/F.lean](Challenge/F.lean), restate the compared results with Mathlib alone, including
+**Compared statements.** Six Challenges, [GrowthFragmentationMartingalesChallenge/A.lean](GrowthFragmentationMartingalesChallenge/A.lean) to
+[GrowthFragmentationMartingalesChallenge/F.lean](GrowthFragmentationMartingalesChallenge/F.lean), restate the compared results with Mathlib alone, including
 every definition they use, with the companion statements that each one needs. A local run of the
 check of Lean's Comparator has compared each Challenge with its Solution, on
 21 December 2026, on the Lean sources of the first public commit. For every entry, the
@@ -96,8 +96,8 @@ Not formalized: the remarks of the paper.
 
 ## Where to start
 
-- [Challenge/](Challenge): the six Challenges, with all their definitions, importing only Mathlib.
-  Their `sorry`s are deliberate, since these files only state. [Solution/](Solution) exports the
+- [GrowthFragmentationMartingalesChallenge/](GrowthFragmentationMartingalesChallenge): the six Challenges, with all their definitions, importing only Mathlib.
+  Their `sorry`s are deliberate, since these files only state. [GrowthFragmentationMartingalesSolution/](GrowthFragmentationMartingalesSolution) exports the
   proved declarations, and [comparator/](comparator) lists the compared names of each entry.
 - [Defs/](GrowthFragmentationMartingales/Defs): characteristics and cumulants, cell systems and
   populations, spines, planar maps and peeling.
@@ -123,7 +123,7 @@ git clone https://github.com/igor-kortchemski/growth-fragmentation-martingales.g
 cd growth-fragmentation-martingales
 lake exe cache get
 lake build
-lake build Challenge Solution
+lake build GrowthFragmentationMartingalesChallenge GrowthFragmentationMartingalesSolution
 ```
 
 Do not run `lake update`. In VS Code, open the cloned folder itself.

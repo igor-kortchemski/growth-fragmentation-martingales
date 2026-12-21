@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge.D",
-  "solution_module": "Solution.D",
+  "challenge_module": "GrowthFragmentationMartingalesChallenge.D",
+  "solution_module": "GrowthFragmentationMartingalesSolution.D",
   "theorem_names": [
     "GrowthFragmentationMartingales.existsCellDriving",
     "GrowthFragmentationMartingales.existsShift",

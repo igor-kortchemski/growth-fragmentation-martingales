@@ -95,7 +95,7 @@ status:
     Proposition 5.2, Propositions 6.1, 6.3, 6.4 and 6.6, Corollary 6.7, Theorem
     6.8) and 14 companion statements, with no cited result assumed. This entry
     compares four of them, listed in comparator/E.json and restated in
-    Challenge/E.lean with Mathlib imports only: Corollary 6.7, as printed, and
+    GrowthFragmentationMartingalesChallenge/E.lean with Mathlib imports only: Corollary 6.7, as printed, and
     the companion statements existsCellDriving, existsPositiveStable and
     existsKappaThetaCell. Its proof uses Proposition 6.6 and Theorem 3.7, which
     are proved in the repository and compared in entries D and A. The other

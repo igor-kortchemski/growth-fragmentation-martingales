@@ -122,7 +122,7 @@ status:
     Proposition 5.2, Propositions 6.1, 6.3, 6.4 and 6.6, Corollary 6.7, Theorem
     6.8) and 14 companion statements, with no cited result assumed. This entry
     compares eleven of them, listed in comparator/B.json and restated in
-    Challenge/B.lean with Mathlib imports only: Theorems 4.2 and 4.7, Corollaries
+    GrowthFragmentationMartingalesChallenge/B.lean with Mathlib imports only: Theorems 4.2 and 4.7, Corollaries
     4.4 and 4.5, and the companion statements existsCellDriving, existsShift,
     existsTiltedLaw, existsMarkedDriver, existsAreaMeasure, existsAreaTiltedLaw
     and existsEntranceLaw. The side families of Theorems 4.2 and 4.7 are in

@@ -123,7 +123,7 @@ status:
     Proposition 5.2, Propositions 6.1, 6.3, 6.4 and 6.6, Corollary 6.7, Theorem
     6.8) and 14 companion statements, with no cited result assumed. This entry
     compares nine of them, listed in comparator/F.json and restated in
-    Challenge/F.lean with Mathlib imports only: Theorem 6.8, with the time speed
+    GrowthFragmentationMartingalesChallenge/F.lean with Mathlib imports only: Theorem 6.8, with the time speed
     2 c_q/a_q, the corrected class of weight sequences and the dual ball
     defined as above, and the companion statements existsCellDriving,
     existsKappaThetaCell, existsTiltedLaw, existsAreaMeasure,

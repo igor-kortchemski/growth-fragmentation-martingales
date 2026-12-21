@@ -10,7 +10,7 @@ public import GrowthFragmentationMartingales.Results
 /-!
 # Solution of entry F: slicing at heights
 
-The declarations compared with `Challenge.F`: Theorem 6.8 and the companion statements
+The declarations compared with `GrowthFragmentationMartingalesChallenge.F`: Theorem 6.8 and the companion statements
 `ExistsCellDriving`, `ExistsKappaThetaCell`, `ExistsTiltedLaw`, `ExistsAreaMeasure`, `ExistsAreaTiltedLaw`,
 `WeightClassNondegenerate`, `ExplicitWeightInClass` and `ExistsInfiniteBoltzmann`, as stated in the
 development. This module does not import the Challenge.

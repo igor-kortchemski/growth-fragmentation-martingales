@@ -10,7 +10,7 @@ public import GrowthFragmentationMartingales.Results
 /-!
 # Solution of entry B: spinal decompositions, entrance and extinction
 
-The declarations compared with `Challenge.B`: Theorem 4.2, Corollaries 4.4 and 4.5, Theorem 4.7
+The declarations compared with `GrowthFragmentationMartingalesChallenge.B`: Theorem 4.2, Corollaries 4.4 and 4.5, Theorem 4.7
 and the companion statements `ExistsCellDriving`, `ExistsShift`, `ExistsTiltedLaw`, `ExistsMarkedDriver`,
 `ExistsAreaMeasure`, `ExistsAreaTiltedLaw` and `ExistsEntranceLaw`, as stated in the development.
 This module does not import the Challenge.

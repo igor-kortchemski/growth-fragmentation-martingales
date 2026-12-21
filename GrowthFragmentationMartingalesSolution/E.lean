@@ -8,10 +8,10 @@ module
 public import GrowthFragmentationMartingales.Results
 
 /-!
-# Solution of entry C: cumulant characterization and stable family
+# Solution of entry E: the law of the intrinsic area
 
-The declarations compared with `Challenge.C`: Theorem 5.1, Proposition 5.2 and the companion
-statements `ExistsCellDriving`, `ExistsShift` and `ExistsStableProcess`, as stated in the development. This module does not import the
-Challenge.
+The declarations compared with `GrowthFragmentationMartingalesChallenge.E`: Corollary 6.7 and the companion statements
+`ExistsCellDriving`, `ExistsPositiveStable` and `ExistsKappaThetaCell`, as stated in the development. This module does not
+import the Challenge.
 The compared theorems are those of `GrowthFragmentationMartingales.Results`, proved there.
 -/

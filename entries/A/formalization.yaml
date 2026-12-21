@@ -115,7 +115,7 @@ status:
     Proposition 5.2, Propositions 6.1, 6.3, 6.4 and 6.6, Corollary 6.7, Theorem
     6.8) and 14 companion statements, with no cited result assumed. This entry
     compares six of them, listed in comparator/A.json and restated in
-    Challenge/A.lean with Mathlib imports only: Theorem 3.3, Corollary 3.5 and
+    GrowthFragmentationMartingalesChallenge/A.lean with Mathlib imports only: Theorem 3.3, Corollary 3.5 and
     Theorem 3.7, and the companion statements existsCellDriving, existsShift and
     existsAreaMeasure. Corollary 3.5 is in corrected form (non-lattice spines in
     the tail equivalents) and Cramer's hypothesis requires omega- > 0. The other

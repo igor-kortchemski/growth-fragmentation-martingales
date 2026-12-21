@@ -39,9 +39,9 @@ name = "GrowthFragmentationMartingales"
 
 # The Palomar interfaces: one Challenge and one Solution module per entry (A to F).
 [[lean_lib]]
-name = "Challenge"
-roots = ["Challenge.A", "Challenge.B", "Challenge.C", "Challenge.D", "Challenge.E", "Challenge.F"]
+name = "GrowthFragmentationMartingalesChallenge"
+roots = ["GrowthFragmentationMartingalesChallenge.A", "GrowthFragmentationMartingalesChallenge.B", "GrowthFragmentationMartingalesChallenge.C", "GrowthFragmentationMartingalesChallenge.D", "GrowthFragmentationMartingalesChallenge.E", "GrowthFragmentationMartingalesChallenge.F"]
 
 [[lean_lib]]
-name = "Solution"
-roots = ["Solution.A", "Solution.B", "Solution.C", "Solution.D", "Solution.E", "Solution.F"]
+name = "GrowthFragmentationMartingalesSolution"
+roots = ["GrowthFragmentationMartingalesSolution.A", "GrowthFragmentationMartingalesSolution.B", "GrowthFragmentationMartingalesSolution.C", "GrowthFragmentationMartingalesSolution.D", "GrowthFragmentationMartingalesSolution.E", "GrowthFragmentationMartingalesSolution.F"]

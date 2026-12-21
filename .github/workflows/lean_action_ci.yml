@@ -31,9 +31,9 @@ jobs:
           test: 'false'
           lint: 'false'
       - name: Build the Solutions
-        run: lake build Solution.A Solution.B Solution.C Solution.D Solution.E Solution.F
+        run: lake build GrowthFragmentationMartingalesSolution.A GrowthFragmentationMartingalesSolution.B GrowthFragmentationMartingalesSolution.C GrowthFragmentationMartingalesSolution.D GrowthFragmentationMartingalesSolution.E GrowthFragmentationMartingalesSolution.F
       - name: Elaborate the Challenges (their sorries are deliberate holes)
-        run: lake build Challenge.A Challenge.B Challenge.C Challenge.D Challenge.E Challenge.F
+        run: lake build GrowthFragmentationMartingalesChallenge.A GrowthFragmentationMartingalesChallenge.B GrowthFragmentationMartingalesChallenge.C GrowthFragmentationMartingalesChallenge.D GrowthFragmentationMartingalesChallenge.E GrowthFragmentationMartingalesChallenge.F
       - name: Check the axioms of the 38 theorems
         run: |
           set -euo pipefail
