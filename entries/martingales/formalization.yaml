@@ -355,7 +355,8 @@ review:
     into two entries, with the statements unchanged. Checks of this entry:
     the local Comparator run of
     comparator/martingales.json (comparison, axioms, leanchecker and NanoDa) passed on
-    22 December 2026.
+    22 December 2026; CI and the full Palomar preflight of this entry passed on
+    commit 940dcc7 on 22 December 2026 (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021191551).
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:

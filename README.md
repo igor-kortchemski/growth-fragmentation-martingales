@@ -5,7 +5,8 @@
 The CI badge shows the build of the current `main`: the library, the two Challenges and their
 Solutions, and the axioms of the 38 theorems. The main results are presented in two entries for
 [Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations: Martingales and
-Maps. The full Palomar preflight of these two entries is recorded in the report.
+Maps. Both passed the full Palomar preflight on commit `940dcc7` on 22 December 2026
+([Martingales](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021191551), [Maps](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021197296)).
 Details are in the [report](FORMALIZATION_REPORT.md#verification).
 
 This is a Lean 4 and Mathlib formalization of *Martingales in self-similar growth-fragmentations

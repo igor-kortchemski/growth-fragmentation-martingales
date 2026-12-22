@@ -273,7 +273,8 @@ review:
     2026. The interface was then merged into two entries, with the statements
     unchanged. Checks of this entry: the local Comparator run of
     comparator/maps.json (comparison, axioms, leanchecker and NanoDa) passed on
-    22 December 2026.
+    22 December 2026; CI and the full Palomar preflight of this entry passed on
+    commit 940dcc7 on 22 December 2026 (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021197296).
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:

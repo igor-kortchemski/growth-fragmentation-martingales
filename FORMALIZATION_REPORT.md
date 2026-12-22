@@ -339,6 +339,12 @@ A to F were made on the six-entry interface.
 - **Local Comparator, two entries:** `scripts/local_compare.py` with `comparator/martingales.json` and
   `comparator/maps.json`, on 22 December 2026: both passed (statements and reachable constants
   match, only permitted axioms, Solution replayed in `leanchecker` and NanoDa).
+- **CI, two entries:** the [CI workflow](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021180306) passed on commit `940dcc7` on
+  22 December 2026.
+- **Palomar preflight, two entries:** the full mechanical preflight of Palomar's official verifier passed
+  for [Martingales](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021191551) and [Maps](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021197296) on commit `940dcc7` on
+  22 December 2026: status `pass`, stage `complete`, no diagnostics. The one warning, for each, is that
+  the Challenge exceeds the preferred 32 KiB / 300-line review size.
 - **Local Comparator, six entries:** `scripts/local_compare.py`, run for each configuration, also replays the
   Solution in `leanchecker` and NanoDa. On 21 December 2026, on the
   Lean sources of the first public commit, entries A to E passed: statements and reachable
