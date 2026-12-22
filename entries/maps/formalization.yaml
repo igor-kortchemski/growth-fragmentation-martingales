@@ -7,11 +7,14 @@ project:
     Lean 4 formalization of "Martingales in self-similar growth-fragmentations
     and their connections with random planar maps" by Jean Bertoin, Timothy
     Budd, Nicolas Curien and Igor Kortchemski (Probab. Theory Related Fields 172
-    (2018), no. 3), which proves all 24 numbered results of the paper,
-    self-contained, with 14 companion statements. This entry, one of two,
-    compares the scaling limits of Boltzmann planar maps with large faces:
-    Proposition 6.6 (perimeters in peeling explorations) and Theorem 6.8
-    (slicing at heights), with ten companion statements. The other entry,
+    (2018), no. 3). The formalization proves all 24 numbered results of the
+    paper and 14 companion statements using pinned Lean dependencies. The cited
+    results it relies on are proved in this repository or in those dependencies.
+    The Maps entry compares scaling limits of Boltzmann planar maps with large
+    faces: Proposition 6.6 (perimeters in peeling explorations) and Theorem 6.8
+    (slicing at heights), with ten companion statements. Proposition 6.6 uses
+    the invariance principle proved in the pinned self-similar-markov-chains
+    dependency. Theorem 6.8 builds on Proposition 6.6. The other entry,
     Martingales, compares the results on growth-fragmentations, their
     martingales and the stable family.
     Setting, maps: q-Boltzmann bipartite planar maps with a boundary of perimeter
