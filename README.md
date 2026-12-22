@@ -3,7 +3,9 @@
 [![CI](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 The CI badge shows the build of the current `main`: the library, the six Challenges and their
-Solutions, and the axioms of the 38 theorems. Details are in the
+Solutions, and the axioms of the 38 theorems. On 22 December 2026, the full preflight of
+[Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations, passed on commit
+`f1de55d` for all six entries: [A](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943053805), [B](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943065884), [C](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943077674), [D](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943089235), [E](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943100158), [F](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943113489). Later commits change documentation only. Details are in the
 [report](FORMALIZATION_REPORT.md#verification).
 
 This is a Lean 4 and Mathlib formalization of *Martingales in self-similar growth-fragmentations

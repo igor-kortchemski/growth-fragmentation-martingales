@@ -197,6 +197,8 @@ review:
     review of the proofs is claimed. Checks of this entry: the local Comparator,
     leanchecker and NanoDa run of comparator/A.json passed on 21 December 2026, on
     the Lean sources of the first public commit.
+    CI passed on commit f1de55d, and the full Palomar preflight of this entry
+    passed on it on 22 December 2026 (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943053805).
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:

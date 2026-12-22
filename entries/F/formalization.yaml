@@ -208,6 +208,8 @@ review:
     the local Comparator, leanchecker and NanoDa run of comparator/F.json passed
     on 22 December 2026, after one proof step was rewritten so that the kernel
     replay stays under 14 GB of memory (no statement changed).
+    CI passed on commit f1de55d, and the full Palomar preflight of this entry
+    passed on it on 22 December 2026 (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943113489).
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:

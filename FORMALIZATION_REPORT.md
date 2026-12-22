@@ -339,3 +339,13 @@ compares 6 declarations, B 11, C 5, D 9, E 4 and F 9, listed in `comparator/A.js
   explicit proof by cases (no statement changed), eleven unused modules were removed, and entry F
   passed all checks, its replay staying under 14 GB. The Challenge and Solution modules were also
   renamed, with unchanged contents, because a dependency defines modules of the same names.
+- **CI and clean build:** the [CI workflow](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943033026) passed on commit `f1de55d` on
+  22 December 2026: a build from a fresh clone on a GitHub runner, the six Challenges and
+  Solutions, and the axioms of the 38 theorems (only `propext`, `Classical.choice`,
+  `Quot.sound`).
+- **Palomar preflight:** the full mechanical preflight of Palomar's official verifier (pipeline
+  `3b141ab`, profile `palomar-standard-v1`) passed on commit `f1de55d` on 22 December 2026 for
+  each entry: [A](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943053805), [B](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943065884), [C](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943077674), [D](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943089235), [E](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943100158), [F](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943113489). Its only warning, for each entry, is that the Challenge exceeds the
+  preferred review size of 32 KiB and 300 lines (the limits are 1,000 lines and 100 KiB). This is
+  the submitter's check, distinct from Palomar's own verification of a submitted commit. Later
+  commits change documentation only.
