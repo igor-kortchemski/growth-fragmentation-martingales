@@ -205,10 +205,9 @@ review:
     corrected readings P1-P14 the same day (P1-P13 proposed by GPT-6.3 Astra,
     P14 by the coordinating agent). The kernel checks every proof; no human
     line-by-line review of the proofs is claimed. Checks of this entry:
-    the local Comparator run of comparator/F.json (statements, reachable
-    constants and axioms) passed on 21 December 2026, on the Lean sources of the
-    first public commit; the local leanchecker replay needed more than 40 GB of
-    memory and did not finish, so the kernel replay is left to the preflight.
+    the local Comparator, leanchecker and NanoDa run of comparator/F.json passed
+    on 22 December 2026, after one proof step was rewritten so that the kernel
+    replay stays under 14 GB of memory (no statement changed).
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:

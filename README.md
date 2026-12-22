@@ -85,12 +85,10 @@ $\mathcal M^-(\infty)$ on $\kappa$ alone. See the
 **Compared statements.** Six Challenges, [GrowthFragmentationMartingalesChallenge/A.lean](GrowthFragmentationMartingalesChallenge/A.lean) to
 [GrowthFragmentationMartingalesChallenge/F.lean](GrowthFragmentationMartingalesChallenge/F.lean), restate the compared results with Mathlib alone, including
 every definition they use, with the companion statements that each one needs. A local run of the
-check of Lean's Comparator has compared each Challenge with its Solution, on
-21 December 2026, on the Lean sources of the first public commit. For every entry, the
-statements and all the constants they reach match, and the Solution uses only the permitted
-axioms. For entries A to E, `leanchecker` and NanoDa also replay the Solution; for entry F
-this kernel replay needs more memory than the machine used had, and is left to Palomar's
-preflight.
+check of Lean's Comparator has compared each Challenge with its Solution (entries A to E on
+21 December 2026, entry F on 22 December 2026). For every entry, the statements and all the
+constants they reach match, the Solution uses only the permitted axioms, and `leanchecker` and
+NanoDa replay it.
 
 Not formalized: the remarks of the paper.
 

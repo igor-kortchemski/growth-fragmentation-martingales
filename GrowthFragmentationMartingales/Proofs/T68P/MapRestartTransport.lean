@@ -69,7 +69,23 @@ theorem MapRestartMixture.measure_apply_on_coupling
           (fun b => pointedFillingPathLaw hq D (if b then v.2 else v.1) K) i : Measure E)
       change Measurable (fun u : BMap => K' {z | F u z ∈ S})
       exact measurable_measure_prodMk_left (ν := K') (hF hS)
-    change Measurable (J ∘ fun u => (u, C.perimeter false u, C.perimeter true u))
+    -- Prove the identification explicitly, by cases on the Boolean, rather than through a
+    -- definitional unfolding, which is very costly for the kernel.
+    have hQ (u : BMap) : (Q u i : Measure E) =
+        (siblingPair
+          (fun b => ordinaryFillingPathLaw hq D
+            (if b then C.perimeter true u else C.perimeter false u) K)
+          (fun b => pointedFillingPathLaw hq D
+            (if b then C.perimeter true u else C.perimeter false u) K) i : Measure E) := by
+      have h (b : Bool) : C.perimeter b u =
+          (if b then C.perimeter true u else C.perimeter false u) := by
+        cases b <;> rfl
+      simp only [Q, ← h]
+    have hfun : (fun u => (Q u i : Measure E) {z | F u z ∈ S}) =
+        J ∘ fun u => (u, C.perimeter false u, C.perimeter true u) := by
+      funext u
+      rw [Function.comp_apply, hQ u]
+    rw [hfun]
     exact hJ.comp (measurable_id.prodMk ((C.measurable_perimeter false).prodMk (C.measurable_perimeter true)))
   have hW (i : Option Bool) : AEMeasurable (fun u => C.weight u i * ((Q u i).map (F u) : Measure _) S) M :=
     (C.aemeasurable_weight i).mul (hmeas i).aemeasurable

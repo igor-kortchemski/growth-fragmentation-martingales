@@ -331,8 +331,11 @@ compares 6 declarations, B 11, C 5, D 9, E 4 and F 9, listed in `comparator/A.js
   `propext`, `Classical.choice` and `Quot.sound`.
 - **Local Comparator:** `scripts/local_compare.py`, run for each configuration, also replays the
   Solution in `leanchecker` and NanoDa. On 21 December 2026, on the
-  Lean sources of the first public commit (the next commit only renames the Challenge and Solution
-  modules, whose contents are unchanged), statements and reachable constants match and only
-  permitted axioms are used, for all six entries; both kernel replays accept the Solution for
-  entries A to E. For entry F the local `leanchecker` replay needed more than 40 GB of memory and
-  did not finish; its kernel replay is left to Palomar's preflight.
+  Lean sources of the first public commit, entries A to E passed: statements and reachable
+  constants match, only permitted axioms are used, and both kernel replays accept the Solution.
+  The kernel replay of entry F then needed more than 40 GB of memory. The cause was one step of
+  the proof in `Proofs/T68P/MapRestartTransport.lean`, which left the kernel to identify two
+  measures by unfolding their definitions; on 22 December 2026 that step was rewritten as an
+  explicit proof by cases (no statement changed), eleven unused modules were removed, and entry F
+  passed all checks, its replay staying under 14 GB. The Challenge and Solution modules were also
+  renamed, with unchanged contents, because a dependency defines modules of the same names.
