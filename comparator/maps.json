@@ -1,6 +1,6 @@
 {
-  "challenge_module": "GrowthFragmentationMartingalesChallenge.D",
-  "solution_module": "GrowthFragmentationMartingalesSolution.D",
+  "challenge_module": "GrowthFragmentationMartingalesChallenge.Maps",
+  "solution_module": "GrowthFragmentationMartingalesSolution.Maps",
   "theorem_names": [
     "GrowthFragmentationMartingales.existsCellDriving",
     "GrowthFragmentationMartingales.existsShift",
@@ -9,8 +9,11 @@
     "GrowthFragmentationMartingales.explicitWeightInClass",
     "GrowthFragmentationMartingales.existsInfiniteBoltzmann",
     "GrowthFragmentationMartingales.existsExhaustiveAlgorithm",
-    "GrowthFragmentationMartingales.proposition6_4",
-    "GrowthFragmentationMartingales.proposition6_6"
+    "GrowthFragmentationMartingales.existsTiltedLaw",
+    "GrowthFragmentationMartingales.existsAreaMeasure",
+    "GrowthFragmentationMartingales.existsAreaTiltedLaw",
+    "GrowthFragmentationMartingales.proposition6_6",
+    "GrowthFragmentationMartingales.theorem6_8"
   ],
   "definition_names": [],
   "permitted_axioms": [

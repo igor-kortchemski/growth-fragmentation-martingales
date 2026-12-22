@@ -20,47 +20,52 @@ public import Mathlib.Order.Filter.ENNReal
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Data.Nat.Nth
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
-# Martingales in self-similar growth-fragmentations: spinal decompositions, entrance and extinction
+# Martingales, spinal decompositions and the stable family
 
-Theorem 4.2 (`T2`, the spinal decomposition under `𝒫̂⁺_1`), Corollary 4.4 (`C8`, the entrance from
-`0`), Corollary 4.5 (`C4`, the tail of the extinction time) and Theorem 4.7 (`T9`, the spinal
-decomposition under `𝒫̂⁻_1`) of the paper of J. Bertoin, T. Budd, N. Curien and I. Kortchemski
-(Probab. Theory Related Fields 172(3), 663–724, 2018; arXiv:1605.00581), restated with Mathlib only,
-with companion statements which show that the hypotheses can be met: cell systems, the shifted
-characteristics, the tilted laws
-`𝒫̂⁺_x`, the marked spine drivers, the intrinsic area measure, the laws `𝒫̂⁻_x` and the entrance law
-from `0` exist.
+Theorems 3.3 (`T1`), 3.7 (`T3`), 4.2 (`T2`), 4.7 (`T9`) and 5.1 (`thm:kappaphi`),
+Corollaries 3.5 (`C3`) and 6.7 (`cor:area`), and Proposition 5.2 (`prop:hyper`) of J. Bertoin,
+T. Budd, N. Curien and I. Kortchemski are restated with Mathlib only. The companion statements
+provide the existence results for the objects in these statements.
 
-Each statement quantifies over every probability space carrying the random objects, whose laws are
-fixed by `IsDriver`, `IsCellDriving`, `IsMarkedDriver`, `IsTiltedLaw`, `IsAreaTiltedLaw` and
-`IsEntranceLaw`. Departures from the paper: the cut-off convention for `Ψ` (`Characteristics`),
-`ω₋ > 0` in Cramér's hypothesis (`IsLowerRoot`); in Theorems 4.2 and 4.7, the jumps of the tagged
-cell are labelled by absolute size (`taggedJumpSize`, `labelRank`), and the side family born at a
-change of generation is the mother after the jump with the subtrees of her later daughters
-(`sideFamily`); the entrance law from `0` is built for `α < 0` and a non-lattice spine as the weak
-limit of the laws from `x > 0`.
+The definitions use the cut-off convention for `Ψ` and require `ω₋ > 0` in Cramér's hypothesis.
+Corollary 3.5(ii) assumes non-lattice spines, with constants independent of `x`. Theorems 4.2 and
+4.7 label jumps of the tagged cell by absolute size and use the corrected side families.
+Theorem 5.1 uses half the mass at `-log 2` and starts analytic continuation from a positive-width
+germ, with analyticity on `(min(w, 2), ∞)`. Proposition 5.2 assumes a hypergeometric exponent on
+its moment domain and uses the `h`-transform of the killed stable process up to a time constant.
+Corollary 6.7 applies to every self-similarity index and states equality in law in `[0, ∞]`.
 
-Each `sorry` stands for a proof to be given in the Solution.
+Each `sorry` is a deliberate proof hole filled by the Solution.
 -/
 
 @[expose] public section
-
 set_option autoImplicit false
-
 namespace GrowthFragmentationMartingales
-
 /-! ## Characteristics, `Ψ`, `κ` and their roots -/
 
 section DefsCharacteristics
-
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal
-
 -- Only a spelling: the instance `NormedSpace ℝ ℝ` of the integral in `Psi` found with the
 -- Solution's imports, where the imports of this file would find it through inner product spaces.
 attribute [local instance high] NormedField.toNormedSpace
+
+/-! Lean names the proof of `Nat.AtLeastTwo` behind a numeral `2, 3, …` as `X._proof_1`. The
+theorems below state these proofs under the names that the Solution elaboration assigns, so that
+this file and its Solution elaborate every statement identically. They change no statement. -/
+
+set_option linter.auxLemma false in
+/-- The proof of `Nat.AtLeastTwo 2` behind the numeral `2` in `Psi`. -/
+theorem Characteristics.Psi._proof_1 : Nat.AtLeastTwo (1 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)
+
+set_option linter.auxLemma false in
+attribute [local instance high] Characteristics.Psi._proof_1
 
 /-- The characteristics `(σ², b, Λ, k)` of a possibly killed real Lévy process: a Gaussian
 coefficient `σ² ≥ 0`, a drift `b`, a Lévy measure `Λ` with no atom at `0`,
@@ -80,9 +85,7 @@ structure Characteristics where
   exists_exp_moment : ∃ r > (0 : ℝ), ∫⁻ y in Ioi 1, ENNReal.ofReal (Real.exp (r * y)) ∂levy < ∞
 
 namespace Characteristics
-
 variable (c : Characteristics)
-
 /-- `Ψ(q) = -k + σ² q² / 2 + b q + ∫ (e^{q y} - 1 + q (1 - e^y) 𝟙_{y ≤ 1}) Λ(dy)`, in `(-∞, ∞]`
 for `q ≥ 0` (the cut-off convention: the integral over `y > 1` is taken in `[0, ∞]`). -/
 noncomputable def Psi (q : ℝ) : EReal :=
@@ -114,18 +117,13 @@ def IsLowerRoot (ωm ωp : ℝ) : Prop :=
 /-- The standing assumptions of Section 2.1 on the cell process: `Λ` charges `(-∞, 0)` and `κ` has
 a root `ω₊` satisfying `omega+` (which forces `Ψ < 0` near `0⁺`). -/
 def IsAdmissible (ωp : ℝ) : Prop := c.levy (Iio 0) ≠ 0 ∧ c.IsUpperRoot ωp
-
 end Characteristics
-
 end DefsCharacteristics
-
 /-! ## Cell processes and cell systems -/
 
 section DefsCellSystem
-
 open MeasureTheory ProbabilityTheory Filter Set Topology
 open scoped ENNReal NNReal
-
 /-- A path: a real function of time `t ≥ 0`. -/
 abbrev Path : Type := ℝ≥0 → ℝ
 
@@ -234,17 +232,23 @@ noncomputable def genFiltration {Ω : Type*} [MeasurableSpace Ω] (α x : ℝ) (
   ⨆ (u : Ulam) (_ : u.length ≤ n), ⨆ t : ℝ≥0,
     MeasurableSpace.comap (fun ω => cell α x (ξ ω) (ζ ω) u t) inferInstance
 
-end DefsCellSystem
+/-- `∑_{|u| = n} 𝒳_u(0)^q`, in `[0, ∞]`; cells at `∂` do not count. -/
+noncomputable def genSum (α x : ℝ) (y : Ulam → Path) (ζ : Ulam → ℝ≥0∞) (q : ℝ) (n : ℕ) : ℝ≥0∞ :=
+  ∑' u : {u : Ulam // u.length = n},
+    (if 0 < cell α x y ζ u 0 then ENNReal.ofReal (cell α x y ζ u 0 ^ q) else 0)
 
-/-! ## The growth-fragmentation and the intrinsic area measure -/
+/-- The genealogical martingale `𝓜(n) = ∑_{|u| = n+1} 𝒳_u(0)^ω`, for a root `ω` of `κ`
+(`𝓜⁺` for `ω = ω₊`, `𝓜⁻` for `ω = ω₋`). -/
+noncomputable def genMartingale (α x : ℝ) (y : Ulam → Path) (ζ : Ulam → ℝ≥0∞) (ω : ℝ) (n : ℕ) :
+    ℝ≥0∞ :=
+  genSum α x y ζ ω (n + 1)
+end DefsCellSystem
+/-! ## The growth-fragmentation, its filtrations, and the intrinsic area measure -/
 
 section DefsPopulation
-
 open MeasureTheory ProbabilityTheory Filter Set Topology
 open scoped ENNReal NNReal
-
 variable (α x : ℝ) (y : Ulam → Path) (ζ : Ulam → ℝ≥0∞)
-
 /-- The enriched population `X̄(t) = ∑_{u alive at t} δ_{(𝒳_u(t - b_u), |u|)}`. -/
 noncomputable def enrichedPop (t : ℝ≥0) : Measure (ℝ × ℕ) :=
   Measure.sum fun u : Ulam =>
@@ -253,6 +257,30 @@ noncomputable def enrichedPop (t : ℝ≥0) : Measure (ℝ × ℕ) :=
 
 /-- The population `X(t) = ∑_{u alive at t} δ_{𝒳_u(t - b_u)}` (the growth-fragmentation). -/
 noncomputable def pop (t : ℝ≥0) : Measure ℝ := (enrichedPop α x y ζ t).map Prod.fst
+
+/-- `F_q(X(t)) = ∑_{u alive at t} 𝒳_u(t - b_u)^q`, in `[0, ∞]`. -/
+noncomputable def popSum (q : ℝ) (t : ℝ≥0) : ℝ≥0∞ :=
+  ∑' u : Ulam,
+    open Classical in
+    if 0 < cellAt α x y ζ u t then ENNReal.ofReal (cellAt α x y ζ u t ^ q) else 0
+
+/-- `ℱ̄_t = σ(X̄(s) : s ≤ t)` for the cell system driven by `(ξ, ζ)` (the space of measures carries
+its Giry sigma-field, generated by the evaluations `m ↦ m(B)`). -/
+@[instance_reducible]
+noncomputable def enrichedFiltration {Ω : Type*} (ξ : Ω → Ulam → Path) (ζ : Ω → Ulam → ℝ≥0∞)
+    (t : ℝ≥0) : MeasurableSpace Ω :=
+  ⨆ s ≤ t, MeasurableSpace.comap (fun ω => enrichedPop α x (ξ ω) (ζ ω) s) inferInstance
+
+/-- `ℱ_t = σ(X(s) : s ≤ t)`. -/
+@[instance_reducible]
+noncomputable def popFiltration {Ω : Type*} (ξ : Ω → Ulam → Path) (ζ : Ω → Ulam → ℝ≥0∞)
+    (t : ℝ≥0) : MeasurableSpace Ω :=
+  ⨆ s ≤ t, MeasurableSpace.comap (fun ω => pop α x (ξ ω) (ζ ω) s) inferInstance
+
+/-- The terminal value `𝓜(∞) = lim 𝓜(n)` of a genealogical martingale, defined as a `liminf`
+(the limit exists almost surely for the martingales of the paper). -/
+noncomputable def genLimit (ω : ℝ) : ℝ≥0∞ :=
+  liminf (fun n => genMartingale α x y ζ ω n) atTop
 
 /-- The ancestor `ℓ(n)` at generation `n` of the leaf `ℓ : ℕ → ℕ` of `∂𝕌` (the word
 `ℓ 0, …, ℓ (n-1)`, stored reversed). -/
@@ -274,14 +302,12 @@ def IsAreaMeasure (ωm : ℝ) (A : Measure (ℕ → ℕ)) : Prop :=
       (open Classical in
         if 0 < cell α x y ζ v 0 then ENNReal.ofReal (cell α x y ζ v 0 ^ ωm) else 0))
     atTop (𝓝 (A {ℓ | leafAncestor ℓ u.length = u}))
-
 end DefsPopulation
+/-! ## Many-to-one and intrinsic martingales -/
 
-section DefsShift
-
+section Statements
 open MeasureTheory ProbabilityTheory Filter Set Topology
 open scoped ENNReal NNReal
-
 /-- `c'` has Laplace exponent `q ↦ κ(q + ω)`, the cumulant shifted at `ω` (`Φ⁺` for `ω = ω₊`,
 `Φ⁻` for `ω = ω₋`). -/
 def Characteristics.IsShiftOf (c' c : Characteristics) (ω : ℝ) : Prop :=
@@ -306,15 +332,86 @@ def ExistsAreaMeasure : Prop :=
       (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
       ∃ A : Ω → Measure (ℕ → ℕ), Measurable A ∧ ∀ᵐ ω ∂μ, IsAreaMeasure α x (ξ ω) (ζ ω) ωm (A ω)
 
-end DefsShift
+/-- **Theorem 3.3** (`T1`), the many-to-one formula. For `x > 0` and `t ≥ 0`,
+`μ_t^x(dy) = (x/y)^{ω₊} P⁺_x(Y⁺(t) ∈ dy)` on `(0, ∞)`, where `μ_t^x` is the intensity of `X(t)`
+under `𝒫_x` and `Y⁺` is the cell process with characteristics `(Φ⁺, α)`: for every measurable
+`f ≥ 0`, `E_x[∑_i f(X_i(t))] = E⁺_x[(x / Y⁺(t))^{ω₊} f(Y⁺(t)); Y⁺(t) alive]`. -/
+def Theorem3_3 : Prop :=
+  ∀ (c c' : Characteristics) (ωp α x : ℝ), c.IsAdmissible ωp → c'.IsShiftOf c ωp → 0 < x →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
+      (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
+    ∀ (Ω' : Type) [MeasurableSpace Ω'] (ν : Measure Ω') (η : Ω' → Path) (ζ' : Ω' → ℝ≥0∞),
+      IsDriver c' η ζ' ν →
+    ∀ (t : ℝ≥0) (f : ℝ → ℝ≥0∞), Measurable f →
+      ∫⁻ ω, ∑' u : Ulam,
+          (open Classical in
+            if 0 < cellAt α x (ξ ω) (ζ ω) u t then f (cellAt α x (ξ ω) (ζ ω) u t) else 0) ∂μ =
+        ∫⁻ ω', (open Classical in
+            if 0 < cellProcess α x (η ω') (ζ' ω') t then
+              ENNReal.ofReal ((x / cellProcess α x (η ω') (ζ' ω') t) ^ ωp) *
+                f (cellProcess α x (η ω') (ζ' ω') t)
+            else 0) ∂ν
 
+/-- **Corollary 3.5** (`C3`), with `M^±(t) = ∑_i X_i(t)^{ω±}` and the natural filtration
+`(ℱ_t)` of `X`. (i) For `α ≤ 0`, `M⁺` is a martingale; for `α > 0`, `M⁺` is a supermartingale
+and `E_x[M⁺(t)] → 0`. (ii) Under Cramér's hypothesis: for `α ≥ 0`, `M⁻` is a martingale; for
+`α < 0`, `M⁻` is a supermartingale and, if `η⁻` is not lattice,
+`E_x[M⁻(t)] ∼ C x^{ω₊} t^{(ω₊ - ω₋)/α}` for some `C > 0`; for `α > 0`, if `η⁺` is not lattice,
+`E_x[M⁺(t)] ∼ C' x^{ω₋} t^{-(ω₊ - ω₋)/α}` for some `C' > 0`; the constants do not depend on `x`.
+Here `η^±` is the Lévy process with Laplace exponent `Φ^±(q) = κ(q + ω±)` (the non-lattice
+conditions are added to the printed statement). -/
+def Corollary3_5 : Prop :=
+  (∀ (c : Characteristics) (ωp α x : ℝ), c.IsAdmissible ωp → 0 < x →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
+      (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
+      let M : ℝ → ℝ≥0 → Ω → ℝ := fun ω t w => (popSum α x (ξ w) (ζ w) ω t).toReal
+      let F : ℝ≥0 → MeasurableSpace Ω := popFiltration α x ξ ζ
+      ((α ≤ 0 → ∀ s t : ℝ≥0, s ≤ t → Integrable (M ωp t) μ ∧ μ[M ωp t | F s] =ᵐ[μ] M ωp s) ∧
+        (0 < α → (∀ s t : ℝ≥0, s ≤ t → Integrable (M ωp t) μ ∧ μ[M ωp t | F s] ≤ᵐ[μ] M ωp s) ∧
+          Tendsto (fun t : ℝ≥0 => ∫ w, M ωp t w ∂μ) atTop (𝓝 0))) ∧
+      ∀ ωm : ℝ, c.IsLowerRoot ωm ωp →
+        (0 ≤ α → ∀ s t : ℝ≥0, s ≤ t → Integrable (M ωm t) μ ∧ μ[M ωm t | F s] =ᵐ[μ] M ωm s) ∧
+        (α < 0 → ∀ s t : ℝ≥0, s ≤ t → Integrable (M ωm t) μ ∧ μ[M ωm t | F s] ≤ᵐ[μ] M ωm s)) ∧
+  ∀ (c : Characteristics) (ωp ωm α : ℝ), c.IsAdmissible ωp → c.IsLowerRoot ωm ωp →
+    let NonLattice : ℝ → Prop := fun ω => ∀ c' : Characteristics, c'.IsShiftOf c ω →
+      ∀ (Ω' : Type) [MeasurableSpace Ω'] (ν : Measure Ω') (η : Ω' → Path) (ζ' : Ω' → ℝ≥0∞),
+        IsDriver c' η ζ' ν → ¬ IsLatticeProcess η ν
+    (α < 0 → NonLattice ωm → ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, 0 < x →
+      ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
+        (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ → Tendsto
+        (fun t : ℝ≥0 => (∫ w, (popSum α x (ξ w) (ζ w) ωm t).toReal ∂μ) /
+          (x ^ ωp * (t : ℝ) ^ ((ωp - ωm) / α))) atTop (𝓝 C)) ∧
+    (0 < α → NonLattice ωp → ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, 0 < x →
+      ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
+        (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ → Tendsto
+        (fun t : ℝ≥0 => (∫ w, (popSum α x (ξ w) (ζ w) ωp t).toReal ∂μ) /
+          (x ^ ωm * (t : ℝ) ^ (-(ωp - ωm) / α))) atTop (𝓝 C))
+
+/-- **Theorem 3.7** (`T3`), under Cramér's hypothesis, with `𝒜` the intrinsic area measure.
+(i) For every `t ≥ 0`, `𝓔_x[𝓜⁻(∞) | ℱ̄_t] = 𝒜({ℓ : b_ℓ ≤ t}) + M⁻(t)`. (ii) If `α ≥ 0`, then
+`𝒜({ℓ : b_ℓ < ∞}) = 0` almost surely, `M⁻` is bounded in `L^p` for every `0 < p < ω₊/ω₋`, and
+`M⁻(∞) = 𝓜⁻(∞)` almost surely. -/
+def Theorem3_7 : Prop :=
+  ∀ (c : Characteristics) (ωp ωm α x : ℝ), c.IsAdmissible ωp → c.IsLowerRoot ωm ωp → 0 < x →
+    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
+      (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
+    ∀ A : Ω → Measure (ℕ → ℕ), (∀ᵐ w ∂μ, IsAreaMeasure α x (ξ w) (ζ w) ωm (A w)) →
+      (∀ t : ℝ≥0,
+        μ[fun w => (genLimit α x (ξ w) (ζ w) ωm).toReal | enrichedFiltration α x ξ ζ t] =ᵐ[μ]
+          fun w => (A w {ℓ | leafBirthTime α x (ξ w) (ζ w) ℓ ≤ t}).toReal +
+            (popSum α x (ξ w) (ζ w) ωm t).toReal) ∧
+      (0 ≤ α →
+        (∀ᵐ w ∂μ, A w {ℓ | leafBirthTime α x (ξ w) (ζ w) ℓ < ⊤} = 0) ∧
+        (∀ p : ℝ, 0 < p → p < ωp / ωm →
+          ∃ C : ℝ≥0∞, C < ⊤ ∧ ∀ t : ℝ≥0, ∫⁻ w, popSum α x (ξ w) (ζ w) ωm t ^ p ∂μ ≤ C) ∧
+        ∀ᵐ w ∂μ, Tendsto (fun t : ℝ≥0 => popSum α x (ξ w) (ζ w) ωm t) atTop
+          (𝓝 (genLimit α x (ξ w) (ζ w) ωm)))
+end Statements
 /-! ## Tilted laws, the tagged cell and the spine -/
 
 section DefsSpine
-
 open MeasureTheory ProbabilityTheory Filter Set Topology
 open scoped ENNReal NNReal
-
 /-- `P̂` is a measure on `Ω × ∂𝕌` which agrees with the tilted law `𝒫̂_x` of the cell system driven
 by `(ξ, ζ)` under `μ` and a tagged leaf (tilted by the genealogical martingale of the root `ω`) on
 `𝒢_n ⊗ {𝓛(n+1) = v}`: for every `n`, every event `Γ` of `𝒢_n` and every `v` of generation `n + 1`,
@@ -336,7 +433,6 @@ def IsAreaTiltedLaw {Ω : Type*} [MeasurableSpace Ω] (x : ℝ) (μ : Measure Ω
     P (Γ ×ˢ B) = ENNReal.ofReal (x ^ (-ωm)) * ∫⁻ w in Γ, A w B ∂μ
 
 variable (α x : ℝ) (y : Ulam → Path) (ζ : Ulam → ℝ≥0∞)
-
 /-- `n_t`: the generation of the tagged cell at time `t`, the `n` with
 `b_{ℓ(n)} ≤ t < b_{ℓ(n+1)}` (meaningful for `t < b_ℓ`). -/
 noncomputable def taggedGen (ℓ : ℕ → ℕ) (t : ℝ≥0) : ℕ :=
@@ -455,84 +551,12 @@ noncomputable def spinePath (α : ℝ) (η : Path) (N : ℝ≥0 → ℕ) (t : �
   open Classical in
   if (t : ℝ≥0∞) < lampertiTotal α η ⊤ then (cellProcess α 1 η ⊤ t, N (lampertiTime α η ⊤ t))
   else (0, 0)
-
-/-- The `i`-th largest atom (`i = 0, 1, …`, with multiplicity) of a point measure `m` on `(0, ∞)`:
-`sup {y > 0 : m([y, ∞)) > i}`, and `0` if there is none. -/
-noncomputable def rankedAtom (m : Measure ℝ) (i : ℕ) : ℝ :=
-  sSup ({y | 0 < y ∧ (i : ℝ≥0∞) < m (Ici y)} ∪ {0})
-
-/-- The discounted size `e^{-s} |Δ₋ e(s)|` of the negative jump of the Eve path `e` at `s`, by which
-the daughters of the Eve cell are ranked in the system with Eve path `e`. -/
-noncomputable def discountedJump (e : Path) (s : ℝ≥0) : ℝ := Real.exp (-(s : ℝ)) * negJump e s
-
-/-- The rank-`j` time of the Eve jumps for the discounted ranking; `∞` if there is none. -/
-noncomputable def eveJumpTime (e : Path) (j : ℕ) : ℝ≥0∞ :=
-  ⨅ (t : ℝ≥0) (_ : 0 < discountedJump e t ∧
-      {s | discountedJump e t < discountedJump e s ∨
-        (discountedJump e s = discountedJump e t ∧ t < s)}.encard = j), (t : ℝ≥0∞)
-
-/-- The cell system whose Eve cell has the given path `e` (which may grow indefinitely): the
-daughters of the Eve cell are born at its negative jumps, ranked by decreasing values of
-`e^{-s} |Δ₋ e(s)|` (then decreasing time); all other cells are as in `cell`. -/
-noncomputable def cellE (α : ℝ) (e : Path) (y : Ulam → Path) (ζ : Ulam → ℝ≥0∞) : Ulam → Path
-  | [] => e
-  | [j] =>
-    open Classical in
-    cellProcess α (if eveJumpTime e j < ⊤ then negJump e (eveJumpTime e j).toNNReal else 0)
-      (y [j]) (ζ [j])
-  | j :: i :: u => cellProcess α (negJumpSize (cellE α e y ζ (i :: u)) j) (y (j :: i :: u))
-      (ζ (j :: i :: u))
-
-/-- Birth times in the system with Eve path `e`. -/
-noncomputable def birthTimeE (α : ℝ) (e : Path) (y : Ulam → Path) (ζ : Ulam → ℝ≥0∞) : Ulam → ℝ≥0∞
-  | [] => 0
-  | [j] => eveJumpTime e j
-  | j :: i :: u => birthTimeE α e y ζ (i :: u) + negJumpTime (cellE α e y ζ (i :: u)) j
-
-/-- The population `𝐗(t)` in the system with Eve path `e`. -/
-noncomputable def popE (α : ℝ) (e : Path) (y : Ulam → Path) (ζ : Ulam → ℝ≥0∞) (t : ℝ≥0) :
-    Measure ℝ :=
-  Measure.sum fun u : Ulam =>
-    open Classical in
-    if birthTimeE α e y ζ u ≤ t ∧ 0 < cellE α e y ζ u (t - (birthTimeE α e y ζ u).toNNReal) then
-      Measure.dirac (cellE α e y ζ u (t - (birthTimeE α e y ζ u).toNNReal))
-    else 0
-
-/-- `Z` has the law `Q⁺_0` (for `c' = Φ⁺`) of the entrance from `0` of the cell process with characteristics
-`(c', α)`: `Z` is càdlàg, and its finite-dimensional laws are the weak limits as `x → 0⁺` of those of
-the cell process started from `x` (driven by any driver of `c'`). -/
-def IsEntranceLaw (c' : Characteristics) (α : ℝ) {Ω : Type*} [MeasurableSpace Ω] (Z : Ω → Path)
-    (μ : Measure Ω) : Prop :=
-  IsProbabilityMeasure μ ∧ (∀ t, Measurable fun w => Z w t) ∧ (∀ᵐ w ∂μ, IsCadlag (Z w)) ∧
-  ∀ (Ω' : Type) [MeasurableSpace Ω'] (ν : Measure Ω') (η : Ω' → Path) (ζ' : Ω' → ℝ≥0∞),
-    IsDriver c' η ζ' ν → ∀ (k : ℕ) (s : Fin k → ℝ≥0) (g : (Fin k → ℝ) → ℝ), Continuous g →
-      (∃ C, ∀ z, |g z| ≤ C) →
-      Tendsto (fun x => ∫ w', g (fun i => cellProcess α x (η w') (ζ' w') (s i)) ∂ν) (𝓝[>] 0)
-        (𝓝 (∫ w, g (fun i => Z w (s i)) ∂μ))
-
-/-- The extinction time `ϵ = inf {t ≥ 0 : 𝐗(t) = 0}` of the growth-fragmentation. -/
-noncomputable def extinctionTime (α x : ℝ) (y : Ulam → Path) (ζ : Ulam → ℝ≥0∞) : ℝ≥0∞ :=
-  ⨅ (t : ℝ≥0) (_ : ∀ u, ¬ 0 < cellAt α x y ζ u t), (t : ℝ≥0∞)
-
-/-- The distance `(∑_i |a_i - b_i|^q)^{min(1, 1/q)}` on sequences, a metric on `ℓ^q` for `q > 0`. -/
-noncomputable def lqDist (q : ℝ) (a b : ℕ → ℝ) : ℝ :=
-  (∑' i, |a i - b i| ^ q) ^ min 1 (1 / q)
-
 end DefsSpine
-
-/-! ## The statements -/
+/-! ## Spinal decompositions -/
 
 section Statements
-
 open MeasureTheory ProbabilityTheory Filter Set Topology
 open scoped ENNReal NNReal
-
-/-- The spine process with exponent `κ(· + ω)` is not lattice. -/
-def Characteristics.SpineNonLattice (c : Characteristics) (ω : ℝ) : Prop :=
-  ∀ c' : Characteristics, c'.IsShiftOf c ω →
-    ∀ (Ω' : Type) [MeasurableSpace Ω'] (ν : Measure Ω') (η : Ω' → Path) (ζ' : Ω' → ℝ≥0∞),
-      IsDriver c' η ζ' ν → ¬ IsLatticeProcess η ν
-
 /-- The tilted laws `𝒫̂⁺_x` exist, on a suitable realization of the cell system (not on every one:
 `𝓜⁺` need not be uniformly integrable, so `𝒫̂⁺_x` may be singular to `𝒫_x`), simultaneously for all
 starting sizes `x > 0`. -/
@@ -557,14 +581,6 @@ def ExistsAreaTiltedLaw : Prop :=
     ∀ A : Ω → Measure (ℕ → ℕ), Measurable A → (∀ᵐ w ∂μ, IsAreaMeasure α x (ξ w) (ζ w) ωm (A w)) →
       ∃ P : Measure (Ω × (ℕ → ℕ)), IsProbabilityMeasure P ∧ IsAreaTiltedLaw x μ ωm A P
 
-/-- Companion existence statement: for `α < 0` and a non-lattice spine, the entrance law `Q⁺_0` of
-`Y⁺` from `0` exists (the construction of Section 4.2 before Lemma 4.3, which then gives
-`F_q(𝐗(t)) < ∞` under it). -/
-def ExistsEntranceLaw : Prop :=
-  ∀ (c c' : Characteristics) (ωp α : ℝ), c.IsAdmissible ωp → α < 0 → c.SpineNonLattice ωp →
-    c'.IsShiftOf c ωp →
-    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω) (Z : Ω → Path), IsEntranceLaw c' α Z μ
-
 /-- **Theorem 4.2** (`T2`), the spinal decomposition under `𝒫̂⁺_1`. (i) The tagged cell and its
 generation `(𝒳̂(t), n_t)_{t < b_𝓛}` have the law of `(Y⁺(t), N⁺(τ⁺_t))_{t < I⁺}`. (ii) Given them,
 the side growth-fragmentations `𝐗̂_{n,j}` are independent, `𝐗̂_{n,j}` with law `ℙ_x`, `x` the
@@ -588,39 +604,6 @@ def Theorem4_2 : Prop :=
             ∏ l ∈ S, ∫⁻ w, H l (pop α (labelJumpSize α 1 (ξ p.1) (ζ p.1) p.2 l.1 l.2) (ξ w) (ζ w))
               ∂μ ∂P
 
-/-- **Corollary 4.4** (`C8`). Assume `α < 0` and no positive jumps (`Λ((0, ∞)) = 0`). For `q > 0`
-with `κ(q) ≤ 0`, `ℙ⁺_x` (the law of `𝐗` under `𝒫̂⁺_x`) converges to `ℙ⁺_0` (its law under `𝒬⁺_0`)
-as `x → 0⁺`, in the sense of finite-dimensional distributions in `ℓ^q`: for all times
-`s_1, …, s_k` and every function `g` of the `k` ranked sequences that is bounded, measurable and
-Lipschitz for the maximum of the `ℓ^q` distances. The limit is the population `popE` of the cell
-system with Eve path `Z ∼ Q⁺_0` and independent drivers. -/
-def Corollary4_4 : Prop :=
-  ∀ (c c' : Characteristics) (ωp α q : ℝ), c.IsAdmissible ωp → α < 0 → c.levy (Ioi 0) = 0 →
-    0 < q → c.kappa q ≤ 0 → c'.IsShiftOf c ωp →
-    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
-      (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
-    ∀ P : ℝ → Measure (Ω × (ℕ → ℕ)), (∀ x, 0 < x → IsTiltedLaw α x ξ ζ μ ωp (P x)) →
-    ∀ (Ω₀ : Type) [MeasurableSpace Ω₀] (μ₀ : Measure Ω₀) (Z : Ω₀ → Path) (ξ₀ : Ω₀ → Ulam → Path)
-      (ζ₀ : Ω₀ → Ulam → ℝ≥0∞), IsEntranceLaw c' α Z μ₀ → IsCellDriving c ξ₀ ζ₀ μ₀ →
-      IndepFun Z (fun w => (ξ₀ w, ζ₀ w)) μ₀ →
-    ∀ (k : ℕ) (s : Fin k → ℝ≥0) (g : (Fin k → ℕ → ℝ) → ℝ), Measurable g →
-      (∃ C, ∀ a, |g a| ≤ C) →
-      (∃ L, ∀ a b, (∀ i, Summable fun n => |a i n| ^ q) → (∀ i, Summable fun n => |b i n| ^ q) →
-        |g a - g b| ≤ L * ⨆ i, lqDist q (a i) (b i)) →
-      Tendsto (fun x => ∫ p, g (fun i => rankedAtom (pop α x (ξ p.1) (ζ p.1) (s i))) ∂P x)
-        (𝓝[>] 0)
-        (𝓝 (∫ w, g (fun i => rankedAtom (popE α (Z w) (ξ₀ w) (ζ₀ w) (s i))) ∂μ₀))
-
-/-- **Corollary 4.5** (`C4`). Assume `α < 0` and `Λ((0, ∞)) = 0`. Then
-`ℙ_1(ϵ > t) ≍ t^{ω₊/α}`: the ratio stays between two positive constants for large `t`. -/
-def Corollary4_5 : Prop :=
-  ∀ (c : Characteristics) (ωp α : ℝ), c.IsAdmissible ωp → α < 0 → c.levy (Ioi 0) = 0 →
-    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
-      (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
-      ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ ∀ᶠ t : ℝ in atTop,
-        a * t ^ (ωp / α) ≤ (μ {w | ENNReal.ofReal t < extinctionTime α 1 (ξ w) (ζ w)}).toReal ∧
-        (μ {w | ENNReal.ofReal t < extinctionTime α 1 (ξ w) (ζ w)}).toReal ≤ b * t ^ (ωp / α)
-
 /-- **Theorem 4.7** (`T9`), under Cramér's hypothesis, the spinal decomposition under `𝒫̂⁻_1`
 (`𝒜` the intrinsic area measure), with `(Y⁻, N⁻)` built from the
 marked Lévy process `η⁻` of exponent `Φ⁻(q) = κ(q + ω₋)`; same form as Theorem 4.2. -/
@@ -641,17 +624,242 @@ def Theorem4_7 : Prop :=
           ∫⁻ p, G (taggedPath α 1 (ξ p.1) (ζ p.1) p.2) *
             ∏ l ∈ S, ∫⁻ w, H l (pop α (labelJumpSize α 1 (ξ p.1) (ζ p.1) p.2 l.1 l.2) (ξ w) (ζ w))
               ∂μ ∂P
-
 end Statements
+/-! ## Cumulant characterization and the stable family -/
 
+section Statements
+open MeasureTheory ProbabilityTheory Filter Set Real
+open scoped ENNReal NNReal
+/-- `Λ_L` (the characteristics `cL`) is a locally largest representation of `Φ = c.Psi` at the
+shift `w`: `Λ_L` is carried by `[-log 2, ∞)` and `κ_L(w + q) = Φ(q)` for every `q ≥ 0`. -/
+def Characteristics.IsLocallyLargestRep (c : Characteristics) (w : ℝ) (cL : Characteristics) :
+    Prop :=
+  cL.levy (Iio (-Real.log 2)) = 0 ∧ ∀ q : ℝ, 0 ≤ q → cL.kappa (w + q) = c.Psi q
+
+/-- The measure `e^{-wy} Λ(dy)`. -/
+noncomputable def Characteristics.expTiltedLevy (c : Characteristics) (w : ℝ) : Measure ℝ :=
+  c.levy.withDensity fun y => ENNReal.ofReal (Real.exp (-w * y))
+
+/-- The symmetry test: `x^{-w} ν(dx)` on `(0, 1)`, with `ν` the image of `Λ` by `exp`, is invariant
+under `x ↦ 1 - x`. -/
+def Characteristics.SymmetryTest (c : Characteristics) (w : ℝ) : Prop :=
+  ((c.expTiltedLevy w).map Real.exp).restrict (Ioo 0 1) =
+    (((c.expTiltedLevy w).map Real.exp).restrict (Ioo 0 1)).map (fun x => 1 - x)
+
+/-- The function `f` of `eq:f`, in the cut-off convention:
+`f(q) = Φ(q - w) - ∫_{(0,∞)} (e^{qy} - 1 + q (1 - e^y) 1_{y ≤ 1}) e^{-wy} Λ(dy)`. -/
+noncomputable def Characteristics.fTest (c : Characteristics) (w q : ℝ) : ℝ :=
+  (c.Psi (q - w)).toReal -
+    ∫ y in Ioi 0, (Real.exp (q * y) - 1 + q * (if y ≤ 1 then 1 - Real.exp y else 0)) *
+      Real.exp (-w * y) ∂c.levy
+
+/-- The analytic test, with germ width `r`: `F` is real-analytic on `(min(w, 2), ∞)` and agrees
+with `f` on `(w, w + r)`. -/
+def Characteristics.AnalyticTest (c : Characteristics) (w r : ℝ) (F : ℝ → ℝ) : Prop :=
+  AnalyticOnNhd ℝ F (Ioi (min w 2)) ∧ ∀ q ∈ Ioo w (w + r), c.fTest w q = F q
+
+/-- All the tests of Theorem 5.1(ii) at the shift `w`, with germ width `r`. -/
+def Characteristics.PassesTests (c : Characteristics) (w r : ℝ) : Prop :=
+  c.SymmetryTest w ∧ ∃ F : ℝ → ℝ, c.AnalyticTest w r F ∧ 0 ≤ 15 * F 4 - 6 * F 5 - 10 * F 3
+
+/-- **Theorem 5.1** (`thm:kappaphi`), corrected. Let `Φ = c.Psi` be the Laplace exponent of a
+possibly killed Lévy process (cut-off convention) and `r > 0` with `∫_{y > 1} e^{ry} Λ(dy) < ∞`.
+For every `w ≥ 0`:
+(a) a locally largest representation at `w` exists iff `w` passes the tests;
+(b) it is then unique;
+(c) its Gaussian coefficient is that of `Φ`, its Lévy measure `Λ_L` is carried by `[-log 2, ∞)`, equal to
+`e^{-wy} Λ(dy)` on `(-log 2, ∞)` with half
+the mass of `e^{-wy} Λ(dy)` at `-log 2`, and its killing rate is `15F(4) - 6F(5) - 10F(3)`.
+Finally, (d) a unique pair (representation, shift) exists iff a unique shift passes the tests. -/
+def Theorem5_1 : Prop :=
+  ∀ (c : Characteristics) (r : ℝ), 0 < r →
+    ∫⁻ y in Ioi 1, ENNReal.ofReal (Real.exp (r * y)) ∂c.levy < ∞ →
+    (∀ w : ℝ, 0 ≤ w →
+      ((∃ cL, c.IsLocallyLargestRep w cL) ↔ c.PassesTests w r) ∧
+      (∀ c₁ c₂, c.IsLocallyLargestRep w c₁ → c.IsLocallyLargestRep w c₂ → c₁ = c₂) ∧
+      (∀ cL F, c.IsLocallyLargestRep w cL → c.AnalyticTest w r F →
+        cL.sigmaSq = c.sigmaSq ∧
+        cL.levy.restrict (Ioi (-Real.log 2)) =
+          (c.expTiltedLevy w).restrict (Ioi (-Real.log 2)) ∧
+        cL.levy {-Real.log 2} = c.expTiltedLevy w {-Real.log 2} / 2 ∧
+        (cL.killing : ℝ) = 15 * F 4 - 6 * F 5 - 10 * F 3)) ∧
+    ((∃! p : Characteristics × ℝ, 0 ≤ p.2 ∧ c.IsLocallyLargestRep p.2 p.1) ↔
+      ∃! w : ℝ, 0 ≤ w ∧ c.PassesTests w r)
+
+/-- The hypergeometric exponent `eq:phiplus`:
+`Φ⁺(z) = - Γ(γ - z)/Γ(-z) · Γ(β̂ + γ̂ + z)/Γ(β̂ + z)`. -/
+noncomputable def hyperPhi (βh γ γh z : ℝ) : ℝ :=
+  -(Real.Gamma (γ - z) / Real.Gamma (-z)) * (Real.Gamma (βh + γh + z) / Real.Gamma (βh + z))
+
+/-- The cumulant `κ_θ(q) = cos(π(q - θ))/π · Γ(q - θ) Γ(1 + 2θ - q)` on `θ < q < 2θ + 1` (the
+printed `cos(π(q-θ))/sin(π(q-2θ)) · Γ(q-θ)/Γ(q-2θ)`, by the reflection formula). -/
+noncomputable def kappaTheta (θ q : ℝ) : ℝ :=
+  Real.cos (π * (q - θ)) / π * Real.Gamma (q - θ) * Real.Gamma (1 + 2 * θ - q)
+
+/-- `X` is a strictly `θ`-stable Lévy process with positivity parameter `ρ`, normalized up to the
+time constant `C > 0`: `E[e^{iλ(X_t - X_s)}] = exp(-(t - s) C |λ|^θ e^{iπθ(1/2 - ρ) sgn λ})`. -/
+structure IsStableProcess (θ ρ C : ℝ) {Ω : Type*} [MeasurableSpace Ω] (X : Ω → Path)
+    (μ : Measure Ω) : Prop where
+  isProbabilityMeasure : IsProbabilityMeasure μ
+  measurable : ∀ t, Measurable fun ω => X ω t
+  cadlag : ∀ ω, IsCadlag (X ω)
+  zero : ∀ ω, X ω 0 = 0
+  indep : HasIndepIncrements (fun t ω => X ω t) μ
+  charFun : ∀ s t : ℝ≥0, s ≤ t → ∀ l : ℝ,
+    ∫ ω, Complex.exp (Complex.I * l * (X ω t - X ω s)) ∂μ =
+      Complex.exp (-(((t : ℝ) - s) * C * |l| ^ θ : ℝ) *
+        Complex.exp (Complex.I * (π * θ * (1 / 2 - ρ) * SignType.sign l)))
+
+/-- The process `Z` (cemetery `0`) has the finite-dimensional laws of the `h`-transform, with
+`h(y) = y^e`, of the process `x + X` killed when it leaves `(0, ∞)`: for `s_i ≤ t` and bounded
+measurable `g`, `E[g(Z(s_1), …, Z(s_k)); Z(t) > 0] = E[((x + X_t)/x)^e g(x + X(s_i)); x + X > 0 on [0, t]]`. -/
+def IsHTransform (e x : ℝ) {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
+    (X : Ω → Path) (μ : Measure Ω) (Z : Ω' → Path) (ν : Measure Ω') : Prop :=
+  ∀ (t : ℝ≥0) (k : ℕ) (s : Fin k → ℝ≥0), (∀ i, s i ≤ t) →
+    ∀ g : (Fin k → ℝ) → ℝ, Measurable g → (∃ C, ∀ a, |g a| ≤ C) →
+      ∫ w, (open Classical in if 0 < Z w t then g (fun i => Z w (s i)) else 0) ∂ν =
+        ∫ ω, (open Classical in if ∀ u ≤ t, 0 < x + X ω u then
+          ((x + X ω t) / x) ^ e * g (fun i => x + X ω (s i)) else 0) ∂μ
+
+/-- The self-similar Markov process of index `θ` built by Lamperti's transform from the drivers of
+`c` (self-similarity parameter `α = -θ`) is the `h`-transform with `h(y) = y^e` of every strictly
+`θ`-stable process with positivity parameter `ρ` and time constant `C`. -/
+def Characteristics.IsLampertiStableWith (c : Characteristics) (θ ρ e C : ℝ) : Prop :=
+  ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (X : Ω → Path), IsStableProcess θ ρ C X μ →
+    ∀ (Ω' : Type) [MeasurableSpace Ω'] (ν : Measure Ω') (η : Ω' → Path) (ζ : Ω' → ℝ≥0∞),
+      IsDriver c η ζ ν →
+      ∀ x : ℝ, 0 < x → IsHTransform e x X μ (fun w => cellProcess (-θ) x (η w) (ζ w)) ν
+
+/-- `IsLampertiStableWith` for some time constant `C > 0`. -/
+def Characteristics.IsLampertiStable (c : Characteristics) (θ ρ e : ℝ) : Prop :=
+  ∃ C : ℝ, 0 < C ∧ c.IsLampertiStableWith θ ρ e C
+
+/-- Strictly stable processes exist: for `0 < θ < 2`, `0 < ρ < 1` with `θρ ≤ 1` and `θ(1 - ρ) ≤ 1`
+(the admissible positivity parameters) and every time constant `C > 0`. -/
+def ExistsStableProcess : Prop :=
+  ∀ θ ρ C : ℝ, 0 < θ → θ < 2 → 0 < ρ → ρ < 1 → θ * ρ ≤ 1 → θ * (1 - ρ) ≤ 1 → 0 < C →
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω) (X : Ω → Path), IsStableProcess θ ρ C X μ
+
+/-- **Proposition 5.2** (`prop:hyper`), corrected. Let `β̂ > 0`, `γ, γ̂ ∈ (0, 1)` and `c` unkilled
+with `Φ⁺ = c.Psi` given by `eq:phiplus` on `(0, γ)`. Put `θ = γ + γ̂`, `ρ = γ/θ`.
+(i) Theorem 5.1 applies (some shift has a locally largest representation) iff `β̂ = 1` and
+`γ̂ ≤ 1/2`.
+(ii) Then the shift is `w = 1 + θ + γ̂`, the killing rate of the representation is
+`2 cos(πγ̂) Γ(2θ)/Γ(θ)` (zero iff `θ(1 - ρ) = γ̂ = 1/2`), and when it vanishes the cumulant is `κ_θ`
+on `(θ, 2θ + 1)`.
+(iii) Then the Lamperti process of `Φ⁺` (index `θ`) is the `θ`-stable process with positivity
+parameter `ρ` conditioned to stay positive (`h(y) = y^{θ(1 - ρ)}`).
+(iv) The distinguished family: for every `1/2 < θ ≤ 3/2` there is an unkilled locally largest
+`κ = κ_θ` on `(θ, 2θ + 1)`, with Cramér roots `ω₋ = θ + 1/2 < ω₊ = θ + 3/2`, whose spine exponents
+`Φ^± = κ(ω_± + ·)` are the Lamperti exponents of the `θ`-stable process with `θ(1 - ρ) = 1/2`
+conditioned to stay positive (`h(y) = y^{1/2}`), resp. to die continuously at `0`
+(`h(y) = y^{-1/2}`), for one and the same stable process. -/
+def Proposition5_2 : Prop :=
+  (∀ (βh γ γh : ℝ), 0 < βh → γ ∈ Ioo (0 : ℝ) 1 → γh ∈ Ioo (0 : ℝ) 1 →
+    ∀ c : Characteristics, c.killing = 0 →
+      (∀ q ∈ Ioo 0 γ, c.Psi q = (hyperPhi βh γ γh q : EReal)) →
+      ((∃ w cL, 0 ≤ w ∧ c.IsLocallyLargestRep w cL) ↔ βh = 1 ∧ γh ≤ 1 / 2) ∧
+      (βh = 1 → γh ≤ 1 / 2 →
+        (∀ w cL, 0 ≤ w → c.IsLocallyLargestRep w cL →
+          w = 1 + (γ + γh) + γh ∧
+          (cL.killing : ℝ) = 2 * Real.cos (π * γh) * Real.Gamma (2 * (γ + γh)) /
+            Real.Gamma (γ + γh) ∧
+          (cL.killing = 0 ↔ γh = 1 / 2) ∧
+          (cL.killing = 0 → ∀ q ∈ Ioo (γ + γh) (2 * (γ + γh) + 1),
+            cL.kappa q = (kappaTheta (γ + γh) q : EReal))) ∧
+        c.IsLampertiStable (γ + γh) (γ / (γ + γh)) γh)) ∧
+  ∀ θ ∈ Ioc (1 / 2 : ℝ) (3 / 2), ∃ cL : Characteristics,
+    cL.killing = 0 ∧ cL.levy (Iio (-Real.log 2)) = 0 ∧
+    (∀ q ∈ Ioo θ (2 * θ + 1), cL.kappa q = (kappaTheta θ q : EReal)) ∧
+    cL.IsAdmissible (θ + 3 / 2) ∧ cL.IsLowerRoot (θ + 1 / 2) (θ + 3 / 2) ∧
+    ∀ cp cm : Characteristics, cp.IsShiftOf cL (θ + 3 / 2) → cm.IsShiftOf cL (θ + 1 / 2) →
+      ∃ C : ℝ, 0 < C ∧ cp.IsLampertiStableWith θ (1 - 1 / (2 * θ)) (1 / 2) C ∧
+        cm.IsLampertiStableWith θ (1 - 1 / (2 * θ)) (-1 / 2) C
+end Statements
+/-! ## The law of the intrinsic area -/
+
+section Statements
+open MeasureTheory ProbabilityTheory Filter Set Topology Asymptotics
+open scoped ENNReal NNReal
+set_option linter.auxLemma false in
+/-- The proof of `Nat.AtLeastTwo 2` behind the numeral `2`, under the name of the Solution. -/
+theorem IsKappaThetaCell._proof_1 : Nat.AtLeastTwo (1 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)
+
+set_option linter.auxLemma false in
+/-- The proof of `Nat.AtLeastTwo 3` behind the numeral `3`, under the name of the Solution. -/
+theorem c0Const._proof_1 : Nat.AtLeastTwo (2 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat 2 (@Nat.instNeZeroSucc 1)
+
+set_option linter.auxLemma false in
+attribute [local instance high] IsKappaThetaCell._proof_1 c0Const._proof_1
+
+/-- `cL` is the characteristics of the Eve cell of the growth-fragmentation with cumulant `κ_θ`, in
+locally largest form: unkilled, with Lévy measure carried by `[-log 2, ∞)`, and `κ = κ_θ` on
+`(θ, 2θ + 1)`. -/
+def IsKappaThetaCell (θ : ℝ) (cL : Characteristics) : Prop :=
+  cL.killing = 0 ∧ cL.levy (Iio (-Real.log 2)) = 0 ∧
+    ∀ q ∈ Ioo θ (2 * θ + 1), cL.kappa q = (kappaTheta θ q : EReal)
+
+/-- `ρ` is the law of the positive `β`-stable variable `𝔖_•(β)`:
+`E[e^{-s 𝔖_•(β)}] = exp(-(Γ(1 + 1/β) s)^β)` for `s ≥ 0`. -/
+def IsPositiveStable (β : ℝ) (ρ : Measure ℝ) : Prop :=
+  IsProbabilityMeasure ρ ∧ ρ (Iic 0) = 0 ∧
+    ∀ s : ℝ, 0 ≤ s → ∫ x, Real.exp (-(s * x)) ∂ρ = Real.exp (-((Real.Gamma (1 + 1 / β) * s) ^ β))
+
+/-- The positive `β`-stable law with Laplace transform `exp(-(Γ(1 + 1/β) s)^β)` exists, `0 < β < 1`. -/
+def ExistsPositiveStable : Prop := ∀ β ∈ Ioo (0 : ℝ) 1, ∃ ρ : Measure ℝ, IsPositiveStable β ρ
+
+/-- The characteristics of the growth-fragmentation with cumulant `κ_θ`, in locally largest form,
+exist for every `1/2 < θ ≤ 3/2` (a consequence of Proposition 5.2(iv)). -/
+def ExistsKappaThetaCell : Prop :=
+  ∀ θ ∈ Ioc (1 / 2 : ℝ) (3 / 2), ∃ cL : Characteristics, IsKappaThetaCell θ cL
+
+/-- **Corollary 6.7** (`cor:area`). Fix `θ ∈ (1/2, 3/2]`. The intrinsic area `𝓜⁻_θ(∞)` of a
+growth-fragmentation with cumulant function `κ_θ`, started from `1`, has the law of
+`𝔖(1/(θ + 1/2))`, the variable `𝔖_•(1/(θ + 1/2))` biased by `x ↦ 1/x`: for every measurable
+`g : [0, ∞] → [0, ∞]`, `E[g(𝓜⁻(∞))] = E[g(𝔖_•) / 𝔖_•]`.
+
+The statement covers every characteristics whose cumulant is `κ_θ` on `(θ, 2θ + 1)` (as printed:
+the law of the growth-fragmentation only depends on its cumulant and on `α`) and every
+self-similarity index `α`; the intrinsic area is the terminal value `𝓜⁻(∞)` of the genealogical
+martingale at `ω₋ = θ + 1/2`. The equality in law is written in `[0, ∞]`, so it includes
+`𝓜⁻(∞) < ∞` almost surely. -/
+def Corollary6_7 : Prop :=
+  ∀ θ ∈ Ioc (1 / 2 : ℝ) (3 / 2), ∀ cL : Characteristics,
+    (∀ q ∈ Ioo θ (2 * θ + 1), cL.kappa q = (kappaTheta θ q : EReal)) →
+  ∀ (α : ℝ) (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
+    (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving cL ξ ζ μ →
+  ∀ ρ : Measure ℝ, IsPositiveStable (1 / (θ + 1 / 2)) ρ →
+  ∀ g : ℝ≥0∞ → ℝ≥0∞, Measurable g →
+    ∫⁻ w, g (genLimit α 1 (ξ w) (ζ w) (θ + 1 / 2)) ∂μ =
+      ∫⁻ x, g (ENNReal.ofReal x) * ENNReal.ofReal (1 / x) ∂ρ
+end Statements
 /-! ## The compared theorems -/
 
+set_option warn.sorry false
 /-- Companion statement: cell systems exist. -/
 theorem existsCellDriving : ExistsCellDriving := by
   sorry
 
 /-- Companion statement: the shifted characteristics exist. -/
 theorem existsShift : ExistsShift := by
+  sorry
+
+/-- Companion statement: under Cramér's hypothesis, the intrinsic area measure exists. -/
+theorem existsAreaMeasure : ExistsAreaMeasure := by
+  sorry
+
+/-- **Theorem 3.3** (`T1`), the many-to-one formula. -/
+theorem theorem3_3 : Theorem3_3 := by
+  sorry
+
+/-- **Corollary 3.5** (`C3`): the martingales `M⁺` and `M⁻`, and the asymptotics of their means. -/
+theorem corollary3_5 : Corollary3_5 := by
+  sorry
+
+/-- **Theorem 3.7** (`T3`): the intrinsic area and the terminal value of `M⁻`. -/
+theorem theorem3_7 : Theorem3_7 := by
   sorry
 
 /-- Companion statement: the tilted laws `𝒫̂⁺_x` exist on a suitable realization. -/
@@ -662,32 +870,39 @@ theorem existsTiltedLaw : ExistsTiltedLaw := by
 theorem existsMarkedDriver : ExistsMarkedDriver := by
   sorry
 
-/-- Companion statement: under Cramér's hypothesis, the intrinsic area measure exists. -/
-theorem existsAreaMeasure : ExistsAreaMeasure := by
-  sorry
-
 /-- Companion statement: the laws `𝒫̂⁻_x` exist. -/
 theorem existsAreaTiltedLaw : ExistsAreaTiltedLaw := by
-  sorry
-
-/-- Companion statement: the entrance law from `0` exists. -/
-theorem existsEntranceLaw : ExistsEntranceLaw := by
   sorry
 
 /-- **Theorem 4.2** (`T2`), the spinal decomposition under `𝒫̂⁺_1`. -/
 theorem theorem4_2 : Theorem4_2 := by
   sorry
 
-/-- **Corollary 4.4** (`C8`), the entrance from `0`. -/
-theorem corollary4_4 : Corollary4_4 := by
-  sorry
-
-/-- **Corollary 4.5** (`C4`), the tail of the extinction time. -/
-theorem corollary4_5 : Corollary4_5 := by
-  sorry
-
 /-- **Theorem 4.7** (`T9`), the spinal decomposition under `𝒫̂⁻_1`. -/
 theorem theorem4_7 : Theorem4_7 := by
   sorry
 
+/-- Companion statement: strictly stable processes exist. -/
+theorem existsStableProcess : ExistsStableProcess := by
+  sorry
+
+/-- **Theorem 5.1** (`thm:kappaphi`): the locally largest representations of a Laplace exponent. -/
+theorem theorem5_1 : Theorem5_1 := by
+  sorry
+
+/-- **Proposition 5.2** (`prop:hyper`): hypergeometric exponents and the family `κ_θ`. -/
+theorem proposition5_2 : Proposition5_2 := by
+  sorry
+
+/-- Companion statement: the positive stable laws exist. -/
+theorem existsPositiveStable : ExistsPositiveStable := by
+  sorry
+
+/-- Companion statement: characteristics with cumulant `κ_θ` exist. -/
+theorem existsKappaThetaCell : ExistsKappaThetaCell := by
+  sorry
+
+/-- **Corollary 6.7** (`cor:area`): the law of the intrinsic area. -/
+theorem corollary6_7 : Corollary6_7 := by
+  sorry
 end GrowthFragmentationMartingales

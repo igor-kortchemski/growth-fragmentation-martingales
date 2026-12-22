@@ -1,7 +1,7 @@
 name: Palomar full mechanical preflight
 
 # Manual dispatch only. Runs Palomar's official verifier (mode: full) on this commit for one
-# entry: comparator/X.json with entries/X/formalization.yaml, for X in A to F.
+# entry, martingales or maps: comparator/<entry>.json with entries/<entry>/formalization.yaml.
 # It does not submit or register a result; inspect its mechanical report afterwards.
 on:
   workflow_dispatch:
@@ -14,7 +14,7 @@ on:
         description: "Entry to verify"
         required: true
         type: choice
-        options: [A, B, C, D, E, F]
+        options: [martingales, maps]
       authorization_relationship:
         description: "Truthful relationship to the formalization (recorded in the report)"
         required: true

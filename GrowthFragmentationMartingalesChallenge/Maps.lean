@@ -36,40 +36,36 @@ public import Mathlib.Probability.Martingale.Basic
 public import Mathlib.MeasureTheory.Function.UniformIntegrable
 
 /-!
-# Martingales in self-similar growth-fragmentations: slicing at heights
+# Scaling limits of random planar maps
 
-Theorem 6.8 (`thm:GF`) of J. Bertoin, T. Budd, N. Curien and I. Kortchemski (Probab. Theory Related
-Fields 172(3), 663–724, 2018; arXiv:1605.00581), restated with Mathlib only: the rescaled
-perimeters of the cycles of the dual balls of `q`-Boltzmann maps converge to the growth-fragmentation
-with cumulant `κ_θ` and index `1 - θ`, under `ℙ^{(ℓ)}_∞`, `ℙ^{(ℓ)}` and `ℙ^{(ℓ)}_•`, with companion
-statements showing that the hypotheses can be met. Departures from the paper: the weight sequences
-are those of `IsWeightClass`; the time speed is `2 𝖼_q / 𝖺_q`; `Ball†_r` is not defined in the
-paper, and the faces of height at most `r` are taken (`dualBallCycles`); the finiteness of the `𝖺_q`
-series and the summability of the limits are added conclusions; the cut-off convention for `Ψ`, and
-`ω₋ > 0` in Cramér's hypothesis. The definitions of the namespace
-`PlanarMapsGrowthFragmentations` (from arXiv:1507.02265) are restated here. Each `sorry` stands for
-a proof to be given in the Solution.
+Proposition 6.6 (`prop:scalingll`) and Theorem 6.8 (`thm:GF`) of J. Bertoin, T. Budd, N. Curien
+and I. Kortchemski are restated with Mathlib only, together with companion existence results.
+Proposition 6.6 treats the half-perimeters of distinguished cycles in edge peeling. Theorem 6.8
+treats the ranked half-perimeters of the cycles of dual balls.
+
+The weight sequences are those of `IsWeightClass`, and the infinite laws can be any local limits
+satisfying `IsInfiniteBoltzmann`. The limits in Proposition 6.6 use the cumulant `κ_θ` and the
+cut-off convention for `Ψ`. In Theorem 6.8 the time speed is `2 𝖼_q / 𝖺_q`, the ball contains
+faces of height at most the specified radius, and the conclusions include finiteness of the
+`𝖺_q` series and summability of the limits. Cramér's hypothesis requires `ω₋ > 0`.
+The definitions in `PlanarMapsGrowthFragmentations` are restated from arXiv:1507.02265.
+
+Each `sorry` is a deliberate proof hole filled by the Solution.
 -/
 
 @[expose] public section
-
 set_option autoImplicit false
-
 /-! Lean names the proof of `Nat.AtLeastTwo` behind a numeral `2, 3, …` as `X._proof_1`. The
 theorems below state these proofs under the names that the Solution elaboration assigns, so that
 this file and its Solution elaborate every statement identically. They change no statement; the
 linter option below only silences the warning on their names. -/
 set_option linter.auxLemma false
-
 namespace GrowthFragmentationMartingales
-
 /-! ## Characteristics, `Ψ`, `κ` and their roots -/
 
 section DefsCharacteristics
-
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal
-
 -- Only a spelling: the Solution's instance `NormedSpace ℝ ℝ` of the integral in `Psi`.
 attribute [local instance high] NormedField.toNormedSpace
 
@@ -77,7 +73,6 @@ theorem Characteristics.Psi._proof_1 : Nat.AtLeastTwo (1 + 1) :=
   @Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)
 
 attribute [local instance high] Characteristics.Psi._proof_1
-
 /-- The characteristics `(σ², b, Λ, k)` of a possibly killed real Lévy process: a Gaussian
 coefficient `σ² ≥ 0`, a drift `b`, a Lévy measure `Λ` with no atom at `0`,
 `∫ (1 ∧ y²) Λ(dy) < ∞` and `∫_{y > 1} e^{r y} Λ(dy) < ∞` for some `r > 0`, and a killing rate
@@ -96,55 +91,42 @@ structure Characteristics where
   exists_exp_moment : ∃ r > (0 : ℝ), ∫⁻ y in Ioi 1, ENNReal.ofReal (Real.exp (r * y)) ∂levy < ∞
 
 namespace Characteristics
-
 variable (c : Characteristics)
-
 /-- `Ψ(q) = -k + σ² q² / 2 + b q + ∫ (e^{q y} - 1 + q (1 - e^y) 𝟙_{y ≤ 1}) Λ(dy)`, in `(-∞, ∞]`
 for `q ≥ 0` (the cut-off convention: the integral over `y > 1` is taken in `[0, ∞]`). -/
 noncomputable def Psi (q : ℝ) : EReal :=
   ((-(c.killing : ℝ) + c.sigmaSq * q ^ 2 / 2 + c.drift * q +
       ∫ y in Iic 1, (Real.exp (q * y) - 1 + q * (1 - Real.exp y)) ∂c.levy : ℝ) : EReal) +
     ((∫⁻ y in Ioi 1, ENNReal.ofReal (Real.exp (q * y) - 1) ∂c.levy : ℝ≥0∞) : EReal)
-
 /-- The cumulant function `κ(q) = Ψ(q) + ∫_{(-∞, 0)} (1 - e^y)^q Λ(dy)`, in `(-∞, ∞]` for
 `q ≥ 0`. -/
 noncomputable def kappa (q : ℝ) : EReal :=
   c.Psi q + ((∫⁻ y in Iio 0, ENNReal.ofReal ((1 - Real.exp y) ^ q) ∂c.levy : ℝ≥0∞) : EReal)
-
 /-- `κ` as a real function, meaningful where `κ` is finite. -/
 noncomputable def kappaReal (q : ℝ) : ℝ := (c.kappa q).toReal
-
 /-- `ω₊` satisfies `omega+`: `ω₊ > 0`, `κ` is finite in a neighbourhood of `ω₊`, `κ(ω₊) = 0`
 and `κ'(ω₊) > 0`. -/
 def IsUpperRoot (ω : ℝ) : Prop :=
   0 < ω ∧ (∀ᶠ q in 𝓝 ω, c.kappa q ≠ ⊤) ∧ c.kappa ω = 0 ∧
     ∃ d : ℝ, 0 < d ∧ HasDerivAt c.kappaReal d ω
-
 /-- Cramér's hypothesis `omega-`, with the positivity of the lower root required (the paper only
 asks `ω₋ < ω₊`): `0 < ω₋ < ω₊`, `κ(ω₋) = 0`, `κ` is finite on `[ω₋, ω₊]` and has a finite right
 derivative at `ω₋`. -/
 def IsLowerRoot (ωm ωp : ℝ) : Prop :=
   0 < ωm ∧ ωm < ωp ∧ c.kappa ωm = 0 ∧ (∀ q ∈ Icc ωm ωp, c.kappa q ≠ ⊤) ∧
     ∃ d : ℝ, HasDerivWithinAt c.kappaReal d (Ici ωm) ωm
-
 /-- The standing assumptions of Section 2.1 on the cell process: `Λ` charges `(-∞, 0)` and `κ` has
 a root `ω₊` satisfying `omega+` (which forces `Ψ < 0` near `0⁺`). -/
 def IsAdmissible (ωp : ℝ) : Prop := c.levy (Iio 0) ≠ 0 ∧ c.IsUpperRoot ωp
-
 end Characteristics
-
 end DefsCharacteristics
-
 /-! ## Cell processes and cell systems -/
 
 section DefsCellSystem
-
 open MeasureTheory ProbabilityTheory Filter Set Topology
 open scoped ENNReal NNReal
-
 /-- A path: a real function of time `t ≥ 0`. -/
 abbrev Path : Type := ℝ≥0 → ℝ
-
 /-- `(ξ, ζ)` is a driver with characteristics `c` under `μ`: `ξ` is a càdlàg Lévy process started
 from `0` with `E[e^{q (ξ(t) - ξ(s))}] = e^{(t - s)(Ψ(q) + k)}` for `s ≤ t` and every `q ≥ 0` with
 `Ψ(q) < ∞` (these identities determine the law of `ξ`), and `ζ` is independent of `ξ`, with
@@ -161,17 +143,14 @@ structure IsDriver (c : Characteristics) {Ω : Type*} [MeasurableSpace Ω] (ξ :
     mgf (fun ω => ξ ω t - ξ ω s) μ q = Real.exp (((t : ℝ) - s) * ((c.Psi q).toReal + c.killing))
   indepFun_lifetime : IndepFun ζ ξ μ
   lifetime_gt : ∀ t : ℝ≥0, μ {ω | (t : ℝ≥0∞) < ζ ω} = ENNReal.ofReal (Real.exp (-(c.killing * t)))
-
 /-- `∫_0^{r ∧ ζ} e^{-α y(s)} ds`. -/
 noncomputable def lampertiClock (α : ℝ) (y : Path) (ζ : ℝ≥0∞) (r : ℝ≥0) : ℝ≥0∞ :=
   ∫⁻ s in Ioc 0 (r : ℝ), (Ioi 0 ∩ {s : ℝ | (s.toNNReal : ℝ≥0∞) < ζ}).indicator
     (fun s => ENNReal.ofReal (Real.exp (-α * y s.toNNReal))) s
-
 /-- `∫_0^ζ e^{-α y(s)} ds`. -/
 noncomputable def lampertiTotal (α : ℝ) (y : Path) (ζ : ℝ≥0∞) : ℝ≥0∞ :=
   ∫⁻ s in Ioi (0 : ℝ), {s : ℝ | (s.toNNReal : ℝ≥0∞) < ζ}.indicator
     (fun s => ENNReal.ofReal (Real.exp (-α * y s.toNNReal))) s
-
 /-- The cell process of index `α` started from `x`, driven by `(y, ζ)` (Lamperti's transform):
 `x exp y(τ(t x^α))` for `t x^α < ∫_0^ζ e^{-α y(s)} ds`, with
 `τ(s) = inf {r ≥ 0 : ∫_0^{r ∧ ζ} e^{-α y} > s}`, and `0` (the cemetery) afterwards. It is `0` at all
@@ -181,7 +160,6 @@ noncomputable def cellProcess (α : ℝ) (x : ℝ) (y : Path) (ζ : ℝ≥0∞) 
   if 0 < x ∧ ENNReal.ofReal (t * x ^ α) < lampertiTotal α y ζ then
     x * Real.exp (y (sInf {r | ENNReal.ofReal (t * x ^ α) < lampertiClock α y ζ r}))
   else 0
-
 /-- `|Δ₋ f(s)|`: the size `f(s-) - f(s)` of a negative jump of `f` at `s` at which `f` is still
 alive (`f(s) > 0`), and `0` otherwise. A jump to the cemetery `0` is not counted. -/
 noncomputable def negJump (f : Path) (s : ℝ≥0) : ℝ :=
@@ -244,18 +222,13 @@ noncomputable def genFiltration {Ω : Type*} [MeasurableSpace Ω] (α x : ℝ) (
     (ζ : Ω → Ulam → ℝ≥0∞) (n : ℕ) : MeasurableSpace Ω :=
   ⨆ (u : Ulam) (_ : u.length ≤ n), ⨆ t : ℝ≥0,
     MeasurableSpace.comap (fun ω => cell α x (ξ ω) (ζ ω) u t) inferInstance
-
 end DefsCellSystem
-
 /-! ## The growth-fragmentation, the intrinsic area measure and the tilted laws -/
 
 section DefsPopulation
-
 open MeasureTheory ProbabilityTheory Filter Set Topology
 open scoped ENNReal NNReal
-
 variable (α x : ℝ) (y : Ulam → Path) (ζ : Ulam → ℝ≥0∞)
-
 /-- `F_q(X(t)) = ∑_{u alive at t} 𝒳_u(t - b_u)^q`, in `[0, ∞]`. -/
 noncomputable def popSum (q : ℝ) (t : ℝ≥0) : ℝ≥0∞ :=
   ∑' u : Ulam,
@@ -278,14 +251,10 @@ def IsAreaMeasure (ωm : ℝ) (A : Measure (ℕ → ℕ)) : Prop :=
       (open Classical in
         if 0 < cell α x y ζ v 0 then ENNReal.ofReal (cell α x y ζ v 0 ^ ωm) else 0))
     atTop (𝓝 (A {ℓ | leafAncestor ℓ u.length = u}))
-
 end DefsPopulation
-
 section DefsExistence
-
 open MeasureTheory ProbabilityTheory Filter Set Topology
 open scoped ENNReal NNReal
-
 /-- Cell systems exist: every characteristics `c` has independent drivers indexed by `𝕌`. -/
 def ExistsCellDriving : Prop :=
   ∀ c : Characteristics, ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω)
@@ -297,14 +266,25 @@ def ExistsAreaMeasure : Prop :=
     ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Ulam → Path)
       (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
       ∃ A : Ω → Measure (ℕ → ℕ), Measurable A ∧ ∀ᵐ ω ∂μ, IsAreaMeasure α x (ξ ω) (ζ ω) ωm (A ω)
-
 end DefsExistence
-
-section DefsTilted
-
+section DefsShift
 open MeasureTheory ProbabilityTheory Filter Set Topology
 open scoped ENNReal NNReal
+/-- `c'` has Laplace exponent `q ↦ κ(q + ω)`, the cumulant shifted at `ω` (`Φ⁺` for `ω = ω₊`,
+`Φ⁻` for `ω = ω₋`). -/
+def Characteristics.IsShiftOf (c' c : Characteristics) (ω : ℝ) : Prop :=
+  ∀ q : ℝ, 0 ≤ q → c'.Psi q = c.kappa (q + ω)
 
+/-- The shifted characteristics exist (as in Lemma 2.1): if `κ(ω) = 0` for some `ω > 0` and `κ` is
+finite on `[ω, ω + r]` for some `r > 0`, there are characteristics `c'` with `Ψ' = κ(ω + ·)`. -/
+def ExistsShift : Prop :=
+  ∀ (c : Characteristics) (ω : ℝ), 0 < ω → c.kappa ω = 0 →
+    (∃ r : ℝ, 0 < r ∧ ∀ q ∈ Icc ω (ω + r), c.kappa q ≠ ⊤) →
+    ∃ c' : Characteristics, c'.IsShiftOf c ω
+end DefsShift
+section DefsTilted
+open MeasureTheory ProbabilityTheory Filter Set Topology
+open scoped ENNReal NNReal
 /-- `P̂` is a measure on `Ω × ∂𝕌` which agrees with the tilted law `𝒫̂_x` of the cell system driven
 by `(ξ, ζ)` under `μ` and a tagged leaf (tilted by the genealogical martingale of the root `ω`) on
 `𝒢_n ⊗ {𝓛(n+1) = v}`: for every `n`, every event `Γ` of `𝒢_n` and every `v` of generation `n + 1`,
@@ -340,14 +320,10 @@ def ExistsAreaTiltedLaw : Prop :=
       (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ →
     ∀ A : Ω → Measure (ℕ → ℕ), Measurable A → (∀ᵐ w ∂μ, IsAreaMeasure α x (ξ w) (ζ w) ωm (A w)) →
       ∃ P : Measure (Ω × (ℕ → ℕ)), IsProbabilityMeasure P ∧ IsAreaTiltedLaw x μ ωm A P
-
 end DefsTilted
-
 section DefsKappaTheta
-
 open MeasureTheory ProbabilityTheory Filter Set Real
 open scoped ENNReal NNReal
-
 theorem Characteristics.IsLocallyLargestRep._proof_1 : Nat.AtLeastTwo (1 + 1) :=
   @Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)
 
@@ -357,20 +333,14 @@ attribute [local instance high] Characteristics.IsLocallyLargestRep._proof_1
 printed `cos(π(q-θ))/sin(π(q-2θ)) · Γ(q-θ)/Γ(q-2θ)`, by the reflection formula). -/
 noncomputable def kappaTheta (θ q : ℝ) : ℝ :=
   Real.cos (π * (q - θ)) / π * Real.Gamma (q - θ) * Real.Gamma (1 + 2 * θ - q)
-
 end DefsKappaTheta
-
 end GrowthFragmentationMartingales
-
-/-! ## Rooted maps (restated from arXiv:1507.02265) -/
+/-! ## Rooted maps and maps with holes (restated from arXiv:1507.02265) -/
 
 namespace PlanarMapsGrowthFragmentations
-
 section DefsRootedMaps
-
 open MeasureTheory Filter Set Topology
 open scoped ENNReal
-
 /-- A rooted map, finite or infinite: connected, with finite vertex degrees. -/
 structure RootedMap where
   /-- The darts, or oriented edges. -/
@@ -387,9 +357,7 @@ structure RootedMap where
   locallyFinite : ∀ d, {e | vertex.SameCycle d e}.Finite
 
 namespace RootedMap
-
 variable (T : RootedMap)
-
 /-- The next dart along the face on the left. -/
 def face : Equiv.Perm T.Dart := T.edge.trans T.vertex
 
@@ -439,22 +407,64 @@ def externalFace : T.Face := leftFace (T.edge T.root)
 /-- The length of the external face; `0` if it is infinite. -/
 noncomputable def perimeter : ℕ := {d : T.Dart | leftFace d = T.externalFace}.ncard
 
+/-- The darts of the external face followed from the root, with the external face on their right. -/
+noncomputable def boundary : List T.Dart :=
+  List.iterate (fun d => T.vertex.symm (T.edge d)) T.root T.perimeter
 end RootedMap
-
 end DefsRootedMaps
+section DefsWithHoles
+open MeasureTheory Set
+open scoped ENNReal Classical
+/-- A map with holes inside `T`: its cycles (lists of darts with the hole on their left, the first
+dart distinguished) and its faces. -/
+structure WithHoles (T : RootedMap) where
+  /-- The cycles, each with its darts in order, the hole being on their left. -/
+  holes : List (List T.Dart)
+  /-- The faces, the external face included. -/
+  faces : Set T.Face
 
+namespace WithHoles
+variable {T T' : RootedMap}
+/-- The darts of `T` with a face of `𝐡` on their left. -/
+def sides (h : WithHoles T) : Set T.Dart := {d | T.leftFace d ∈ h.faces}
+
+/-- The boundary of `T`, with a single hole. -/
+noncomputable def start (T : RootedMap) : WithHoles T := ⟨[T.boundary], {T.externalFace}⟩
+
+/-- The list `c` up to rotation, started from its element `d`, without `d`. -/
+noncomputable def after (d : T.Dart) (c : List T.Dart) : List T.Dart :=
+  (c.rotate (c.idxOf d)).tail
+
+/-- The map induced by `f` on the darts of the cycles (applied to the opposite dart). -/
+def across (f : T.Dart → T'.Dart) (d : T.Dart) : T'.Dart := T'.edge (f (T.edge d))
+
+/-- `f` is an isomorphism of maps with holes: a bijection between the sides of their faces which
+preserves the root, the faces, the glued sides and the enumerated cycles. -/
+structure IsIso (f : T.Dart → T'.Dart) (h : WithHoles T) (h' : WithHoles T') : Prop where
+  bijOn : BijOn f h.sides h'.sides
+  root : f (T.edge T.root) = T'.edge T'.root
+  face : ∀ d ∈ h.sides, f (T.face d) = T'.face (f d)
+  edge : ∀ d ∈ h.sides, (∀ c ∈ h.holes, T.edge d ∉ c) → f (T.edge d) = T'.edge (f d)
+  holes : h'.holes = h.holes.map (List.map (across f))
+end WithHoles
+namespace RootedMap
+variable (T : RootedMap)
+/-- The faces of `T` inside the hole bounded by the cycle `c`: those reached from the faces on the
+left of `c` without crossing an edge of `c`. -/
+def inside (c : List T.Dart) : Set T.Face :=
+  {F | ∃ d ∈ c, T.edge d ∉ c ∧ Relation.ReflTransGen
+    (fun F G => ∃ e, leftFace e = F ∧ leftFace (T.edge e) = G ∧ e ∉ c ∧ T.edge e ∉ c)
+    (leftFace d) F}
+end RootedMap
+end DefsWithHoles
 end PlanarMapsGrowthFragmentations
-
-/-! ## Bipartite Boltzmann maps, dual balls and `ℓ↓_p` -/
+/-! ## Bipartite Boltzmann maps, edge peeling, dual balls and `ℓ↓_p` -/
 
 namespace GrowthFragmentationMartingales
-
 section DefsMaps
-
 open MeasureTheory Set Filter Topology Asymptotics
 open PlanarMapsGrowthFragmentations
 open scoped ENNReal NNReal Classical
-
 /-- A rooted bipartite planar map, finite or infinite: a planar `RootedMap` whose faces are finite
 and of even degree; the root face is `externalFace`, of degree the perimeter. -/
 structure BMap extends RootedMap where
@@ -463,7 +473,6 @@ structure BMap extends RootedMap where
   even_degree : ∀ d, Even (Function.minimalPeriod toRootedMap.face d)
 
 namespace BMap
-
 /-- Isomorphism: a bijection of darts preserving the root, the edges and the vertex rotations. -/
 def Iso (m m' : BMap) : Prop :=
   ∃ f : m.Dart ≃ m'.Dart, f m.root = m'.root ∧
@@ -496,9 +505,7 @@ noncomputable def faceDeg (m : BMap) (f : m.Face) : ℕ := {d | RootedMap.leftFa
 /-- The weight `w(m) = ∏_{f ≠ root face} q_{deg(f)/2}` of a finite map. -/
 noncomputable def weight (q : ℕ → ℝ≥0) (m : BMap) : ℝ≥0∞ :=
   ∏ᶠ (f : m.Face) (_ : f ≠ m.externalFace), ((q (m.faceDeg f / 2) : ℝ≥0) : ℝ≥0∞)
-
 end BMap
-
 /-- A pointed map `(m, v)`, with the discrete σ-algebra. -/
 structure PMap where
   /-- The map. -/
@@ -565,7 +572,7 @@ theorem IsWeightClass._proof_3 : Nat.AtLeastTwo (3 + 1) :=
 attribute [local instance high] IsWeightClass._proof_1 IsWeightClass._proof_2
   IsWeightClass._proof_3
 
-/-- The weight sequences of Section 6 (replacing "admissible, critical and non-generic"): `q ≠ 0`,
+/-- The weight sequences of Section 6 (replacing "admissible, critical and non-generic"): `q_k ≠ 0` for some `k ≥ 1`,
 `c, γ > 0`, `1/2 < θ < 3/2`, `q_k ∼ c γ^{k-1} k^{-θ-1}`, and `Z = 1/(4γ) > 1` with
 `f_q(Z) = 1 - 1/Z`, `Z² f_q'(Z) = 1`, `f_q(z) = ∑_{k ≥ 1} binom(2k-1, k) q_k z^{k-1}` (in `[0, ∞]`). -/
 def IsWeightClass (q : ℕ → ℝ≥0) (c γ θ : ℝ) : Prop :=
@@ -583,7 +590,7 @@ noncomputable def explicitGamma (θ : ℝ) : ℝ := 1 / (4 * θ + 2)
 /-- `c = -√π / (2 Γ(1/2 - θ))` in `eq:explicite`. -/
 noncomputable def explicitC (θ : ℝ) : ℝ := -√Real.pi / (2 * Real.Gamma (1 / 2 - θ))
 
-/-- `eq:explicite`: `q_k = c γ^{k-1} Γ(k - θ - 1/2) / Γ(1/2 + k)` for `k ≥ 2`, and `q_1 = 0`. -/
+/-- `eq:explicite`: `q_k = c γ^{k-1} Γ(k - θ - 1/2) / Γ(1/2 + k)` for `k ≥ 2`, and `0` for `k ≤ 1`. -/
 noncomputable def explicitWeight (θ : ℝ) (k : ℕ) : ℝ≥0 :=
   if 2 ≤ k then
     Real.toNNReal (explicitC θ * explicitGamma θ ^ (k - 1) * Real.Gamma (k - θ - 1 / 2) /
@@ -606,10 +613,109 @@ noncomputable def aq (q : ℕ → ℝ≥0) (γ : ℝ) : ℝ := (1 + (aqSeries q 
 noncomputable def cq (c θ : ℝ) : ℝ :=
   Real.pi * c / (Real.Gamma (1 + θ) * Real.cos ((1 + θ) * Real.pi))
 
+section EdgePeeling
+variable {m : RootedMap}
+/-- The cycles that replace the cycle `d :: c` when `d` is peeled: if the face on the left of `d`
+is explored (event `G_{k₁,k₂}`), the two nonempty arcs of `c` around `m.edge d`; otherwise (event
+`C_k`), the other sides of that face followed by `c`. -/
+noncomputable def peelHole (faces : Set m.Face) (d : m.Dart) (c : List m.Dart) :
+    List (List m.Dart) :=
+  if m.leftFace d ∈ faces then
+    [c.takeWhile (· ≠ m.edge d), (c.dropWhile (· ≠ m.edge d)).drop 1].filter (· ≠ [])
+  else
+    [(List.range (Function.minimalPeriod m.face d - 1)).map
+        (fun i => m.edge ((m.face ^ (Function.minimalPeriod m.face d - 1 - i)) d)) ++ c]
+
+/-- The map with holes obtained by peeling the dart `d` of one of the cycles of `e`. -/
+noncomputable def edgePeel (e : WithHoles m) (d : m.Dart) : WithHoles m where
+  holes := e.holes.flatMap fun c => if d ∈ c then peelHole e.faces d (WithHoles.after d c) else [c]
+  faces := insert (m.leftFace d) e.faces
+
+/-- The maps with holes obtained from the root face by edge peeling. -/
+inductive EdgeReachable : WithHoles m → Prop
+  | start : EdgeReachable (WithHoles.start m)
+  | peel (e : WithHoles m) (d : m.Dart) :
+      EdgeReachable e → (∃ c ∈ e.holes, d ∈ c) → EdgeReachable (edgePeel e d)
+
+/-- The vertices of the map filling the hole bounded by `c`. -/
+def fillingVertices (c : List m.Dart) : Set m.Vertex :=
+  {x | ∃ d, RootedMap.origin d = x ∧ (d ∈ c ∨ m.leftFace d ∈ m.inside c)}
+end EdgePeeling
+/-- A peeling algorithm: it chooses a dart of a cycle of each map with holes, or `none` (`†`),
+depending only on the isomorphism class of the (reachable) map with holes. -/
+structure EdgePeelingAlgorithm where
+  /-- The dart to peel. -/
+  next : (m : BMap) → WithHoles m.toRootedMap → Option m.Dart
+  mem_hole : ∀ m e d, next m e = some d → ∃ c ∈ e.holes, d ∈ c
+  next_eq : ∀ (m m' : BMap) (e : WithHoles m.toRootedMap) (e' : WithHoles m'.toRootedMap)
+    (f : m.Dart → m'.Dart), EdgeReachable e → EdgeReachable e' → WithHoles.IsIso f e e' →
+      next m' e' = (next m e).map (WithHoles.across f)
+
+namespace EdgePeelingAlgorithm
+variable (A : EdgePeelingAlgorithm)
+/-- The branching edge-peeling exploration `𝔢_0(m) ⊂ 𝔢_1(m) ⊂ ⋯ ⊂ m`. -/
+noncomputable def explore (m : BMap) : ℕ → WithHoles m.toRootedMap
+  | 0 => WithHoles.start m.toRootedMap
+  | n + 1 =>
+    match A.next m (explore m n) with
+    | some d => edgePeel (explore m n) d
+    | none => explore m n
+
+/-- The exploration never stops while a hole remains. -/
+def IsExhaustive : Prop :=
+  ∀ (m : BMap) (e : WithHoles m.toRootedMap), EdgeReachable e → e.holes ≠ [] → A.next m e ≠ none
+
+/-- One step `(n, 𝒞) ↦ (j + 1, pick(cycles replacing 𝒞))` of a distinguished cycle, `j ≥ n` the
+first time a dart of `𝒞` is peeled; unchanged if there is none, `none` standing for `†`. -/
+noncomputable def distStep (m : BMap) (pick : List (List m.Dart) → Option (List m.Dart)) :
+    ℕ × Option (List m.Dart) → ℕ × Option (List m.Dart)
+  | (n, none) => (n, none)
+  | (n, some c) =>
+    if h : ∃ j, n ≤ j ∧ ∃ d ∈ c, A.next m (A.explore m j) = some d then
+      match A.next m (A.explore m (Nat.find h)) with
+      | some d =>
+        (Nat.find h + 1, pick (peelHole (A.explore m (Nat.find h)).faces d (WithHoles.after d c)))
+      | none => (n, none)
+    else (n, some c)
+
+/-- The distinguished cycles `𝒞(i)`, with the times from which they are watched. -/
+noncomputable def distSeq (m : BMap) (pick : List (List m.Dart) → Option (List m.Dart)) :
+    ℕ → ℕ × Option (List m.Dart)
+  | 0 => (0, some m.boundary)
+  | i + 1 => A.distStep m pick (distSeq m pick i)
+
+/-- The half-perimeter of `𝒞(i)`, `0` for `†`. -/
+noncomputable def distHalfPerim (m : BMap) (pick : List (List m.Dart) → Option (List m.Dart))
+    (i : ℕ) : ℕ :=
+  (((A.distSeq m pick i).2).map List.length).getD 0 / 2
+
+/-- The rule for `𝒞_∞`: the new cycle whose hole is filled with an infinite map. -/
+noncomputable def pickInfinite (m : RootedMap) (l : List (List m.Dart)) : Option (List m.Dart) :=
+  l.find? fun c => (m.inside c).Infinite
+
+/-- The rule for `𝒞_•`: the new cycle whose hole contains `v`. -/
+noncomputable def pickPointed (m : RootedMap) (v : m.Vertex) (l : List (List m.Dart)) :
+    Option (List m.Dart) :=
+  l.find? fun c => v ∈ fillingVertices c
+
+/-- The rule for `𝒞_*`: the new cycle of largest perimeter, the first one in case of a tie. -/
+noncomputable def pickLargest {D : Type} (l : List (List D)) : Option (List D) :=
+  l.find? fun c => ∀ c' ∈ l, c'.length ≤ c.length
+
+/-- `P_∞(i)`, the half-perimeter of `𝒞_∞(i)`. -/
+noncomputable def perimInf (m : BMap) (i : ℕ) : ℕ :=
+  A.distHalfPerim m (pickInfinite m.toRootedMap) i
+
+/-- `P_•(i)`, the half-perimeter of `𝒞_•(i)` for the pointed map `p = (m, v_•)`. -/
+noncomputable def perimPointed (p : PMap) (i : ℕ) : ℕ :=
+  A.distHalfPerim p.map (pickPointed p.map.toRootedMap p.pt) i
+
+/-- `P_*(i)`, the half-perimeter of the locally largest cycle `𝒞_*(i)`. -/
+noncomputable def perimLargest (m : BMap) (i : ℕ) : ℕ :=
+  A.distHalfPerim m pickLargest i
+end EdgePeelingAlgorithm
 section DualBall
-
 variable (m : RootedMap)
-
 /-- The dual graph: two faces are adjacent if they share an edge. -/
 def dualGraph : SimpleGraph m.Face :=
   SimpleGraph.fromRel fun F G => ∃ d, m.leftFace d = F ∧ m.leftFace (m.edge d) = G
@@ -633,9 +739,7 @@ noncomputable def dualBallNext (r : ℕ) (d : m.Dart) : m.Dart :=
 `Ball†_r` is not defined in the paper; the faces of height at most `r` are taken. -/
 def dualBallCycles (r : ℕ) : Set (Set m.Dart) :=
   {c | ∃ d, IsDualBallDart m r d ∧ c = {e | ∃ k : ℕ, (dualBallNext m r)^[k] d = e}}
-
 end DualBall
-
 /-- `1 ≤ max 1 p`, as an exponent in `[0, ∞]`. -/
 instance factOneLeOfRealMax (p : ℝ) : Fact (1 ≤ ENNReal.ofReal (max 1 p)) :=
   ⟨by simp⟩
@@ -647,9 +751,7 @@ def EllDec (p : ℝ) : Type :=
     Antitone (x : ℕ → ℝ) ∧ ∀ i, 0 ≤ (x : ℕ → ℝ) i}
 
 namespace EllDec
-
 variable (p : ℝ)
-
 noncomputable instance : MetricSpace (EllDec p) := inferInstanceAs (MetricSpace (Subtype _))
 noncomputable instance : MeasurableSpace (EllDec p) := borel _
 instance : BorelSpace (EllDec p) := ⟨rfl⟩
@@ -657,28 +759,20 @@ noncomputable instance : FunLike (EllDec p) ℕ ℝ where
   coe x := x.1
   coe_injective _ _ h := Subtype.ext (lp.ext h)
 noncomputable instance : Zero (EllDec p) := ⟨⟨0, fun _ _ _ => le_rfl, fun _ => le_rfl⟩⟩
-
 end EllDec
-
 /-- The family `(x_j)` ranked nonincreasingly with repetitions, completed by zeros: the only `y` in
 `ℓ↓_p` with as many terms `> a` as the family for every `a > 0`; `0` if there is none. -/
 noncomputable def rankFamily (p : ℝ) {J : Type*} (x : J → ℝ) : EllDec p :=
   if h : ∃ y : EllDec p, ∀ a : ℝ, 0 < a → {i | a < y i}.encard = {j | a < x j}.encard
   then h.choose else 0
-
 end DefsMaps
-
 end GrowthFragmentationMartingales
-
 /-! ## Convergence in distribution for `J₁` (restated from arXiv:1507.02265) -/
 
 namespace PlanarMapsGrowthFragmentations
-
 section DefsSkorokhod
-
 open MeasureTheory Filter Set Topology
 open scoped ENNReal NNReal
-
 -- Only a spelling: the Solution's instance `NormedSpace ℝ ℝ` of the integrals below.
 attribute [local instance high] NormedField.toNormedSpace
 
@@ -695,7 +789,6 @@ def J1Continuous {E M : Type*} [PseudoMetricSpace E] [TopologicalSpace M]
     J1Tendsto f g → Tendsto x atTop (𝓝 y) → Tendsto (fun n => Φ (f n, x n)) atTop (𝓝 (Φ (g, y)))
 
 section Law
-
 variable {E M ι : Type*} [PseudoMetricSpace E] [MeasurableSpace E] [TopologicalSpace M]
   [MeasurableSpace M] {Ω : ι → Type*} [∀ n, MeasurableSpace (Ω n)] {Ω' : Type*}
   [MeasurableSpace Ω']
@@ -714,23 +807,16 @@ def TendstoInLawJoint (l : Filter ι) (μ : ∀ n, Measure (Ω n)) (Y : ∀ n, �
 def TendstoInLaw (l : Filter ι) (μ : ∀ n, Measure (Ω n)) (Y : ∀ n, Ω n → ℝ≥0 → E)
     (ν : Measure Ω') (Z : Ω' → ℝ≥0 → E) : Prop :=
   TendstoInLawJoint l μ Y (fun _ _ => ()) ν Z fun _ => ()
-
 end Law
-
 end DefsSkorokhod
-
 end PlanarMapsGrowthFragmentations
-
 /-! ## The statements -/
 
 namespace GrowthFragmentationMartingales
-
 section Statements
-
 open MeasureTheory ProbabilityTheory Filter Set Topology Asymptotics
 open PlanarMapsGrowthFragmentations
 open scoped ENNReal NNReal
-
 theorem IsKappaThetaCell._proof_1 : Nat.AtLeastTwo (1 + 1) :=
   @Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)
 
@@ -766,6 +852,38 @@ exist for every `1/2 < θ ≤ 3/2` (a consequence of Proposition 5.2(iv)). -/
 def ExistsKappaThetaCell : Prop :=
   ∀ θ ∈ Ioc (1 / 2 : ℝ) (3 / 2), ∃ cL : Characteristics, IsKappaThetaCell θ cL
 
+/-- There is a peeling algorithm that never stops while a hole remains. -/
+def ExistsExhaustiveAlgorithm : Prop := ∃ A : EdgePeelingAlgorithm, A.IsExhaustive
+
+/-- **Proposition 6.6** (`prop:scalingll`). For an exhaustive peeling algorithm, with
+`𝖼_q = π c / (Γ(1 + θ) cos((1 + θ) π))`, in distribution for `J₁` as `ℓ → ∞`:
+`(ℓ^{-1} P_∞(⌊ℓ^θ t⌋))_t → (Y⁺_θ(𝖼_q t))_t` under `ℙ^{(ℓ)}_∞`,
+`(ℓ^{-1} P_*(⌊ℓ^θ t⌋))_t → (X_θ(𝖼_q t))_t` under `ℙ^{(ℓ)}`, and
+`(ℓ^{-1} P_•(⌊ℓ^θ t⌋))_t → (Y⁻_θ(𝖼_q t))_t` under `ℙ^{(ℓ)}_•`; the first holds for every choice of
+laws `ℙ^{(ℓ)}_∞` satisfying `IsInfiniteBoltzmann`; the limits are the cell processes
+from `1` of index `-θ` with characteristics `cp`, `cL`, `cm`. Ties in `𝒞_*` go to the first new
+cycle; `†` has half-perimeter `0`. -/
+def Proposition6_6 : Prop :=
+  ∀ (q : ℕ → ℝ≥0) (c γ θ : ℝ), IsWeightClass q c γ θ →
+  ∀ cL : Characteristics, IsKappaThetaCell θ cL →
+  ∀ cp cm : Characteristics, cp.IsShiftOf cL (θ + 3 / 2) → cm.IsShiftOf cL (θ + 1 / 2) →
+  ∀ A : EdgePeelingAlgorithm, A.IsExhaustive →
+  ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (ξ : Ω → Path) (ζ : Ω → ℝ≥0∞),
+    IsDriver cL ξ ζ μ →
+  ∀ (Ωp : Type) [MeasurableSpace Ωp] (μp : Measure Ωp) (ηp : Ωp → Path) (ζp : Ωp → ℝ≥0∞),
+    IsDriver cp ηp ζp μp →
+  ∀ (Ωm : Type) [MeasurableSpace Ωm] (μm : Measure Ωm) (ηm : Ωm → Path) (ζm : Ωm → ℝ≥0∞),
+    IsDriver cm ηm ζm μm →
+    let s : ℕ → ℝ≥0 → ℕ := fun ℓ t => ⌊(ℓ : ℝ) ^ θ * t⌋₊
+    let τ : ℝ≥0 → ℝ≥0 := fun t => Real.toNNReal (cq c θ * t)
+    (∀ U : ℕ → Measure BMap, (∀ k, 1 ≤ k → IsInfiniteBoltzmann q k (U k)) →
+      TendstoInLaw atTop U (fun ℓ m t => (A.perimInf m (s ℓ t) : ℝ) / ℓ) μp
+        fun w t => cellProcess (-θ) 1 (ηp w) (ζp w) (τ t)) ∧
+    TendstoInLaw atTop (boltzmannLaw q) (fun ℓ m t => (A.perimLargest m (s ℓ t) : ℝ) / ℓ) μ
+      (fun w t => cellProcess (-θ) 1 (ξ w) (ζ w) (τ t)) ∧
+    TendstoInLaw atTop (pointedBoltzmannLaw q) (fun ℓ p t => (A.perimPointed p (s ℓ t) : ℝ) / ℓ) μm
+      fun w t => cellProcess (-θ) 1 (ηm w) (ζm w) (τ t)
+
 /-- **Theorem 6.8** (`thm:GF`, slicing at heights). Let `1 < θ < 3/2`, `𝐋(r)` the half-perimeters of
 the cycles of `Ball†_r(m)` ranked nonincreasingly, and `𝐗_θ^{(1-θ)}` the growth-fragmentation with
 cumulant `κ_θ` and index `1 - θ` from `1`. In distribution for `J₁` on càdlàg paths in
@@ -798,29 +916,20 @@ def Theorem6_8 : Prop :=
     ∀ P : Measure (Ω × (ℕ → ℕ)), IsAreaTiltedLaw 1 μ (θ + 1 / 2) Ar P →
       (∀ᵐ p ∂P, Summ p.1) ∧
       TendstoInLaw atTop (pointedBoltzmannLaw q) (fun ℓ p t => L ℓ p.map t) P fun p t => X p.1 t
-
 end Statements
-
 /-! ## The compared theorems -/
 
-/-- Companion statement: cell systems exist. -/
+set_option warn.sorry false
+/-- Companion statement: cell systems, hence drivers, exist for every characteristics. -/
 theorem existsCellDriving : ExistsCellDriving := by
+  sorry
+
+/-- Companion statement: the shifted characteristics exist. -/
+theorem existsShift : ExistsShift := by
   sorry
 
 /-- Companion statement: characteristics with cumulant `κ_θ` exist. -/
 theorem existsKappaThetaCell : ExistsKappaThetaCell := by
-  sorry
-
-/-- Companion statement: the tilted laws `𝒫̂⁺_x` exist on a suitable realization. -/
-theorem existsTiltedLaw : ExistsTiltedLaw := by
-  sorry
-
-/-- Companion statement: under Cramér's hypothesis, the intrinsic area measure exists. -/
-theorem existsAreaMeasure : ExistsAreaMeasure := by
-  sorry
-
-/-- Companion statement: the laws `𝒫̂⁻_x` exist. -/
-theorem existsAreaTiltedLaw : ExistsAreaTiltedLaw := by
   sorry
 
 /-- Companion statement: the partition functions are finite, the laws probability measures. -/
@@ -835,8 +944,27 @@ theorem explicitWeightInClass : ExplicitWeightInClass := by
 theorem existsInfiniteBoltzmann : ExistsInfiniteBoltzmann := by
   sorry
 
+/-- Companion statement: exhaustive peeling algorithms exist. -/
+theorem existsExhaustiveAlgorithm : ExistsExhaustiveAlgorithm := by
+  sorry
+
+/-- Companion statement: the tilted laws `𝒫̂⁺_x` exist on a suitable realization. -/
+theorem existsTiltedLaw : ExistsTiltedLaw := by
+  sorry
+
+/-- Companion statement: under Cramér's hypothesis, the intrinsic area measure exists. -/
+theorem existsAreaMeasure : ExistsAreaMeasure := by
+  sorry
+
+/-- Companion statement: the laws `𝒫̂⁻_x` exist. -/
+theorem existsAreaTiltedLaw : ExistsAreaTiltedLaw := by
+  sorry
+
+/-- **Proposition 6.6** (`prop:scalingll`): the scaling limits of the perimeters. -/
+theorem proposition6_6 : Proposition6_6 := by
+  sorry
+
 /-- **Theorem 6.8** (`thm:GF`): slicing at heights. -/
 theorem theorem6_8 : Theorem6_8 := by
   sorry
-
 end GrowthFragmentationMartingales

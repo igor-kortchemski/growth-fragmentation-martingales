@@ -1,0 +1,343 @@
+# Metadata of the formalization, schema v0.4. Palomar entry Maps, one of two
+# (comparator/maps.json); the other is Martingales (comparator/martingales.json).
+version: "v0.4"
+project:
+  name: "Martingales in self-similar growth-fragmentations and their connections with random planar maps"
+  description: >-
+    Lean 4 formalization of "Martingales in self-similar growth-fragmentations
+    and their connections with random planar maps" by Jean Bertoin, Timothy
+    Budd, Nicolas Curien and Igor Kortchemski (Probab. Theory Related Fields 172
+    (2018), no. 3), which proves all 24 numbered results of the paper,
+    self-contained, with 14 companion statements. This entry, one of two,
+    compares the scaling limits of Boltzmann planar maps with large faces:
+    Proposition 6.6 (perimeters in peeling explorations) and Theorem 6.8
+    (slicing at heights), with ten companion statements. The other entry,
+    Martingales, compares the results on growth-fragmentations, their
+    martingales and the stable family.
+    Setting, maps: q-Boltzmann bipartite planar maps with a boundary of perimeter
+    2l, l >= 1, for a weight sequence q in the class used throughout Section 6:
+    q = (q_k)_{k >= 1} nonnegative and nonzero, c > 0, gamma > 0,
+    1/2 < theta < 3/2, q_k ~ c gamma^{k-1} k^{-theta-1}, and Z = 1/(4 gamma) > 1
+    with f_q(Z) = 1 - 1/Z and Z^2 f_q'(Z) = 1, where f_q(z) = sum over k >= 1 of
+    binom(2k - 1, k) q_k z^{k-1}. P^(l) is the Boltzmann law, P^(l)_bullet the law
+    pointed at a vertex, and P^(l)_inf any law of the infinite Boltzmann map,
+    the local limit of P^(l) conditioned on the number of vertices. A peeling
+    algorithm chooses an edge on a hole of the explored map, or stops. Put
+    c_q = pi c / (Gamma(1 + theta) cos((1 + theta) pi)).
+    Setting, growth-fragmentations: characteristics (sigma^2, b, Lambda, k) of a
+    possibly killed Levy process with a positive exponential moment, Psi in the
+    cut-off convention of the paper's footnote and cumulant kappa(q) = Psi(q) +
+    integral over y < 0 of (1 - e^y)^q Lambda(dy); cell processes of index alpha
+    are Lamperti transforms; growth-fragmentations are built from cell systems
+    with independent drivers indexed by the Ulam tree, and the statements hold
+    for all drivers and cell systems on every probability space. In both results
+    c_L denotes unkilled characteristics with Levy measure carried by
+    [-log 2, infinity) and cumulant kappa_L = kappa_theta on
+    (theta, 2 theta + 1), where kappa_theta(q) = cos(pi(q - theta))/pi *
+    Gamma(q - theta) Gamma(1 + 2 theta - q).
+    Proposition 6.6: let q be in the class with constants (c, gamma, theta), c_L
+    as above, c+ and c- characteristics with exponents
+    kappa_L(theta + 3/2 + .) and kappa_L(theta + 1/2 + .), and a peeling
+    algorithm that never stops while a hole remains. Then, in distribution for
+    the J1 topology on D(R+, R), as l tends to infinity: under P^(l)_inf,
+    l^{-1} P_inf(floor(l^theta t)) converges to Y+(c_q t); under P^(l),
+    l^{-1} P_*(floor(l^theta t)) converges to X(c_q t); under P^(l)_bullet,
+    l^{-1} P_bullet(floor(l^theta t)) converges to Y-(c_q t). Here P_inf, P_* and
+    P_bullet are the half-perimeters of the cycle that separates the infinite
+    part, of the locally largest cycle (ties resolved by taking the first new
+    cycle) and of the cycle that separates the marked vertex, and X, Y+, Y- are
+    the cell processes with characteristics c_L, c+, c- and index -theta started
+    from 1.
+    Theorem 6.8: let q be in the class with constants (c, gamma, theta) and
+    1 < theta < 3/2, c_L as above, and X the growth-fragmentation built from any
+    cell system of c_L with self-similarity index alpha = 1 - theta, started
+    from 1, ranked in nonincreasing order. Put nu(k) = q_{k+1} gamma^{-k} for
+    k >= 0 and a_q = (1 + sum over k >= 0 of (2k + 1) nu(k))/2. Let L(r) be the
+    half-perimeters of the cycles of the dual ball Ball_r, ranked in
+    nonincreasing order with multiplicity: at m = floor(r), keep the faces at
+    dual distance at most m from the root face, cut every edge whose two
+    incident faces are both at distance m, and keep every hole; at radius 0, the
+    root face. Then the series defining a_q converges, and, in distribution for
+    the J1 topology on cadlag paths in the space of nonincreasing sequences with
+    summable (theta + 3/2)-th powers, as l tends to infinity,
+    (l^{-1} L(l^{theta - 1} t))_t converges to (X(2 c_q t / a_q))_t: under P^(l),
+    with X under the law of the cell system; under P^(l)_inf, with X under any
+    tilted law P^+_1 at omega+ = theta + 3/2 (P of an event Gamma of the first n
+    generations with the tagged leaf descending from v at generation n + 1
+    equals E[X_v(0)^{theta + 3/2}; Gamma]); and under P^(l)_bullet, with X under
+    any law P^-_1 that tags a leaf according to an intrinsic area measure A at
+    omega- = theta + 1/2 (the A-mass of the leaves descending from u is the limit
+    as n tends to infinity of the sum of X_v(0)^{theta + 1/2} over the
+    descendants v of u at generation n; P of Gamma x B equals E[A(B); Gamma]).
+    Under each of these three laws, almost surely, the (theta + 3/2)-th powers
+    of the cell sizes are summable at all times.
+    Companion statements, for maps: for the weight sequences of the class the
+    partition functions are finite and positive and P^(l), P^(l)_bullet are
+    probability measures (weightClassNondegenerate); the explicit weight sequence
+    of the paper belongs to the class for every theta in (1/2, 3/2)
+    (explicitWeightInClass); the infinite Boltzmann map exists
+    (existsInfiniteBoltzmann); a peeling algorithm that never stops while a hole
+    remains exists (existsExhaustiveAlgorithm). For growth-fragmentations: cell
+    systems exist for all characteristics (existsCellDriving); characteristics
+    with exponent kappa(omega + .) exist when kappa(omega) = 0, omega > 0 and
+    kappa is finite on [omega, omega + r] for some r > 0 (existsShift); for every
+    theta in (1/2, 3/2], characteristics as c_L exist (existsKappaThetaCell). If
+    Lambda charges (-infinity, 0) and omega+ > 0 is a root of kappa with kappa
+    finite near omega+ and kappa'(omega+) > 0, then on a suitable realization of
+    the cell system the tilted laws P^+_x exist for all x > 0 at once
+    (existsTiltedLaw); if moreover Cramer's hypothesis holds (0 < omega- <
+    omega+, kappa(omega-) = 0, kappa finite on [omega-, omega+], finite right
+    derivative at omega-), a measurable intrinsic area measure exists
+    (existsAreaMeasure) and so does the area-tilted law P^-_x for it
+    (existsAreaTiltedLaw).
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J80, 60G44, 60G18, 60G51, 05C80]
+sources:
+  - title: "Martingales in self-similar growth-fragmentations and their connections with random planar maps"
+    authors: [Jean Bertoin, Timothy Budd, Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1605.00581v2
+    type: paper
+    location: https://arxiv.org/abs/1605.00581v2
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Probab. Theory Related Fields 172 (2018), no. 3, 663-724,
+      doi:10.1007/s00440-017-0818-5, with the same numbering. Igor Kortchemski,
+      a coauthor of the paper, made the formalization; the other three
+      coauthors did not take part in it. The paper is not redistributed in this
+      repository and is not covered by the code license.
+  - title: "Peeling random planar maps"
+    authors: [Nicolas Curien]
+    type: lecture notes
+    location: Saint-Flour lecture notes (2023), Definition 13.8
+    relationship: background
+    note: >-
+      The print omits the definition of the dual ball used in Theorem 6.8; the
+      formalization follows Definition 13.8 of these notes.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/planar-maps-growth-fragmentations
+    relationship: builds-on
+    note: >-
+      Lake dependency, commit 4f3afcd89238acb211458ae574dea8ad35a3b747: the
+      formalization of arXiv:1507.02265, whose growth-fragmentations and peeling
+      this paper builds on; peeling of planar maps, convergence in law on the
+      Skorokhod space, tools for cell systems. The Challenges do not import it;
+      the Maps Challenge restates the definitions it needs from it.
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      Lake dependency (package bgw), v1.1.0, commit
+      099711584b85c3fbd80ed0601fe9f370fe074f5f: Levy, compound Poisson and stable
+      processes, renewal theory, the Skorokhod space, random walks and trees.
+      The Challenges do not use it.
+  - id: https://github.com/igor-kortchemski/self-similar-markov-chains
+    relationship: builds-on
+    note: >-
+      Lake dependency, commit c9b713cd69849bb387cb3d0ffbec9bbb42d782de: the
+      invariance principle for self-similar Markov chains, used for Proposition
+      6.6 and in the proof of Theorem 6.8. The Challenges do not use it.
+  - id: https://github.com/igor-kortchemski/percolation-looptrees
+    relationship: builds-on
+    note: >-
+      Lake dependency, commit 02f94cff7f342caefcb407fb1f0c53bcdf042eb8: facts on
+      planar submaps, used for Proposition 6.3. The Challenges do not use it.
+  - id: https://github.com/igor-kortchemski/random-stable-looptrees
+    relationship: builds-on
+    note: >-
+      Dependency of the dependencies above, commit
+      2a463e3e244c8fd31676d6b6dbb7047bdf497ab2. The Challenges do not use it.
+status:
+  scope: >-
+    The repository proves 38 theorems: all 24 numbered results of the paper
+    (Lemma 2.1, Proposition 2.2, Lemma 2.3, Lemma 3.2, Theorem 3.3, Lemma 3.4,
+    Corollary 3.5, Lemma 3.6, Theorem 3.7, Proposition 4.1, Theorem 4.2, Lemma
+    4.3, Corollaries 4.4 and 4.5, Proposition 4.6, Theorem 4.7, Theorem 5.1,
+    Proposition 5.2, Propositions 6.1, 6.3, 6.4 and 6.6, Corollary 6.7, Theorem
+    6.8) and 14 companion statements, with no cited result assumed. This entry
+    compares twelve of them, listed in comparator/maps.json and restated in
+    GrowthFragmentationMartingalesChallenge/Maps.lean with Mathlib imports only:
+    Proposition 6.6 and Theorem 6.8, and the companion statements
+    existsCellDriving, existsShift, existsKappaThetaCell,
+    weightClassNondegenerate, explicitWeightInClass, existsInfiniteBoltzmann,
+    existsExhaustiveAlgorithm, existsTiltedLaw, existsAreaMeasure and
+    existsAreaTiltedLaw. Both results use the corrected class of weight
+    sequences; Theorem 6.8 has the time speed 2 c_q/a_q and the dual ball
+    defined as above. Theorems 3.3, 3.7, 4.2, 4.7 and 5.1, Corollaries 3.5 and
+    6.7 and Proposition 5.2 are compared in the entry Martingales. The other
+    numbered results, among them Corollaries 4.4 and 4.5 and Proposition 6.4,
+    are proved in the repository and are not part of a Palomar entry. The
+    remarks of the paper are not formalized.
+  # The sorries of the Challenges are deliberate and are not counted here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: GrowthFragmentationMartingales.proposition6_6
+      file: GrowthFragmentationMartingales/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/maps.json
+    - declaration: GrowthFragmentationMartingales.theorem6_8
+      file: GrowthFragmentationMartingales/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/maps.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude Opus, Claude Sonnet, GPT-6.2 Sol, GPT-6.3 Astra, Gemini Carbon High, Kimi]
+      framework: Claude Code and OpenAI Codex
+      tool_setup: >-
+        Lean 4.35.0 and Mathlib v4.35.0. Claude Code ran Claude Opus and Sonnet as
+        coordinator, workers and auditors; OpenAI Codex ran GPT-6.2 Sol for
+        proofs and GPT-6.3 Astra for proof routes and statement reviews; Kimi
+        (Moonshot AI) models wrote a few routine proofs; Gemini Carbon High
+        (Google) made blind statement reviews. Lean's Comparator, leanchecker
+        and NanoDa check the Challenges against the Solutions.
+      cost:
+        wall_time: three days, 19 to 21 December 2026
+        spend_usd: subscription-based
+        hardware: local workstations for the Lean builds; models through their vendors' services
+      prompting_notes: >-
+        Formalize every numbered result of the paper, self-contained, preserving
+        hypotheses, quantifiers and boundary cases; when a printed statement is
+        faulty, state the corrected form and record the departure.
+  spend_usd: subscription-based
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    As FORMALIZATION_REPORT.md records. Corrections in this entry. (1) The
+    weight sequences are those of the class above, in place of the printed
+    "admissible, critical and non-generic with q_k ~ c gamma^{k-1}
+    k^{-1-theta}", which does not tie gamma to the radius of f_q (the reviews
+    recorded a generic critical sequence meeting the printed conditions for
+    which Proposition 6.1 fails); this affects Proposition 6.6, Theorem 6.8 and
+    the companions on maps. (2) The time speed of Theorem 6.8 is 2 c_q/a_q, where
+    the paper prints c_q/a_q; Lean proves the convergence with 2 c_q/a_q for the
+    dual ball defined above, and since the limit is not constant, the two speeds
+    give different limits. (3) Cramer's hypothesis requires omega- > 0 in the
+    companions existsAreaMeasure and existsAreaTiltedLaw (in Theorem 6.8,
+    omega- = theta + 1/2 > 0).
+    Forms, Proposition 6.6: it assumes, as the paper does at the start of its
+    Section 6.4, that the algorithm never stops while a hole remains, and
+    resolves equal perimeters by the first new cycle; the limits are cell
+    processes with exponents kappa_theta(omega+- + .), which Proposition 5.2(iv)
+    identifies with stable processes conditioned to stay positive or to die
+    continuously at 0; theta = 1 is included.
+    Forms, Theorem 6.8: the print omits the definition of Ball_r, supplied as in
+    Definition 13.8 of Curien's Peeling random planar maps; heights are read at
+    floor(l^{theta - 1} t); two conclusions are added, the convergence of the
+    series defining a_q and the almost sure summability of the limits under the
+    three laws; the growth-fragmentation with cumulant kappa_theta is built from
+    characteristics in locally largest form; the laws P^+_1 and P^-_1 of the
+    paper are the laws under the tilted law at omega+ and under the law tagging
+    a leaf by the intrinsic area at omega-.
+    Conventions: maps up to rooted isomorphism; P^(l)_inf characterized as a
+    local limit; Psi in the cut-off convention of the paper's footnote;
+    kappa_theta written with the reflection formula; laws fixed by quantifying
+    over every probability space carrying the drivers; P^+_x existing on a
+    suitable realization only.
+    The repository has ten corrections in all, the others in Lemma 3.4(ii),
+    Corollary 3.5(ii), Theorems 4.2 and 4.7, Lemma 4.3 (the entrance law from
+    0), Theorem 5.1, Proposition 5.2 and Proposition 6.4.
+review:
+  status: self-assessed
+  notes: >-
+    The statements were audited against the paper by Claude Sonnet auditors and
+    reviewed blind and separately by GPT-6.3 Astra and Gemini Carbon High; a
+    statement was approved provisionally when both approved the same version,
+    before proof work on it (one companion, existsShift, was proved while its
+    second review was pending, which then approved it). The speed 2 c_q/a_q was
+    adopted before the proof, on a proposal of GPT-6.3 Astra, after a Claude Opus
+    audit had found the printed factor likely wrong, pending a Lean proof;
+    Theorem 6.8 is proved with this speed. Igor Kortchemski ratified the
+    approvals and the decisions on corrected readings on 20 December 2026;
+    FORMALIZATION_REPORT.md gives the history. The kernel checks every proof; no
+    human line-by-line review of the proofs is claimed. Earlier checks: these
+    statements were first compared in two entries of a six-entry interface; the
+    local Comparator, leanchecker and NanoDa runs passed on 21 December 2026 for
+    the entry with Proposition 6.6 and on 22 December 2026 for the entry with
+    Theorem 6.8, the latter after one proof step was rewritten so that the
+    kernel replay stays under 14 GB of memory (no statement changed); CI and the
+    full Palomar preflights of both passed on commit f1de55d on 22 December
+    2026. The interface was then merged into two entries, with the statements
+    unchanged. Checks of this entry: the local Comparator run of
+    comparator/maps.json (comparison, axioms, leanchecker and NanoDa) passed on
+    22 December 2026.
+alignment:
+  namespace: GrowthFragmentationMartingales
+  statements:
+    - source: 'Section 2.2, cell systems'
+      lean: GrowthFragmentationMartingales.existsCellDriving
+      module: GrowthFragmentationMartingales.Statements.Sections23
+      status: proved
+      note: 'Cell systems exist for all characteristics; added; compared'
+    - source: 'Lemma 2.1, shifted characteristics'
+      lean: GrowthFragmentationMartingales.existsShift
+      module: GrowthFragmentationMartingales.Statements.Sections23
+      status: proved
+      note: 'Characteristics with exponent kappa(omega + .) exist; added; compared'
+    - source: 'Proposition 5.2, the family kappa_theta'
+      lean: GrowthFragmentationMartingales.existsKappaThetaCell
+      module: GrowthFragmentationMartingales.Statements.Section6
+      status: proved
+      note: 'Locally largest characteristics with cumulant kappa_theta exist; added; compared'
+    - source: 'Section 6.1, partition functions'
+      lean: GrowthFragmentationMartingales.weightClassNondegenerate
+      module: GrowthFragmentationMartingales.Statements.Section6
+      status: proved
+      note: 'Finite positive partition functions, probability laws; added; compared'
+    - source: 'Section 6.1, explicit weight sequence'
+      lean: GrowthFragmentationMartingales.explicitWeightInClass
+      module: GrowthFragmentationMartingales.Statements.Section6
+      status: proved
+      note: 'The explicit example belongs to the class; added; compared'
+    - source: 'Section 6.3, infinite Boltzmann map'
+      lean: GrowthFragmentationMartingales.existsInfiniteBoltzmann
+      module: GrowthFragmentationMartingales.Statements.Section6
+      status: proved
+      note: 'The local limit exists; added; compared'
+    - source: 'Section 6.4, peeling algorithms'
+      lean: GrowthFragmentationMartingales.existsExhaustiveAlgorithm
+      module: GrowthFragmentationMartingales.Statements.Section6
+      status: proved
+      note: 'An algorithm that never stops while a hole remains exists; added; compared'
+    - source: 'Section 4.1, tilted law'
+      lean: GrowthFragmentationMartingales.existsTiltedLaw
+      module: GrowthFragmentationMartingales.Statements.Section4
+      status: proved
+      note: 'The tilted laws exist on a suitable realization, for all x > 0; added; compared'
+    - source: 'Section 2.3, intrinsic area measure'
+      lean: GrowthFragmentationMartingales.existsAreaMeasure
+      module: GrowthFragmentationMartingales.Statements.Sections23
+      status: proved
+      note: 'A measurable intrinsic area measure exists; added; compared'
+    - source: 'Section 4.3, tagging by the intrinsic area'
+      lean: GrowthFragmentationMartingales.existsAreaTiltedLaw
+      module: GrowthFragmentationMartingales.Statements.Section4
+      status: proved
+      note: 'The area-tilted law exists; added; compared'
+    - source: 'Proposition 6.6'
+      lean: GrowthFragmentationMartingales.proposition6_6
+      module: GrowthFragmentationMartingales.Statements.Section6
+      status: proved
+      note: 'Scaling limits of the distinguished cycles under the three laws; corrected weight class; compared'
+    - source: 'Theorem 6.8'
+      lean: GrowthFragmentationMartingales.theorem6_8
+      module: GrowthFragmentationMartingales.Statements.Section6
+      status: proved
+      note: 'Slicing at heights; speed 2 c_q/a_q and corrected weight class; Ball_r defined; compared'
+acknowledgements: >-
+  Lean, Mathlib, random-trees-lean, percolation-looptrees,
+  self-similar-markov-chains, planar-maps-growth-fragmentations and
+  random-stable-looptrees.

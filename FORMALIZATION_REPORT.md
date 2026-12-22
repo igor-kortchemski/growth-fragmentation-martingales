@@ -28,8 +28,9 @@ are in the namespace `GrowthFragmentationMartingales`. Notation is that of the p
 Each statement is a proposition `Name : Prop` in a module `GrowthFragmentationMartingales.Statements.*`
 (`Sections23`, `Section4`, `Section5` or `Section6`), and the theorem `name : Name`, with a
 lowercase initial, is in `GrowthFragmentationMartingales/Results.lean`. All 38 are proved.
-"Entries" lists the Palomar entries whose Challenge, `GrowthFragmentationMartingalesChallenge/X.lean`, states the result;
-C1–C10 refer to the [corrections](#corrections-to-the-paper).
+"Entries" lists the Palomar entries, Martingales or Maps, whose Challenge,
+`GrowthFragmentationMartingalesChallenge/Martingales.lean` or
+`GrowthFragmentationMartingalesChallenge/Maps.lean`, states the result; C1–C10 refer to the [corrections](#corrections-to-the-paper).
 
 | Paper | Lean | Module | Entries | Statement |
 | --- | --- | --- | --- | --- |
@@ -37,45 +38,45 @@ C1–C10 refer to the [corrections](#corrections-to-the-paper).
 | Proposition 2.2 | `proposition2_2` | `Sections23` | — | for every root $\omega\ge0$ of $\kappa$, $X(t)^\omega+\sum_{0<s\le t,\,s<\zeta}\lvert\Delta_-X(s)\rvert^\omega$ is a uniformly integrable martingale with the printed terminal value |
 | Lemma 2.3 | `lemma2_3` | `Sections23` | — | $\mathcal M^-(1)\in L^{\omega_+/\omega_-}$; for a non-geometric cell, $\mathcal P_x(\mathcal M^-(\infty)>t)\sim Ct^{-\omega_+/\omega_-}$, and $\mathcal M^-(\infty)\in L^r$ iff $r<\omega_+/\omega_-$ (C1) |
 | Lemma 3.2 | `lemma3_2` | `Sections23` | — | branching property of the enriched growth-fragmentation $\bar{\mathbf X}$ at a fixed time |
-| Theorem 3.3 | `theorem3_3` | `Sections23` | A | many-to-one: $\mathbb E_x\sum_i f(X_i(t))=\mathbb E^+_x[(x/Y^+(t))^{\omega_+}f(Y^+(t));\,Y^+(t)\text{ alive}]$ |
+| Theorem 3.3 | `theorem3_3` | `Sections23` | Martingales | many-to-one: $\mathbb E_x\sum_i f(X_i(t))=\mathbb E^+_x[(x/Y^+(t))^{\omega_+}f(Y^+(t));\,Y^+(t)\text{ alive}]$ |
 | Lemma 3.4 | `lemma3_4` | `Sections23` | — | (i) $\int_0^\infty E_x(X(t)^{q+\alpha})\,dt=-x^q/\Psi(q)$ if $\Psi(q)<0$, $\infty$ otherwise; (ii) characterization of the transition kernel (C2) |
-| Corollary 3.5 | `corollary3_5` | `Sections23` | A | $M^\pm$ are martingales or supermartingales according to the sign of $\alpha$; tail equivalents of $\mathbb E_xM^\pm(t)$ (C1, C3) |
+| Corollary 3.5 | `corollary3_5` | `Sections23` | Martingales | $M^\pm$ are martingales or supermartingales according to the sign of $\alpha$; tail equivalents of $\mathbb E_xM^\pm(t)$ (C1, C3) |
 | Lemma 3.6 | `lemma3_6` | `Sections23` | — | $M^+(t)=\lim_n\mathcal E_x(\mathcal M^+(n)\mid\bar{\mathcal F}_t)$ a.s., and in $L^1$ if $\alpha\le0$ |
-| Theorem 3.7 | `theorem3_7` | `Sections23` | A | $\mathcal E_x(\mathcal M^-(\infty)\mid\bar{\mathcal F}_t)=\mathcal A(\{b_\ell\le t\})+M^-(t)$; for $\alpha\ge0$, $\mathcal A(\{b_\ell<\infty\})=0$, $M^-$ bounded in $L^p$ for $p<\omega_+/\omega_-$, $M^-(\infty)=\mathcal M^-(\infty)$ (C1) |
+| Theorem 3.7 | `theorem3_7` | `Sections23` | Martingales | $\mathcal E_x(\mathcal M^-(\infty)\mid\bar{\mathcal F}_t)=\mathcal A(\{b_\ell\le t\})+M^-(t)$; for $\alpha\ge0$, $\mathcal A(\{b_\ell<\infty\})=0$, $M^-$ bounded in $L^p$ for $p<\omega_+/\omega_-$, $M^-(\infty)=\mathcal M^-(\infty)$ (C1) |
 | Proposition 4.1 | `proposition4_1` | `Section4` | — | $x^{\omega_+}\widehat{\mathcal E}^+_x[f(\hat{\mathcal X}(t))B]=\mathcal E_x[\sum_iX_i(t)^{\omega_+}f(X_i(t))B]$ for $\bar{\mathcal F}_t$-measurable $B\ge0$ |
-| Theorem 4.2 | `theorem4_2` | `Section4` | B | spinal decomposition under $\widehat{\mathcal P}^+_1$: law of the tagged cell and its generation; side families independent with laws $\mathbb P_x$ (C4) |
+| Theorem 4.2 | `theorem4_2` | `Section4` | Martingales | spinal decomposition under $\widehat{\mathcal P}^+_1$: law of the tagged cell and its generation; side families independent with laws $\mathbb P_x$ (C4) |
 | Lemma 4.3 | `lemma4_3` | `Section4` | — | for $\alpha<0$ and $\kappa(q)\le0$, $F_q(\mathbf X(t))<\infty$ a.s. under $\mathcal Q^+_0$ (C5) |
-| Corollary 4.4 | `corollary4_4` | `Section4` | B | for $\alpha<0$ and $\Lambda((0,\infty))=0$, $\mathbb P^+_x\to\mathbb P^+_0$ as $x\to0$ in finite-dimensional laws in $\ell^q$, $\kappa(q)\le0$ |
-| Corollary 4.5 | `corollary4_5` | `Section4` | B | for $\alpha<0$ and $\Lambda((0,\infty))=0$, $\mathbb P_1(\epsilon>t)\asymp t^{\omega_+/\alpha}$ |
+| Corollary 4.4 | `corollary4_4` | `Section4` | — | for $\alpha<0$ and $\Lambda((0,\infty))=0$, $\mathbb P^+_x\to\mathbb P^+_0$ as $x\to0$ in finite-dimensional laws in $\ell^q$, $\kappa(q)\le0$ |
+| Corollary 4.5 | `corollary4_5` | `Section4` | — | for $\alpha<0$ and $\Lambda((0,\infty))=0$, $\mathbb P_1(\epsilon>t)\asymp t^{\omega_+/\alpha}$ |
 | Proposition 4.6 | `proposition4_6` | `Section4` | — | $\mathcal E_x[\sum_iX_i(t)^{\omega_-}f(X_i(t))B]=x^{\omega_-}\widehat{\mathcal E}^-_x[f(\hat{\mathcal X}(t))B]$ (C1) |
-| Theorem 4.7 | `theorem4_7` | `Section4` | B | spinal decomposition under $\widehat{\mathcal P}^-_1$ (C1, C4) |
-| Theorem 5.1 | `theorem5_1` | `Section5` | C | characterization of the exponents $\kappa_L(w+\cdot)$ of cumulants in locally largest form (C6) |
-| Proposition 5.2 | `proposition5_2` | `Section5` | C | hypergeometric $\Phi^+$: classification, killing rate, stable identification, the family $\kappa_\theta$ (C7) |
+| Theorem 4.7 | `theorem4_7` | `Section4` | Martingales | spinal decomposition under $\widehat{\mathcal P}^-_1$ (C1, C4) |
+| Theorem 5.1 | `theorem5_1` | `Section5` | Martingales | characterization of the exponents $\kappa_L(w+\cdot)$ of cumulants in locally largest form (C6) |
+| Proposition 5.2 | `proposition5_2` | `Section5` | Martingales | hypergeometric $\Phi^+$: classification, killing rate, stable identification, the family $\kappa_\theta$ (C7) |
 | Proposition 6.1 | `proposition6_1` | `Section6` | — | $W^{(\ell)}_n\sim c_0\,h^\uparrow(\ell)\,\gamma^{-\ell}\,n^{-4(\theta+1)/(2\theta+1)}$ (C9) |
 | Proposition 6.3 | `proposition6_3` | `Section6` | — | law of the peeling exploration under $\mathbb P^{(\ell)}$, $\mathbb P^{(\ell)}_\bullet$, $\mathbb P^{(\ell)}_\infty$, and laws of the fillings of the holes (C9) |
-| Proposition 6.4 | `proposition6_4` | `Section6` | D | the cycle and area martingales (C8, C9) |
-| Proposition 6.6 | `proposition6_6` | `Section6` | D | scaling limits of the perimeters of the distinguished cycles under the three laws (C9) |
-| Corollary 6.7 | `corollary6_7` | `Section6` | E | $\mathcal M^-_\theta(\infty)$ has the law of $\mathfrak S(1/(\theta+1/2))$, $\theta\in(1/2,3/2]$ |
-| Theorem 6.8 | `theorem6_8` | `Section6` | F | slicing at heights, $1<\theta<3/2$ (C9, C10) |
+| Proposition 6.4 | `proposition6_4` | `Section6` | — | the cycle and area martingales (C8, C9) |
+| Proposition 6.6 | `proposition6_6` | `Section6` | Maps | scaling limits of the perimeters of the distinguished cycles under the three laws (C9) |
+| Corollary 6.7 | `corollary6_7` | `Section6` | Martingales | $\mathcal M^-_\theta(\infty)$ has the law of $\mathfrak S(1/(\theta+1/2))$, $\theta\in(1/2,3/2]$ |
+| Theorem 6.8 | `theorem6_8` | `Section6` | Maps | slicing at heights, $1<\theta<3/2$ (C9, C10) |
 
 Companion statements, proved:
 
 | Lean | Module | Entries | Statement |
 | --- | --- | --- | --- |
-| `existsCellDriving` | `Sections23` | A–F | for all characteristics, independent drivers indexed by the Ulam tree exist |
-| `existsShift` | `Sections23` | A, B, C, D | if $\kappa(\omega)=0$, $\omega>0$ and $\kappa<\infty$ on $[\omega,\omega+r]$, characteristics with exponent $\kappa(\omega+\cdot)$ exist |
-| `existsAreaMeasure` | `Sections23` | A, B, F | under Cramér's hypothesis, a measurable intrinsic area measure exists on every cell system |
-| `existsTiltedLaw` | `Section4` | B, F | on a suitable realization of the cell system, $\widehat{\mathcal P}^+_x$ exists for all $x>0$ at once |
-| `existsMarkedDriver` | `Section4` | B | the marked spine drivers at $\omega_+$ and at $\omega_-$ exist |
-| `existsAreaTiltedLaw` | `Section4` | B, F | $\widehat{\mathcal P}^-_x$ exists for every measurable intrinsic area measure |
-| `existsEntranceLaw` | `Section4` | B | for $\alpha<0$ and non-lattice $\eta^+$, the entrance law $Q^+_0$ from 0 exists (C5) |
-| `existsStableProcess` | `Section5` | C | strictly $\theta$-stable processes with positivity parameter $\rho$ and any time constant exist, for all admissible $(\theta,\rho)$ |
-| `weightClassNondegenerate` | `Section6` | D, F | the partition functions are finite and positive, and $\mathbb P^{(\ell)}$, $\mathbb P^{(\ell)}_\bullet$ are probability measures |
-| `explicitWeightInClass` | `Section6` | D, F | the explicit weight sequence given in Section 6 belongs to the class, $1/2<\theta<3/2$ |
-| `existsInfiniteBoltzmann` | `Section6` | D, F | the infinite Boltzmann map $\mathbb P^{(\ell)}_\infty$ exists |
-| `existsExhaustiveAlgorithm` | `Section6` | D | a peeling algorithm that never stops while a hole remains exists |
-| `existsPositiveStable` | `Section6` | E | the positive stable law with Laplace transform $\exp(-(\Gamma(1+1/\beta)s)^\beta)$ exists, $0<\beta<1$ |
-| `existsKappaThetaCell` | `Section6` | D, E, F | for $1/2<\theta\le3/2$, unkilled characteristics in locally largest form with cumulant $\kappa_\theta$ exist |
+| `existsCellDriving` | `Sections23` | Martingales, Maps | for all characteristics, independent drivers indexed by the Ulam tree exist |
+| `existsShift` | `Sections23` | Martingales, Maps | if $\kappa(\omega)=0$, $\omega>0$ and $\kappa<\infty$ on $[\omega,\omega+r]$, characteristics with exponent $\kappa(\omega+\cdot)$ exist |
+| `existsAreaMeasure` | `Sections23` | Martingales, Maps | under Cramér's hypothesis, a measurable intrinsic area measure exists on every cell system |
+| `existsTiltedLaw` | `Section4` | Martingales, Maps | on a suitable realization of the cell system, $\widehat{\mathcal P}^+_x$ exists for all $x>0$ at once |
+| `existsMarkedDriver` | `Section4` | Martingales | the marked spine drivers at $\omega_+$ and at $\omega_-$ exist |
+| `existsAreaTiltedLaw` | `Section4` | Martingales, Maps | $\widehat{\mathcal P}^-_x$ exists for every measurable intrinsic area measure |
+| `existsEntranceLaw` | `Section4` | — | for $\alpha<0$ and non-lattice $\eta^+$, the entrance law $Q^+_0$ from 0 exists (C5) |
+| `existsStableProcess` | `Section5` | Martingales | strictly $\theta$-stable processes with positivity parameter $\rho$ and any time constant exist, for all admissible $(\theta,\rho)$ |
+| `weightClassNondegenerate` | `Section6` | Maps | the partition functions are finite and positive, and $\mathbb P^{(\ell)}$, $\mathbb P^{(\ell)}_\bullet$ are probability measures |
+| `explicitWeightInClass` | `Section6` | Maps | the explicit weight sequence given in Section 6 belongs to the class, $1/2<\theta<3/2$ |
+| `existsInfiniteBoltzmann` | `Section6` | Maps | the infinite Boltzmann map $\mathbb P^{(\ell)}_\infty$ exists |
+| `existsExhaustiveAlgorithm` | `Section6` | Maps | a peeling algorithm that never stops while a hole remains exists |
+| `existsPositiveStable` | `Section6` | Martingales | the positive stable law with Laplace transform $\exp(-(\Gamma(1+1/\beta)s)^\beta)$ exists, $0<\beta<1$ |
+| `existsKappaThetaCell` | `Section6` | Martingales, Maps | for $1/2<\theta\le3/2$, unkilled characteristics in locally largest form with cumulant $\kappa_\theta$ exist |
 
 ## Corrections to the paper
 
@@ -313,23 +314,32 @@ All dates are 2026.
   that review then approved it.
 - **Ratification.** Igor Kortchemski ratified every statement-level provisional approval on 20
   December, after proof work had begun on the provisionally approved statements.
-- **Challenges.** A Claude Sonnet auditor reviewed the docstrings of the six Challenges; the fixes
-  changed comments only.
+- **Challenges.** A Claude Sonnet auditor reviewed the docstrings of the six Challenges of the
+  first interface (see [Verification](#verification)); the fixes changed comments only.
 
 The kernel checked every proof. No human line-by-line review of the proofs is claimed.
 
 ## Verification
 
 The [Challenges](#result-correspondence) restate the compared results, and every definition they
-use, importing only Mathlib. Their `sorry`s are deliberate, since a Challenge only states. Entry A
-compares 6 declarations, B 11, C 5, D 9, E 4 and F 9, listed in `comparator/A.json` to
-`comparator/F.json`; each entry includes the companion statements that its main results need.
+use, importing only Mathlib. Their `sorry`s are deliberate, since a Challenge only states. The
+entry Martingales compares 17 declarations, listed in `comparator/martingales.json`: eight numbered
+results and nine companion statements. The entry Maps compares 12, listed in `comparator/maps.json`:
+two numbered results and ten companion statements.
+
+The interface first had six entries, A to F, which also compared Corollaries 4.4 and 4.5,
+Proposition 6.4 and `existsEntranceLaw`. On 22 December 2026, after a review by GPT-6.3 Astra, it
+was merged into the present two, with the statements unchanged. The checks below that name entries
+A to F were made on the six-entry interface.
 
 - **Statements frozen:** on 21 December 2026, on the Lean sources of the first public commit, a check
   against the second freeze record confirmed that the frozen statements and definitions are
   unchanged, that each of the 38 theorems proves its frozen statement, and that each uses only
   `propext`, `Classical.choice` and `Quot.sound`.
-- **Local Comparator:** `scripts/local_compare.py`, run for each configuration, also replays the
+- **Local Comparator, two entries:** `scripts/local_compare.py` with `comparator/martingales.json` and
+  `comparator/maps.json`, on 22 December 2026: both passed (statements and reachable constants
+  match, only permitted axioms, Solution replayed in `leanchecker` and NanoDa).
+- **Local Comparator, six entries:** `scripts/local_compare.py`, run for each configuration, also replays the
   Solution in `leanchecker` and NanoDa. On 21 December 2026, on the
   Lean sources of the first public commit, entries A to E passed: statements and reachable
   constants match, only permitted axioms are used, and both kernel replays accept the Solution.
@@ -339,13 +349,12 @@ compares 6 declarations, B 11, C 5, D 9, E 4 and F 9, listed in `comparator/A.js
   explicit proof by cases (no statement changed), eleven unused modules were removed, and entry F
   passed all checks, its replay staying under 14 GB. The Challenge and Solution modules were also
   renamed, with unchanged contents, because a dependency defines modules of the same names.
-- **CI and clean build:** the [CI workflow](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943033026) passed on commit `f1de55d` on
+- **CI and clean build, six entries:** the [CI workflow](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943033026) passed on commit `f1de55d` on
   22 December 2026: a build from a fresh clone on a GitHub runner, the six Challenges and
   Solutions, and the axioms of the 38 theorems (only `propext`, `Classical.choice`,
   `Quot.sound`).
-- **Palomar preflight:** the full mechanical preflight of Palomar's official verifier (pipeline
+- **Palomar preflight, six entries:** the full mechanical preflight of Palomar's official verifier (pipeline
   `3b141ab`, profile `palomar-standard-v1`) passed on commit `f1de55d` on 22 December 2026 for
   each entry: [A](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943053805), [B](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943065884), [C](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943077674), [D](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943089235), [E](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943100158), [F](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943113489). Its only warning, for each entry, is that the Challenge exceeds the
   preferred review size of 32 KiB and 300 lines (the limits are 1,000 lines and 100 KiB). This is
-  the submitter's check, distinct from Palomar's own verification of a submitted commit. Later
-  commits change documentation only.
+  the submitter's check, distinct from Palomar's own verification of a submitted commit.

@@ -2,11 +2,11 @@
 
 [![CI](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-The CI badge shows the build of the current `main`: the library, the six Challenges and their
-Solutions, and the axioms of the 38 theorems. On 22 December 2026, the full preflight of
-[Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations, passed on commit
-`f1de55d` for all six entries: [A](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943053805), [B](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943065884), [C](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943077674), [D](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943089235), [E](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943100158), [F](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/50943113489). Later commits change documentation only. Details are in the
-[report](FORMALIZATION_REPORT.md#verification).
+The CI badge shows the build of the current `main`: the library, the two Challenges and their
+Solutions, and the axioms of the 38 theorems. The main results are presented in two entries for
+[Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations: Martingales and
+Maps. The full Palomar preflight of these two entries is recorded in the report.
+Details are in the [report](FORMALIZATION_REPORT.md#verification).
 
 This is a Lean 4 and Mathlib formalization of *Martingales in self-similar growth-fragmentations
 and their connections with random planar maps* by Jean Bertoin, Timothy Budd, Nicolas Curien and
@@ -41,26 +41,23 @@ heights gives the growth-fragmentation itself (Theorem 6.8).
 
 Names are in the namespace `GrowthFragmentationMartingales`. The statements are in
 [Statements](GrowthFragmentationMartingales/Statements) and the theorems in
-[Results.lean](GrowthFragmentationMartingales/Results.lean). The table lists the 13 results compared
-in the six Palomar entries.
+[Results.lean](GrowthFragmentationMartingales/Results.lean). The table lists the ten results compared
+in the two Palomar entries.
 
 | Entry | Paper | Lean | Statement |
 | --- | --- | --- | --- |
-| A | Theorem 3.3 | [`theorem3_3`](GrowthFragmentationMartingales/Statements/Sections23.lean) | many-to-one: $\mathbb E_x\sum_i f(X_i(t))=\mathbb E_x[(x/Y^+(t))^{\omega_+}f(Y^+(t));\,Y^+(t)\text{ alive}]$ |
-| A | Corollary 3.5 | [`corollary3_5`](GrowthFragmentationMartingales/Statements/Sections23.lean) | $M^\pm$ are martingales or supermartingales according to the sign of $\alpha$; tail equivalents of $\mathbb E_x M^\pm(t)$ for non-lattice spines |
-| A | Theorem 3.7 | [`theorem3_7`](GrowthFragmentationMartingales/Statements/Sections23.lean) | $\mathcal E_x(\mathcal M^-(\infty)\mid\bar{\mathcal F}_t)=\mathcal A(\{b_\ell\le t\})+M^-(t)$; for $\alpha\ge0$, $M^-$ is bounded in $L^p$, $p<\omega_+/\omega_-$, and $M^-(t)\to\mathcal M^-(\infty)$ a.s. |
-| B | Theorems 4.2, 4.7 | [`theorem4_2`](GrowthFragmentationMartingales/Statements/Section4.lean), [`theorem4_7`](GrowthFragmentationMartingales/Statements/Section4.lean) | spinal decompositions under $\widehat{\mathcal P}^+_1$ and $\widehat{\mathcal P}^-_1$ |
-| B | Corollary 4.4 | [`corollary4_4`](GrowthFragmentationMartingales/Statements/Section4.lean) | for $\alpha<0$ and no positive jumps, $\mathbb P^+_x\to\mathbb P^+_0$ as $x\to0$, finite-dimensional laws in $\ell^q$ |
-| B | Corollary 4.5 | [`corollary4_5`](GrowthFragmentationMartingales/Statements/Section4.lean) | for $\alpha<0$ and no positive jumps, $\mathbb P_1(\epsilon>t)\asymp t^{\omega_+/\alpha}$ |
-| C | Theorem 5.1 | [`theorem5_1`](GrowthFragmentationMartingales/Statements/Section5.lean) | $\Phi=\kappa_L(w+\cdot)$ for a cumulant $\kappa_L$ in locally largest form iff a symmetry test and an analytic test hold; then $\kappa_L$ is unique and explicit |
-| C | Proposition 5.2 | [`proposition5_2`](GrowthFragmentationMartingales/Statements/Section5.lean) | hypergeometric $\Phi^+$: classification, killing rate $2\cos(\pi\hat\gamma)\Gamma(2\theta)/\Gamma(\theta)$, stable processes, the family $\kappa_\theta$ |
-| D | Proposition 6.4 | [`proposition6_4`](GrowthFragmentationMartingales/Statements/Section6.lean) | the cycle and area martingales of a peeling exploration |
-| D | Proposition 6.6 | [`proposition6_6`](GrowthFragmentationMartingales/Statements/Section6.lean) | $\ell^{-1}P(\lfloor\ell^\theta t\rfloor)$ converges to $Y^+_\theta$, $X^{(-\theta)}_\theta$, $Y^-_\theta$ at time $\mathsf c_{\mathbf q}t$ |
-| E | Corollary 6.7 | [`corollary6_7`](GrowthFragmentationMartingales/Statements/Section6.lean) | $\mathcal M^-_\theta(\infty)$ has the law of $\mathfrak S(1/(\theta+1/2))$, for $\theta\in(1/2,3/2]$ |
-| F | Theorem 6.8 | [`theorem6_8`](GrowthFragmentationMartingales/Statements/Section6.lean) | slicing at heights: $\ell^{-1}\mathbf L(\ell^{\theta-1}t)\to\mathbf X^{(1-\theta)}_\theta(2\mathsf c_{\mathbf q}t/\mathsf a_{\mathbf q})$, $1<\theta<3/2$, under three laws |
+| Martingales | Theorem 3.3 | [`theorem3_3`](GrowthFragmentationMartingales/Statements/Sections23.lean) | many-to-one: $\mathbb E_x\sum_i f(X_i(t))=\mathbb E_x[(x/Y^+(t))^{\omega_+}f(Y^+(t));\,Y^+(t)\text{ alive}]$ |
+| Martingales | Corollary 3.5 | [`corollary3_5`](GrowthFragmentationMartingales/Statements/Sections23.lean) | $M^\pm$ are martingales or supermartingales according to the sign of $\alpha$; tail equivalents of $\mathbb E_x M^\pm(t)$ for non-lattice spines |
+| Martingales | Theorem 3.7 | [`theorem3_7`](GrowthFragmentationMartingales/Statements/Sections23.lean) | $\mathcal E_x(\mathcal M^-(\infty)\mid\bar{\mathcal F}_t)=\mathcal A(\{b_\ell\le t\})+M^-(t)$; for $\alpha\ge0$, $M^-$ is bounded in $L^p$, $p<\omega_+/\omega_-$, and $M^-(t)\to\mathcal M^-(\infty)$ a.s. |
+| Martingales | Theorems 4.2, 4.7 | [`theorem4_2`](GrowthFragmentationMartingales/Statements/Section4.lean), [`theorem4_7`](GrowthFragmentationMartingales/Statements/Section4.lean) | spinal decompositions under $\widehat{\mathcal P}^+_1$ and $\widehat{\mathcal P}^-_1$ |
+| Martingales | Theorem 5.1 | [`theorem5_1`](GrowthFragmentationMartingales/Statements/Section5.lean) | $\Phi=\kappa_L(w+\cdot)$ for a cumulant $\kappa_L$ in locally largest form iff a symmetry test and an analytic test hold; then $\kappa_L$ is unique and explicit |
+| Martingales | Proposition 5.2 | [`proposition5_2`](GrowthFragmentationMartingales/Statements/Section5.lean) | hypergeometric $\Phi^+$: classification, killing rate $2\cos(\pi\hat\gamma)\Gamma(2\theta)/\Gamma(\theta)$, stable processes, the family $\kappa_\theta$ |
+| Martingales | Corollary 6.7 | [`corollary6_7`](GrowthFragmentationMartingales/Statements/Section6.lean) | $\mathcal M^-_\theta(\infty)$ has the law of $\mathfrak S(1/(\theta+1/2))$, for $\theta\in(1/2,3/2]$ |
+| Maps | Proposition 6.6 | [`proposition6_6`](GrowthFragmentationMartingales/Statements/Section6.lean) | $\ell^{-1}P(\lfloor\ell^\theta t\rfloor)$ converges to $Y^+_\theta$, $X^{(-\theta)}_\theta$, $Y^-_\theta$ at time $\mathsf c_{\mathbf q}t$ |
+| Maps | Theorem 6.8 | [`theorem6_8`](GrowthFragmentationMartingales/Statements/Section6.lean) | slicing at heights: $\ell^{-1}\mathbf L(\ell^{\theta-1}t)\to\mathbf X^{(1-\theta)}_\theta(2\mathsf c_{\mathbf q}t/\mathsf a_{\mathbf q})$, $1<\theta<3/2$, under three laws |
 
-The other numbered results are Lemmas 2.1, 2.3, 3.2, 3.4, 3.6 and 4.3, and Propositions 2.2, 4.1,
-4.6, 6.1 and 6.3. The 14 companion statements show that the hypotheses can be met, from cell
+The other numbered results, also proved, are Lemmas 2.1, 2.3, 3.2, 3.4, 3.6 and 4.3, Corollaries 4.4
+and 4.5, and Propositions 2.2, 4.1, 4.6, 6.1, 6.3 and 6.4. The 14 companion statements show that the hypotheses can be met, from cell
 systems to infinite Boltzmann maps. The [report](FORMALIZATION_REPORT.md#result-correspondence)
 lists all 38 theorems.
 
@@ -84,19 +81,20 @@ of Proposition 5.2, and, for Corollary 6.7, the volume limit and the dependence 
 $\mathcal M^-(\infty)$ on $\kappa$ alone. See the
 [report](FORMALIZATION_REPORT.md#proofs-and-their-relation-to-the-paper).
 
-**Compared statements.** Six Challenges, [GrowthFragmentationMartingalesChallenge/A.lean](GrowthFragmentationMartingalesChallenge/A.lean) to
-[GrowthFragmentationMartingalesChallenge/F.lean](GrowthFragmentationMartingalesChallenge/F.lean), restate the compared results with Mathlib alone, including
-every definition they use, with the companion statements that each one needs. A local run of the
-check of Lean's Comparator has compared each Challenge with its Solution (entries A to E on
-21 December 2026, entry F on 22 December 2026). For every entry, the statements and all the
-constants they reach match, the Solution uses only the permitted axioms, and `leanchecker` and
-NanoDa replay it.
+**Compared statements.** Two Challenges,
+[Martingales.lean](GrowthFragmentationMartingalesChallenge/Martingales.lean) and
+[Maps.lean](GrowthFragmentationMartingalesChallenge/Maps.lean), restate the compared results with
+Mathlib alone, including every definition they use, with the companion statements that each one
+needs. A first version of this interface, in six entries, passed the local check of Lean's
+Comparator on 21 and 22 December 2026; it was then merged into the present two entries, with the
+statements unchanged. On 22 December 2026 both entries passed the local Comparator run
+(comparison, axioms, `leanchecker` and NanoDa replay of the Solution).
 
 Not formalized: the remarks of the paper.
 
 ## Where to start
 
-- [GrowthFragmentationMartingalesChallenge/](GrowthFragmentationMartingalesChallenge): the six Challenges, with all their definitions, importing only Mathlib.
+- [GrowthFragmentationMartingalesChallenge/](GrowthFragmentationMartingalesChallenge): the two Challenges, Martingales and Maps, with all their definitions, importing only Mathlib.
   Their `sorry`s are deliberate, since these files only state. [GrowthFragmentationMartingalesSolution/](GrowthFragmentationMartingalesSolution) exports the
   proved declarations, and [comparator/](comparator) lists the compared names of each entry.
 - [Defs/](GrowthFragmentationMartingales/Defs): characteristics and cumulants, cell systems and
@@ -128,10 +126,14 @@ lake build GrowthFragmentationMartingalesChallenge GrowthFragmentationMartingale
 
 Do not run `lake update`. In VS Code, open the cloned folder itself.
 
-To compare a Challenge with its Solution, run
-`python3 -I scripts/local_compare.py ../compare-out-A --config comparator/A.json` from the clone,
-and likewise for `B` to `F`. Each output folder must lie outside the clone and be new or empty.
-The script checks three things:
+To compare each Challenge with its Solution, run from the clone:
+
+```bash
+python3 -I scripts/local_compare.py ../compare-out-martingales --config comparator/martingales.json
+python3 -I scripts/local_compare.py ../compare-out-maps --config comparator/maps.json
+```
+
+Each output folder must lie outside the clone and be new or empty. The script checks three things:
 - the declarations of the configuration match, with every constant they reach;
 - they use only the permitted axioms;
 - the Solution replays in two kernel checkers shipped with Lean, `leanchecker` and NanoDa.

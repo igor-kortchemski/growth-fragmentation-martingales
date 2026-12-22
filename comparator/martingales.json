@@ -1,0 +1,29 @@
+{
+  "challenge_module": "GrowthFragmentationMartingalesChallenge.Martingales",
+  "solution_module": "GrowthFragmentationMartingalesSolution.Martingales",
+  "theorem_names": [
+    "GrowthFragmentationMartingales.existsCellDriving",
+    "GrowthFragmentationMartingales.existsShift",
+    "GrowthFragmentationMartingales.existsAreaMeasure",
+    "GrowthFragmentationMartingales.theorem3_3",
+    "GrowthFragmentationMartingales.corollary3_5",
+    "GrowthFragmentationMartingales.theorem3_7",
+    "GrowthFragmentationMartingales.existsTiltedLaw",
+    "GrowthFragmentationMartingales.existsMarkedDriver",
+    "GrowthFragmentationMartingales.existsAreaTiltedLaw",
+    "GrowthFragmentationMartingales.theorem4_2",
+    "GrowthFragmentationMartingales.theorem4_7",
+    "GrowthFragmentationMartingales.existsStableProcess",
+    "GrowthFragmentationMartingales.theorem5_1",
+    "GrowthFragmentationMartingales.proposition5_2",
+    "GrowthFragmentationMartingales.existsPositiveStable",
+    "GrowthFragmentationMartingales.existsKappaThetaCell",
+    "GrowthFragmentationMartingales.corollary6_7"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

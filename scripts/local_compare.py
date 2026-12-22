@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run local comparison and kernel replay diagnostics, without a Linux sandbox.
 
-Usage: python3 -I scripts/local_compare.py OUTPUT [--config comparator/A.json]
+Usage: python3 -I scripts/local_compare.py OUTPUT [--config comparator/martingales.json]
                                            [--reuse-solution PREVIOUS_OUTPUT]
 The configuration selects one Palomar entry (its Challenge and Solution modules and its compared
 names); the default is `comparator.json`. OUTPUT must be outside the checkout or under its

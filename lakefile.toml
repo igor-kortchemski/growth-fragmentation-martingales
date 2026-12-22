@@ -37,11 +37,11 @@ rev = "4f3afcd89238acb211458ae574dea8ad35a3b747"
 [[lean_lib]]
 name = "GrowthFragmentationMartingales"
 
-# The Palomar interfaces: one Challenge and one Solution module per entry (A to F).
+# The Palomar interfaces: one Challenge and one Solution module per entry (Martingales and Maps).
 [[lean_lib]]
 name = "GrowthFragmentationMartingalesChallenge"
-roots = ["GrowthFragmentationMartingalesChallenge.A", "GrowthFragmentationMartingalesChallenge.B", "GrowthFragmentationMartingalesChallenge.C", "GrowthFragmentationMartingalesChallenge.D", "GrowthFragmentationMartingalesChallenge.E", "GrowthFragmentationMartingalesChallenge.F"]
+roots = ["GrowthFragmentationMartingalesChallenge.Martingales", "GrowthFragmentationMartingalesChallenge.Maps"]
 
 [[lean_lib]]
 name = "GrowthFragmentationMartingalesSolution"
-roots = ["GrowthFragmentationMartingalesSolution.A", "GrowthFragmentationMartingalesSolution.B", "GrowthFragmentationMartingalesSolution.C", "GrowthFragmentationMartingalesSolution.D", "GrowthFragmentationMartingalesSolution.E", "GrowthFragmentationMartingalesSolution.F"]
+roots = ["GrowthFragmentationMartingalesSolution.Martingales", "GrowthFragmentationMartingalesSolution.Maps"]
