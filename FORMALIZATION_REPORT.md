@@ -27,7 +27,9 @@ are in the namespace `GrowthFragmentationMartingales`. Notation is that of the p
 
 Each statement is a proposition `Name : Prop` in a module `GrowthFragmentationMartingales.Statements.*`
 (`Sections23`, `Section4`, `Section5` or `Section6`), and the theorem `name : Name`, with a
-lowercase initial, is in `GrowthFragmentationMartingales/Results.lean`. All 38 are proved.
+lowercase initial, is in `GrowthFragmentationMartingales/Results.lean`. All 38 are proved. Two
+further theorems, the [conditional forms](#conditional-forms) of Theorems 4.2 and 4.7, are in
+`GrowthFragmentationMartingales/Conditional.lean`.
 "Entries" lists the Palomar entries, Martingales or Maps, whose Challenge,
 `GrowthFragmentationMartingalesChallenge/Martingales.lean` or
 `GrowthFragmentationMartingalesChallenge/Maps.lean`, states the result; C1–C10 refer to the [corrections](#corrections-to-the-paper).
@@ -70,13 +72,27 @@ Companion statements, proved:
 | `existsMarkedDriver` | `Section4` | Martingales | the marked spine drivers at $\omega_+$ and at $\omega_-$ exist |
 | `existsAreaTiltedLaw` | `Section4` | Martingales, Maps | $\widehat{\mathcal P}^-_x$ exists for every measurable intrinsic area measure |
 | `existsEntranceLaw` | `Section4` | — | for $\alpha<0$ and non-lattice $\eta^+$, the entrance law $Q^+_0$ from 0 exists (C5) |
-| `existsStableProcess` | `Section5` | Martingales | strictly $\theta$-stable processes with positivity parameter $\rho$ and any time constant exist, for all admissible $(\theta,\rho)$ |
+| `existsStableProcess` | `Section5` | Martingales | strictly $\theta$-stable processes with positivity parameter $\rho$ and any time constant exist, for $0<\theta<2$, $0<\rho<1$, $\theta\rho\le1$, $\theta(1-\rho)\le1$ |
 | `weightClassNondegenerate` | `Section6` | Maps | the partition functions are finite and positive, and $\mathbb P^{(\ell)}$, $\mathbb P^{(\ell)}_\bullet$ are probability measures |
 | `explicitWeightInClass` | `Section6` | Maps | the explicit weight sequence given in Section 6 belongs to the class, $1/2<\theta<3/2$ |
 | `existsInfiniteBoltzmann` | `Section6` | Maps | the infinite Boltzmann map $\mathbb P^{(\ell)}_\infty$ exists |
 | `existsExhaustiveAlgorithm` | `Section6` | Maps | a peeling algorithm that never stops while a hole remains exists |
 | `existsPositiveStable` | `Section6` | Martingales | the positive stable law with Laplace transform $\exp(-(\Gamma(1+1/\beta)s)^\beta)$ exists, $0<\beta<1$ |
 | `existsKappaThetaCell` | `Section6` | Martingales, Maps | for $1/2<\theta\le3/2$, unkilled characteristics in locally largest form with cumulant $\kappa_\theta$ exist |
+
+### Conditional forms
+
+| Paper | Lean | Module | Entries | Statement |
+| --- | --- | --- | --- | --- |
+| Theorem 4.2(ii) | `theorem4_2_conditional` | `Conditional` | Martingales | under $\widehat{\mathcal P}^+_1$, the sizes of the jumps of the tagged cell are measurable functions of the tagged path (the tagged cell and its generation), and conditionally on this path the side families are independent with laws $\mathbb P_x$, $x$ the size of the jump (C4) |
+| Theorem 4.7(ii) | `theorem4_7_conditional` | `Conditional` | Martingales | the same under $\widehat{\mathcal P}^-_1$ (C1, C4) |
+
+`theorem4_2` and `theorem4_7` state (ii) as an identity between means in which the sizes of the
+jumps appear, without asserting that these sizes are functions of the tagged path. A review made
+after the first public release noted this, and the two theorems above, added on 22 December 2026,
+prove it, in the form of the conditional independence printed in the paper. As in `theorem4_2`, the
+means are Lean's lower integrals, and the measurability of the side families is not asserted as a
+separate clause.
 
 ## Corrections to the paper
 
@@ -137,7 +153,9 @@ case the corrected statement is proved in Lean.
    ($\nu=\frac13\delta_{1/3}+\frac23\delta_{2/3}+\frac12\delta_{1/2}$, $w=1$) passes the tests of
    (ii), but no representation with $\Lambda_L$ on the open interval $(-\ln2,\infty)$ exists. A
    representation at $w=3$ whose Lévy measure has density $(1-x)^{-1-\delta}$, $1<\delta<2$, in
-   the variable $x=e^y$, satisfies (i) while $f(1)=\infty$. The cut-off convention (F1) replaces the
+   the variable $x=e^y$, satisfies (i) while $f(1)=\infty$. A simpler example against (i) $\Rightarrow$ (ii) is
+   $\Phi(q)=-q$, with $\Lambda=0$: every $w\ge0$ passes the symmetry test, while a representation
+   at $w$ would have killing rate $-w$, so only $w=0$ has one, and it is unique. The cut-off convention (F1) replaces the
    hypothesis $\int_{y>1}e^y\Lambda(dy)<\infty$.
 7. **(C7) Proposition 5.2.** Printed: for $\Phi^+$ of the printed hypergeometric form, "the
    assertions of Theorem 5.1 are satisfied" iff $\hat\beta=1$ and $\hat\gamma\in(0,1/2]$, with the
@@ -218,7 +236,8 @@ These are conventions fixed by the formalization, not corrections.
   conditional laws are written in joint form, and events on pointed maps are invariant under
   isomorphism. Proposition 6.6 assumes, as the paper does at the start of its Section 6.4, that the
   algorithm never stops while a hole remains; equal perimeters are resolved by taking the first new
-  cycle, and $Y^\pm_\theta$ are the cell processes with exponents $\kappa_\theta(\omega_\pm+\cdot)$
+  cycle; the search for the next cycle starts with the peeling step at time 0, which the printed
+  recursion, with $\sigma_0=0$ and $\sigma_{i+1}=\inf\{j>\sigma_i:\dots\}$, literally skips; and $Y^\pm_\theta$ are the cell processes with exponents $\kappa_\theta(\omega_\pm+\cdot)$
   and index $-\theta$, started from 1.
 - **(F6) Theorem 6.8.** The print omits the definition of $\mathrm{Ball}^\dagger_r$. Lean follows
   Curien's *Peeling random planar maps* (Saint-Flour lecture notes, 2023), Definition 13.8: at
@@ -316,6 +335,10 @@ All dates are 2026.
   December, after proof work had begun on the provisionally approved statements.
 - **Challenges.** A Claude Sonnet auditor reviewed the docstrings of the six Challenges of the
   first interface (see [Verification](#verification)); the fixes changed comments only.
+- **Second review, 22 December.** After the first public release, Claude Sonnet auditors compared the ten
+  numbered results of the two entries, and their companions, with the paper once more. All
+  passed. Their remarks led to the conditional forms of Theorems 4.2 and 4.7, reviewed in turn by
+  a Claude Sonnet auditor, and to additions to C6 and F5.
 
 The kernel checked every proof. No human line-by-line review of the proofs is claimed.
 
@@ -323,8 +346,8 @@ The kernel checked every proof. No human line-by-line review of the proofs is cl
 
 The [Challenges](#result-correspondence) restate the compared results, and every definition they
 use, importing only Mathlib. Their `sorry`s are deliberate, since a Challenge only states. The
-entry Martingales compares 17 declarations, listed in `comparator/martingales.json`: eight numbered
-results and nine companion statements. The entry Maps compares 12, listed in `comparator/maps.json`:
+entry Martingales compares 19 declarations, listed in `comparator/martingales.json`: eight numbered
+results, the conditional forms of Theorems 4.2 and 4.7, and nine companion statements. The entry Maps compares 12, listed in `comparator/maps.json`:
 two numbered results and ten companion statements.
 
 The interface first had six entries, A to F, which also compared Corollaries 4.4 and 4.5,
@@ -339,6 +362,11 @@ A to F were made on the six-entry interface.
 - **Local Comparator, two entries:** `scripts/local_compare.py` with `comparator/martingales.json` and
   `comparator/maps.json`, on 22 December 2026: both passed (statements and reachable constants
   match, only permitted axioms, Solution replayed in `leanchecker` and NanoDa).
+- **Conditional forms:** on 22 December 2026, after the checks of commit `940dcc7` listed below,
+  `theorem4_2_conditional` and `theorem4_7_conditional` were added to the library and to the entry
+  Martingales, whose other 17 statements are unchanged. The local Comparator run of this entry with its
+  19 statements passed the same day. The CI and Palomar preflight results below are those of commit
+  `940dcc7`, where Martingales had 17 statements.
 - **CI, two entries:** the [CI workflow](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021180306) passed on commit `940dcc7` on
   22 December 2026.
 - **Palomar preflight, two entries:** the full mechanical preflight of Palomar's official verifier passed

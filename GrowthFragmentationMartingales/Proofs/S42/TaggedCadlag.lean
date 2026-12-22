@@ -19,13 +19,14 @@ namespace GrowthFragmentationMartingales.N28
 
 open N5 N6 N21
 
-/-- An immortal tagged path with finite ancestral birth times is càdlàg.
-At a switch its left limit comes from the previous mother's live prefix. -/
-theorem isCadlag_taggedMass {α x : ℝ} {y : Ulam → Path} {ζ : Ulam → ℝ≥0∞}
+/-- Before the leaf birth time, a tagged path with finite ancestral birth times is right-continuous
+with left limits. At a switch its left limit comes from the previous mother's live prefix. -/
+theorem taggedMass_cadlag_at {α x : ℝ} {y : Ulam → Path} {ζ : Ulam → ℝ≥0∞}
     {ℓ : ℕ → ℕ} (hy : ∀ u, IsCadlag (y u))
-    (hfin : ∀ k, birthTime α x y ζ (leafAncestor ℓ k) ≠ ⊤)
-    (hlife : leafBirthTime α x y ζ ℓ = ⊤) :
-    IsCadlag (fun t => (taggedPath α x y ζ ℓ t).1) := by
+    (hfin : ∀ k, birthTime α x y ζ (leafAncestor ℓ k) ≠ ⊤) {t : ℝ≥0}
+    (hlt : (t : ℝ≥0∞) < leafBirthTime α x y ζ ℓ) :
+    Tendsto (fun s => (taggedPath α x y ζ ℓ s).1) (𝓝[>] t) (𝓝 (taggedPath α x y ζ ℓ t).1) ∧
+      ∃ L, Tendsto (fun s => (taggedPath α x y ζ ℓ s).1) (𝓝[<] t) (𝓝 L) := by
   let B (n : ℕ) := (birthTime α x y ζ (leafAncestor ℓ n)).toNNReal
   let F (t : ℝ≥0) := (taggedPath α x y ζ ℓ t).1
   let u (n : ℕ) := leafAncestor ℓ n
@@ -68,9 +69,7 @@ theorem isCadlag_taggedMass {α x : ℝ} {y : Ulam → Path} {ζ : Ulam → ℝ�
     rw [taggedPath_eq_of_birthInterval h₁ h₂, min_eq_left ht]
     exact ite_eq_left h₁
   refine ⟨?_, ?_⟩
-  · intro t
-    obtain ⟨n, hn, hn'⟩ := exists_birthInterval_of_lt_leafBirthTime
-      (show (t : ℝ≥0∞) < leafBirthTime α x y ζ ℓ by rw [hlife]; exact ENNReal.coe_lt_top)
+  · obtain ⟨n, hn, hn'⟩ := exists_birthInterval_of_lt_leafBirthTime hlt
     have ht₁ := ENNReal.coe_le_coe.mp (by rwa [hb n] : (B n : ℝ≥0∞) ≤ t)
     have ht₂ := ENNReal.coe_lt_coe.mp (by rwa [hb (n + 1)] : (t : ℝ≥0∞) < B (n + 1))
     change Tendsto F (𝓝[>] t) (𝓝 (F t))
@@ -88,11 +87,9 @@ theorem isCadlag_taggedMass {α x : ℝ} {y : Ulam → Path} {ζ : Ulam → ℝ�
     filter_upwards [self_mem_nhdsWithin (s := Ioi t), nhdsWithin_le_nhds (Iio_mem_nhds ht₂)]
       with s hs hst
     exact (hf n (ht₁.trans hs.le) hst).symm
-  · intro t
-    by_cases ht : 0 < t
+  · by_cases ht : 0 < t
     · have hN : ∃ n : ℕ, t ≤ B n := by
-        obtain ⟨n, hn, hn'⟩ := exists_birthInterval_of_lt_leafBirthTime
-          (show (t : ℝ≥0∞) < leafBirthTime α x y ζ ℓ by rw [hlife]; exact ENNReal.coe_lt_top)
+        obtain ⟨n, hn, hn'⟩ := exists_birthInterval_of_lt_leafBirthTime hlt
         exact ⟨n + 1, (ENNReal.coe_lt_coe.mp (by rwa [hb (n + 1)] :
           (t : ℝ≥0∞) < B (n + 1))).le⟩
       have hFirst := Nat.find_spec hN
@@ -120,5 +117,14 @@ theorem isCadlag_taggedMass {α x : ℝ} {y : Ulam → Path} {ζ : Ulam → ℝ�
     · rw [show t = 0 from le_antisymm (not_lt.mp ht) zero_le, show Iio (0 : ℝ≥0) = ∅ from Iio_bot,
         nhdsWithin_empty]
       exact ⟨0, tendsto_bot⟩
+
+/-- An immortal tagged path with finite ancestral birth times is càdlàg. -/
+theorem isCadlag_taggedMass {α x : ℝ} {y : Ulam → Path} {ζ : Ulam → ℝ≥0∞}
+    {ℓ : ℕ → ℕ} (hy : ∀ u, IsCadlag (y u))
+    (hfin : ∀ k, birthTime α x y ζ (leafAncestor ℓ k) ≠ ⊤)
+    (hlife : leafBirthTime α x y ζ ℓ = ⊤) :
+    IsCadlag (fun t => (taggedPath α x y ζ ℓ t).1) := by
+  have h (t : ℝ≥0) := taggedMass_cadlag_at hy hfin (t := t) (by rw [hlife]; exact ENNReal.coe_lt_top)
+  exact ⟨fun t => (h t).1, fun t => (h t).2⟩
 
 end GrowthFragmentationMartingales.N28

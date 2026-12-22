@@ -34,7 +34,7 @@ jobs:
         run: lake build GrowthFragmentationMartingalesSolution.Martingales GrowthFragmentationMartingalesSolution.Maps
       - name: Elaborate the Challenges (their sorries are deliberate holes)
         run: lake build GrowthFragmentationMartingalesChallenge.Martingales GrowthFragmentationMartingalesChallenge.Maps
-      - name: Check the axioms of the 38 theorems
+      - name: Check the axioms of the 40 theorems
         run: |
           set -euo pipefail
           names="
@@ -45,13 +45,14 @@ jobs:
             weightClassNondegenerate explicitWeightInClass existsInfiniteBoltzmann
             existsExhaustiveAlgorithm existsPositiveStable existsKappaThetaCell proposition6_1
             proposition6_3 proposition6_4 proposition6_6 corollary6_7 theorem6_8
+            theorem4_2_conditional theorem4_7_conditional
             "
           {
             echo 'import GrowthFragmentationMartingales'
             for n in $names; do echo "#print axioms GrowthFragmentationMartingales.$n"; done
           } > "$RUNNER_TEMP/Axioms.lean"
           lake env lean "$RUNNER_TEMP/Axioms.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.log"
-          python3 -I - "$RUNNER_TEMP/axioms.log" 38 <<'PY'
+          python3 -I - "$RUNNER_TEMP/axioms.log" 40 <<'PY'
           import re
           import sys
 

@@ -155,18 +155,17 @@ theorem ae_tilted_of_ae_generation {Ω : Type*} [MeasurableSpace Ω] {μ : Measu
   ext p
   simp
 
-/-- Every cell has finite full jump-power sum under the tilted law at the upper root. -/
-theorem ae_tilted_jumpPowerSum_ne_top {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
+/-- Every cell has finite full jump-power sum under the tilted law at a root. -/
+theorem ae_tilted_jumpPowerSum_ne_top_of_isRoot {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
     {c : Characteristics} {ξ : Ω → Ulam → Path} {ζ : Ω → Ulam → ℝ≥0∞}
     {α x ω : ℝ} {P : Measure (Ω × (ℕ → ℕ))}
-    (hc : c.IsAdmissible ω) (h : IsCellDriving c ξ ζ μ) (hP : IsTiltedLaw α x ξ ζ μ ω P) :
+    (hroot : c.IsRoot ω) (hneg : c.levy (Iio (0 : ℝ)) ≠ 0) (h : IsCellDriving c ξ ζ μ) (hP : IsTiltedLaw α x ξ ζ μ ω P) :
     ∀ᵐ p ∂P, ∀ u, jumpPowerSum (cell α x (ξ p.1) (ζ p.1) u) ω ⊤ ≠ ⊤ := by
   apply ae_all_iff.mpr
   intro u
   let S := {w | jumpPowerSum (cell α x (ξ w) (ζ w) u) ω ⊤ = ⊤}
-  have hroot : c.IsRoot ω := ⟨hc.2.1.le, hc.2.2.2.1⟩
   have hnull : μ S = 0 := by
-    simpa only [ae_iff, not_not] using (ae_cell_jumpPowerSum_ne_top h hroot hc.1 α x).mono
+    simpa only [ae_iff, not_not] using (ae_cell_jumpPowerSum_ne_top h hroot hneg α x).mono
       (fun _ hw => hw u)
   have hm : Measurable[genFiltration α x ξ ζ u.length] (fun w =>
       jumpPowerSum (cell α x (ξ w) (ζ w) u) ω ⊤) :=
@@ -175,5 +174,13 @@ theorem ae_tilted_jumpPowerSum_ne_top {Ω : Type*} [mΩ : MeasurableSpace Ω] {�
       (fun w => ⟨initialSize α x (ξ w) (ζ w) u, ξ w u, ζ w u, (h.isDriver u).cadlag w,
         by cases u <;> rfl⟩) ω
   exact ae_tilted_of_ae_generation h hP (hm (measurableSet_singleton ⊤)) hnull
+
+/-- Every cell has finite full jump-power sum under the tilted law at the upper root. -/
+theorem ae_tilted_jumpPowerSum_ne_top {Ω : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
+    {c : Characteristics} {ξ : Ω → Ulam → Path} {ζ : Ω → Ulam → ℝ≥0∞}
+    {α x ω : ℝ} {P : Measure (Ω × (ℕ → ℕ))}
+    (hc : c.IsAdmissible ω) (h : IsCellDriving c ξ ζ μ) (hP : IsTiltedLaw α x ξ ζ μ ω P) :
+    ∀ᵐ p ∂P, ∀ u, jumpPowerSum (cell α x (ξ p.1) (ζ p.1) u) ω ⊤ ≠ ⊤ :=
+  ae_tilted_jumpPowerSum_ne_top_of_isRoot ⟨hc.2.1.le, hc.2.2.2.1⟩ hc.1 h hP
 
 end GrowthFragmentationMartingales.N28

@@ -183,13 +183,16 @@ theorem exists_labelDaughter_at_taggedJump {α x q : ℝ} {y : Ulam → Path} {�
     rw [negJumpTime_of_rank hj, htime]
 
 /-- The measured rank in the clamped tagged path gives exactly the
-physical birth time and size of each side-family label. -/
-theorem taggedIntervalRank_readback {α x q : ℝ} {y : Ulam → Path} {ζ : Ulam → ℝ≥0∞}
+physical birth time and size of each side-family label, for any càdlàg path with
+the negative jumps of the tagged mass during the generation. -/
+theorem taggedIntervalRank_readback_of_negJump {α x q : ℝ} {y : Ulam → Path} {ζ : Ulam → ℝ≥0∞}
     {ℓ : ℕ → ℕ} {n r : ℕ}
     (hy : ∀ u, IsCadlag (y u)) (hy₀ : ∀ u, y u 0 = 0) (hq : 0 ≤ q)
     (hfin : ∀ k, birthTime α x y ζ (leafAncestor ℓ k) ≠ ⊤)
     (hpow : jumpPowerSum (cell α x y ζ (leafAncestor ℓ n)) q ⊤ ≠ ⊤)
-    (f : DLoc) (hf : f.1 = fun t => (taggedPath α x y ζ ℓ t).1) :
+    (f : DLoc) (hf : ∀ s ∈ Ioc (birthTime α x y ζ (leafAncestor ℓ n)).toNNReal
+      (birthTime α x y ζ (leafAncestor ℓ (n + 1))).toNNReal,
+      negJump f.1 s = negJump (fun t => (taggedPath α x y ζ ℓ t).1) s) :
     taggedIntervalRank f (taggedPath α x y ζ ℓ) n r = labelBirthTime α x y ζ ℓ n r ∧
       (if taggedIntervalRank f (taggedPath α x y ζ ℓ) n r = ⊤ then 0 else
         negJump f.1 (taggedIntervalRank f (taggedPath α x y ζ ℓ) n r).toNNReal) =
@@ -232,7 +235,7 @@ theorem taggedIntervalRank_readback {α x q : ℝ} {y : Ulam → Path} {ζ : Ula
     obtain ⟨l, hl, _⟩ := existsUnique_labelDaughter_of_mem hy hτ hj
     have he := labelJumpSize_eq_negJump_taggedPath hy hy₀ hfin hl
     rw [labelBirthTime, hl, labelJumpSize, hl] at he
-    rw [negJump_intervalPath, ite_eq_left (hTb hj), hf]
+    rw [negJump_intervalPath, ite_eq_left (hTb hj), hf _ (hTb hj)]
     exact he
   have hinj : InjOn T C := by
     intro i hi j hj hij
@@ -254,7 +257,7 @@ theorem taggedIntervalRank_readback {α x q : ℝ} {y : Ulam → Path} {ζ : Ula
       have hh := hs
       rw [negJump_intervalPath] at hh
       split_ifs at hh with hp
-      · rw [hf] at hh
+      · rw [hf s hp] at hh
         obtain ⟨l, j, hl, htj⟩ := exists_labelDaughter_at_taggedJump hy hq hfin hpow hp hh
         have hj := (labelDaughter_some_spec hl).1
         refine ⟨j, hj, ENNReal.coe_inj.mp ?_⟩
@@ -313,5 +316,18 @@ theorem taggedIntervalRank_readback {α x q : ℝ} {y : Ulam → Path} {ζ : Ula
     simp only [ENNReal.coe_ne_top, ite_false, ENNReal.toNNReal_coe]
     have he := hZ hj
     rwa [negJump_intervalPath, ite_eq_left (hTb hj)] at he
+
+/-- The rank readback for a càdlàg version of the entire tagged mass. -/
+theorem taggedIntervalRank_readback {α x q : ℝ} {y : Ulam → Path} {ζ : Ulam → ℝ≥0∞}
+    {ℓ : ℕ → ℕ} {n r : ℕ}
+    (hy : ∀ u, IsCadlag (y u)) (hy₀ : ∀ u, y u 0 = 0) (hq : 0 ≤ q)
+    (hfin : ∀ k, birthTime α x y ζ (leafAncestor ℓ k) ≠ ⊤)
+    (hpow : jumpPowerSum (cell α x y ζ (leafAncestor ℓ n)) q ⊤ ≠ ⊤)
+    (f : DLoc) (hf : f.1 = fun t => (taggedPath α x y ζ ℓ t).1) :
+    taggedIntervalRank f (taggedPath α x y ζ ℓ) n r = labelBirthTime α x y ζ ℓ n r ∧
+      (if taggedIntervalRank f (taggedPath α x y ζ ℓ) n r = ⊤ then 0 else
+        negJump f.1 (taggedIntervalRank f (taggedPath α x y ζ ℓ) n r).toNNReal) =
+          labelJumpSize α x y ζ ℓ n r :=
+  taggedIntervalRank_readback_of_negJump hy hy₀ hq hfin hpow f fun _ _ => by rw [hf]
 
 end GrowthFragmentationMartingales.N28

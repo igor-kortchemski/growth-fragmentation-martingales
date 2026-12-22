@@ -3,9 +3,10 @@
 [![CI](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 The CI badge shows the build of the current `main`: the library, the two Challenges and their
-Solutions, and the axioms of the 38 theorems. The main results are presented in two entries for
+Solutions, and the axioms of the 40 theorems. The main results are presented in two entries for
 [Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations: Martingales and
-Maps. Both passed the full Palomar preflight on commit `940dcc7` on 22 December 2026
+Maps. Both passed the full Palomar preflight on commit `940dcc7` on 22 December 2026, before the
+conditional forms of Theorems 4.2 and 4.7 were added to Martingales
 ([Martingales](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021191551), [Maps](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021197296)).
 Details are in the [report](FORMALIZATION_REPORT.md#verification).
 
@@ -60,7 +61,10 @@ in the two Palomar entries.
 The other numbered results, also proved, are Lemmas 2.1, 2.3, 3.2, 3.4, 3.6 and 4.3, Corollaries 4.4
 and 4.5, and Propositions 2.2, 4.1, 4.6, 6.1, 6.3 and 6.4. The 14 companion statements show that the hypotheses can be met, from cell
 systems to infinite Boltzmann maps. The [report](FORMALIZATION_REPORT.md#result-correspondence)
-lists all 38 theorems.
+lists all 38 theorems, and the conditional forms of Theorems 4.2 and 4.7
+(`theorem4_2_conditional` and `theorem4_7_conditional`, in
+[Conditional.lean](GrowthFragmentationMartingales/Conditional.lean)), which state the independence of
+the side families conditionally on the tagged path; the entry Martingales compares them too.
 
 **Corrections.** Ten printed statements, or groups sharing a hypothesis, are corrected:
 Cramér's hypothesis requires $\omega_->0$; Lemma 3.4(ii) assumes $\Psi(q)<0$ for some $q>0$; the
@@ -89,7 +93,8 @@ Mathlib alone, including every definition they use, with the companion statement
 needs. A first version of this interface, in six entries, passed the local check of Lean's
 Comparator on 21 and 22 December 2026; it was then merged into the present two entries, with the
 statements unchanged. On 22 December 2026 both entries passed the local Comparator run
-(comparison, axioms, `leanchecker` and NanoDa replay of the Solution).
+(comparison, axioms, `leanchecker` and NanoDa replay of the Solution), Martingales again after the
+two conditional forms were added.
 
 Not formalized: the remarks of the paper.
 
@@ -100,7 +105,8 @@ Not formalized: the remarks of the paper.
   proved declarations, and [comparator/](comparator) lists the compared names of each entry.
 - [Defs/](GrowthFragmentationMartingales/Defs): characteristics and cumulants, cell systems and
   populations, spines, planar maps and peeling.
-- [Statements/](GrowthFragmentationMartingales/Statements): the 38 statements, in four files.
+- [Statements/](GrowthFragmentationMartingales/Statements): the 38 statements, in four files, and the two
+  conditional forms, in `Conditional.lean`.
 - [Results.lean](GrowthFragmentationMartingales/Results.lean): one theorem per statement, and
   [Proofs/](GrowthFragmentationMartingales/Proofs): the proofs.
 
@@ -141,7 +147,7 @@ Each output folder must lie outside the clone and be new or empty. The script ch
 
 It runs without the sandbox of `lake comparator` and is not an official Palomar report. The
 [CI workflow](.github/workflows/lean_action_ci.yml) runs the builds above and checks the axioms of
-the 38 theorems; it does not run the comparison.
+the 40 theorems; it does not run the comparison.
 
 ## How it was made
 

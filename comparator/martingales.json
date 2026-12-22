@@ -13,6 +13,8 @@
     "GrowthFragmentationMartingales.existsAreaTiltedLaw",
     "GrowthFragmentationMartingales.theorem4_2",
     "GrowthFragmentationMartingales.theorem4_7",
+    "GrowthFragmentationMartingales.theorem4_2_conditional",
+    "GrowthFragmentationMartingales.theorem4_7_conditional",
     "GrowthFragmentationMartingales.existsStableProcess",
     "GrowthFragmentationMartingales.theorem5_1",
     "GrowthFragmentationMartingales.proposition5_2",

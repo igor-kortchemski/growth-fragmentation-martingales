@@ -8,10 +8,11 @@ project:
     and their connections with random planar maps" by Jean Bertoin, Timothy
     Budd, Nicolas Curien and Igor Kortchemski (Probab. Theory Related Fields 172
     (2018), no. 3), which proves all 24 numbered results of the paper,
-    self-contained, with 14 companion statements. This entry, one of two,
-    compares the results on growth-fragmentations, their martingales and the
+    self-contained, with 14 companion statements and the conditional forms of
+    Theorems 4.2 and 4.7. This entry, one of two, compares the results on growth-fragmentations, their martingales and the
     stable family: Theorems 3.3, 3.7, 4.2, 4.7 and 5.1, Corollaries 3.5 and 6.7
-    and Proposition 5.2, with nine companion statements. The other entry, Maps,
+    and Proposition 5.2, with the two conditional forms and nine companion
+    statements. The other entry, Maps,
     compares the scaling limits of random planar maps.
     Setting: characteristics (sigma^2, b, Lambda, k) of a possibly killed Levy
     process, with Lambda{0} = 0, the integral of min(1, y^2) finite and the
@@ -64,9 +65,15 @@ project:
     y -> log(1 - e^y): (i) the tagged cell and its generation (X^(t), n_t),
     t < b_L, have the law of (Y+(t), N+(tau+_t)), t < I+, where Y+ is the Lamperti
     transform of index alpha of eta+; (ii) for every finite set of labels (n, j),
-    conditionally on the tagged path, the side growth-fragmentations X^_{n,j} are
-    independent and X^_{n,j} has the law P_x of the growth-fragmentation started
-    from x, the absolute size of the (n, j) jump of the tagged cell. At a jump
+    all measurable functions G >= 0 of the tagged path and H_l >= 0 of the side
+    growth-fragmentations X^_l, E[G prod H_l(X^_l)] = E[G prod E_{x_l}[H_l]], x_l
+    being the absolute size of the jump of label l of the tagged cell and E_x the
+    mean for the growth-fragmentation started from x. Its conditional form
+    (theorem4_2_conditional): under the same law P, there are measurable functions
+    J_l of the tagged path with x_l = J_l(tagged path) almost surely for every
+    label l, and the identity of (ii) holds with J_l(tagged path) for x_l; that
+    is, conditionally on the tagged path the side growth-fragmentations are
+    independent, with laws P_x, x = J_l(tagged path). At a jump
     where the tagged cell passes from u to its daughter ui, the side family is
     the continuation of u after the jump with the subtrees of the daughters of u
     born later; at another jump it is the daughter born and her descendants.
@@ -74,7 +81,7 @@ project:
     decreasing time. Theorem 4.7: the same under Cramer's hypothesis, for the law
     P^-_1 that tags a leaf according to an intrinsic area measure A (P of
     Gamma x B equals E[A(B); Gamma]) and a marked driver with exponent
-    kappa(omega- + .).
+    kappa(omega- + .), with its conditional form (theorem4_7_conditional).
     Theorem 5.1: let Phi = Psi for characteristics c, and r > 0 with the integral
     over y > 1 of e^{ry} Lambda(dy) finite. For every w >= 0: (a) characteristics
     c_L with Levy measure carried by [-log 2, infinity) and
@@ -197,16 +204,17 @@ related_formalizations:
       2a463e3e244c8fd31676d6b6dbb7047bdf497ab2. The Challenges do not use it.
 status:
   scope: >-
-    The repository proves 38 theorems: all 24 numbered results of the paper
+    The repository proves 40 theorems: all 24 numbered results of the paper
     (Lemma 2.1, Proposition 2.2, Lemma 2.3, Lemma 3.2, Theorem 3.3, Lemma 3.4,
     Corollary 3.5, Lemma 3.6, Theorem 3.7, Proposition 4.1, Theorem 4.2, Lemma
     4.3, Corollaries 4.4 and 4.5, Proposition 4.6, Theorem 4.7, Theorem 5.1,
     Proposition 5.2, Propositions 6.1, 6.3, 6.4 and 6.6, Corollary 6.7, Theorem
-    6.8) and 14 companion statements, with no cited result assumed. This entry
-    compares 17 of them, listed in comparator/martingales.json and restated in
+    6.8), 14 companion statements, and the conditional forms of Theorems 4.2 and
+    4.7, with no cited result assumed. This entry compares 19 of them, listed in comparator/martingales.json and restated in
     GrowthFragmentationMartingalesChallenge/Martingales.lean with Mathlib
     imports only: Theorems 3.3, 3.7, 4.2, 4.7 and 5.1, Corollaries 3.5 and 6.7,
-    Proposition 5.2, and the companion statements existsCellDriving,
+    Proposition 5.2, the conditional forms theorem4_2_conditional and
+    theorem4_7_conditional, and the companion statements existsCellDriving,
     existsShift, existsAreaMeasure, existsTiltedLaw, existsMarkedDriver,
     existsAreaTiltedLaw, existsStableProcess, existsPositiveStable and
     existsKappaThetaCell. In corrected form: Corollary 3.5 (non-lattice spines
@@ -244,6 +252,16 @@ status:
       comparator_config: comparator/martingales.json
     - declaration: GrowthFragmentationMartingales.theorem4_7
       file: GrowthFragmentationMartingales/Results.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/martingales.json
+    - declaration: GrowthFragmentationMartingales.theorem4_2_conditional
+      file: GrowthFragmentationMartingales/Conditional.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator/martingales.json
+    - declaration: GrowthFragmentationMartingales.theorem4_7_conditional
+      file: GrowthFragmentationMartingales/Conditional.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: comparator/martingales.json
@@ -302,13 +320,18 @@ fidelity:
     different from i) contains the descendants of the new tagged cell and the
     earlier daughters, so the asserted independence fails; Theorems 4.2 and 4.7
     use the continuation of the mother after the jump with the subtrees of her
-    later daughters. (4) Theorem 5.1 is stated for each shift w, with the Levy
+    later daughters. Their second clause is an identity between means that
+    involve the sizes of the jumps; theorem4_2_conditional and
+    theorem4_7_conditional add that these sizes are measurable functions of the
+    tagged path, which gives the printed conditional independence. (4) Theorem 5.1 is stated for each shift w, with the Levy
     measure of the representation carried by [-log 2, infinity) and half the
     mass of e^{-wy} Lambda(dy) at -log 2 (the printed statement misses equal
     splits), with the analytic test asked from a germ (w, w + r) and extended to
     (min(w, 2), infinity) (the printed finiteness on [1, w + 1] can fail), and
     with the printed "unique quintuple iff unique w" as its last clause; two
-    examples recorded by the reviews show that both printed implications fail.
+    examples recorded by the reviews show that both printed implications fail,
+    and so does Phi(q) = -q: every w >= 0 passes the symmetry test, but only
+    w = 0 has a representation, so the printed (i) holds and (ii) does not.
     (5) Proposition 5.2: its hypergeometric exponent has a pole at gamma < 1, so
     the moment hypothesis of the printed Theorem 5.1 fails; Lean states it under
     the cut-off convention, reads "the assertions of Theorem 5.1 are satisfied"
@@ -352,11 +375,14 @@ review:
     interface; the local Comparator, leanchecker and NanoDa runs of these four
     entries passed on 21 December 2026, and CI and their full Palomar preflights
     passed on commit f1de55d on 22 December 2026. The interface was then merged
-    into two entries, with the statements unchanged. Checks of this entry:
-    the local Comparator run of
-    comparator/martingales.json (comparison, axioms, leanchecker and NanoDa) passed on
-    22 December 2026; CI and the full Palomar preflight of this entry passed on
-    commit 940dcc7 on 22 December 2026 (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021191551).
+    into two entries, with the statements unchanged; this entry, then with 17
+    statements, passed the local Comparator run, CI and the full Palomar preflight
+    on commit 940dcc7 on 22 December 2026 (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021191551).
+    A second review by Claude Sonnet auditors the same day passed the statements
+    and led to the two conditional forms of Theorems 4.2 and 4.7, which were not
+    part of the blind reviews and were reviewed by one Claude Sonnet auditor. The
+    local Comparator run of comparator/martingales.json with all 19 statements
+    (comparison, axioms, leanchecker and NanoDa) passed on 22 December 2026.
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:
@@ -415,6 +441,16 @@ alignment:
       module: GrowthFragmentationMartingales.Statements.Section4
       status: proved
       note: 'Spinal decomposition under the area-tilted law, side families corrected; compared'
+    - source: 'Theorem 4.2, conditional form'
+      lean: GrowthFragmentationMartingales.theorem4_2_conditional
+      module: GrowthFragmentationMartingales.Statements.Conditional
+      status: proved
+      note: 'Conditional independence of the side families given the tagged path, jump sizes functions of that path; compared'
+    - source: 'Theorem 4.7, conditional form'
+      lean: GrowthFragmentationMartingales.theorem4_7_conditional
+      module: GrowthFragmentationMartingales.Statements.Conditional
+      status: proved
+      note: 'The same under the area-tilted law; compared'
     - source: 'Section 5.2, stable processes'
       lean: GrowthFragmentationMartingales.existsStableProcess
       module: GrowthFragmentationMartingales.Statements.Section5

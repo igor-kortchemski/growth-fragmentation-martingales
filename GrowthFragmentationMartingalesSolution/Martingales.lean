@@ -6,10 +6,11 @@ Authors: Igor Kortchemski
 module
 
 public import GrowthFragmentationMartingales.Results
+public import GrowthFragmentationMartingales.Conditional
 
 /-!
 # Solution for Martingales
 
-`GrowthFragmentationMartingales.Results` supplies the proofs compared with
-`GrowthFragmentationMartingalesChallenge.Martingales`.
+`GrowthFragmentationMartingales.Results` and `GrowthFragmentationMartingales.Conditional` supply the
+proofs compared with `GrowthFragmentationMartingalesChallenge.Martingales`.
 -/

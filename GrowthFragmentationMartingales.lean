@@ -11,3 +11,4 @@ public import GrowthFragmentationMartingales.Statements.Section5
 public import GrowthFragmentationMartingales.Defs.Maps
 public import GrowthFragmentationMartingales.Statements.Section6
 public import GrowthFragmentationMartingales.Results
+public import GrowthFragmentationMartingales.Conditional
