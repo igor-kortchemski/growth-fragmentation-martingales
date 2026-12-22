@@ -4,8 +4,7 @@ version: "v0.4"
 project:
   name: "Martingales in self-similar growth-fragmentations and their connections with random planar maps"
   description: >-
-    Lean 4 formalization of "Martingales in self-similar growth-fragmentations
-    and their connections with random planar maps" by Jean Bertoin, Timothy
+    Lean 4 formalization of the paper of the same title by Jean Bertoin, Timothy
     Budd, Nicolas Curien and Igor Kortchemski (Probab. Theory Related Fields 172
     (2018), no. 3), which proves all 24 numbered results of the paper,
     self-contained, with 14 companion statements and the conditional forms of
@@ -68,12 +67,11 @@ project:
     all measurable functions G >= 0 of the tagged path and H_l >= 0 of the side
     growth-fragmentations X^_l, E[G prod H_l(X^_l)] = E[G prod E_{x_l}[H_l]], x_l
     being the absolute size of the jump of label l of the tagged cell and E_x the
-    mean for the growth-fragmentation started from x. Its conditional form
-    (theorem4_2_conditional): under the same law P, there are measurable functions
-    J_l of the tagged path with x_l = J_l(tagged path) almost surely for every
-    label l, and the identity of (ii) holds with J_l(tagged path) for x_l; that
-    is, conditionally on the tagged path the side growth-fragmentations are
-    independent, with laws P_x, x = J_l(tagged path). At a jump
+    mean for the growth-fragmentation started from x. Conditional form
+    (theorem4_2_conditional), under the same P: x_l = J_l(tagged path) almost
+    surely for measurable functions J_l, and (ii) holds with J_l(tagged path) for
+    x_l; that is, conditionally on the tagged path the side growth-fragmentations
+    are independent, with laws P_{x_l}. At a jump
     where the tagged cell passes from u to its daughter ui, the side family is
     the continuation of u after the jump with the subtrees of the daughters of u
     born later; at another jump it is the daughter born and her descendants.
