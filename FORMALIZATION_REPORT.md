@@ -130,7 +130,8 @@ case the corrected statement is proved in Lean.
    Lean: the side family at such a jump is the continuation of $u$ after the jump, with the
    subtrees of the daughters of $u$ born after $b_{ui}$; at a jump without change of generation it
    is the daughter born and her descendants, as printed. Within a generation, the labels rank the
-   jumps of the tagged cell by decreasing absolute size, then by decreasing time; at a change of
+   negative jumps of the tagged cell, those at which a daughter is born (neither the positive jumps
+   nor the killing), by decreasing absolute size, then by decreasing time; at a change of
    generation the absolute size of the jump is the size that the mother keeps.
 5. **(C5) Lemma 4.3, entrance law from 0.** Printed: for $\alpha<0$ the laws $Q^+_x$ of $Y^+$
    converge weakly as $x\to0$, by the Feller property, to a law $Q^+_0$. Lean: $Q^+_0$ is the law
@@ -317,8 +318,8 @@ All dates are 2026.
   the drivers; Lipschitz test functions only between $\ell^q$ points in Corollary 4.4; invariance
   under isomorphism in Proposition 6.3(ii). Agents that had not seen the paper read back Theorems
   3.3 and 3.7 and Corollary 3.5 from their elaborated Lean forms.
-- **Blind reviews.** GPT-6.3 Astra and Gemini Carbon High reviewed each statement blind and
-  separately against the paper. A statement was approved provisionally when both approved the
+- **Blind reviews.** GPT-6.3 Astra and Gemini Carbon High reviewed each of the 38 statements (not
+  the two conditional forms, added later) blind and separately against the paper. A statement was approved provisionally when both approved the
   same version. Rejections were fixed and reviewed again by both, in three rounds: Lemma 3.4 (an
   excess hypothesis removed, and the condition of C2 added), the measurability of the area
   measure, the order of quantifiers in Corollary 3.5, the tilted laws (on a suitable realization
@@ -365,8 +366,12 @@ A to F were made on the six-entry interface.
 - **Conditional forms:** on 22 December 2026, after the checks of commit `940dcc7` listed below,
   `theorem4_2_conditional` and `theorem4_7_conditional` were added to the library and to the entry
   Martingales, whose other 17 statements are unchanged. The local Comparator run of this entry with its
-  19 statements passed the same day. The CI and Palomar preflight results below are those of commit
-  `940dcc7`, where Martingales had 17 statements.
+  19 statements passed the same day. On commit `7fe69d5`, the same day,
+  [CI](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51066257457) passed, with the axioms of the 40 theorems, and so did
+  the full Palomar [preflight](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51066295633) of
+  Martingales: status `pass`, stage `complete`, with the same single warning as below. Later commits
+  change documentation and metadata only. The CI and Palomar preflight results below are those of
+  commit `940dcc7`, where Martingales had 17 statements.
 - **CI, two entries:** the [CI workflow](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021180306) passed on commit `940dcc7` on
   22 December 2026.
 - **Palomar preflight, two entries:** the full mechanical preflight of Palomar's official verifier passed

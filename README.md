@@ -5,9 +5,9 @@
 The CI badge shows the build of the current `main`: the library, the two Challenges and their
 Solutions, and the axioms of the 40 theorems. The main results are presented in two entries for
 [Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations: Martingales and
-Maps. Both passed the full Palomar preflight on commit `940dcc7` on 22 December 2026, before the
-conditional forms of Theorems 4.2 and 4.7 were added to Martingales
-([Martingales](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021191551), [Maps](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021197296)).
+Maps. On 22 December 2026 both passed the full Palomar preflight, Maps on commit `66d3f78`
+([run](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51118952886)) and Martingales, with the conditional forms of Theorems 4.2 and 4.7, on commit
+`7fe69d5` ([run](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51066295633)).
 Details are in the [report](FORMALIZATION_REPORT.md#verification).
 
 This is a Lean 4 and Mathlib formalization of *Martingales in self-similar growth-fragmentations
@@ -38,7 +38,8 @@ tagged cell carries a spinal decomposition (Theorems 4.2 and 4.7). Section 5 cha
 cumulant functions of growth-fragmentations and finds a family $\kappa_\theta$ tied to stable
 processes. Section 6 connects $\kappa_\theta$ with Boltzmann planar maps with large faces: the
 perimeters of their peeling explorations converge to self-similar Markov processes (Proposition
-6.6), the intrinsic area has an explicit stable law (Corollary 6.7), and slicing the maps at
+6.6), the intrinsic area has the law of an explicit positive stable variable
+biased by the reciprocal of its value (Corollary 6.7), and slicing the maps at
 heights gives the growth-fragmentation itself (Theorem 6.8).
 
 Names are in the namespace `GrowthFragmentationMartingales`. The statements are in
@@ -54,7 +55,7 @@ in the two Palomar entries.
 | Martingales | Theorems 4.2, 4.7 | [`theorem4_2`](GrowthFragmentationMartingales/Statements/Section4.lean), [`theorem4_7`](GrowthFragmentationMartingales/Statements/Section4.lean) | spinal decompositions under $\widehat{\mathcal P}^+_1$ and $\widehat{\mathcal P}^-_1$ |
 | Martingales | Theorem 5.1 | [`theorem5_1`](GrowthFragmentationMartingales/Statements/Section5.lean) | $\Phi=\kappa_L(w+\cdot)$ for a cumulant $\kappa_L$ in locally largest form iff a symmetry test and an analytic test hold; then $\kappa_L$ is unique and explicit |
 | Martingales | Proposition 5.2 | [`proposition5_2`](GrowthFragmentationMartingales/Statements/Section5.lean) | hypergeometric $\Phi^+$: classification, killing rate $2\cos(\pi\hat\gamma)\Gamma(2\theta)/\Gamma(\theta)$, stable processes, the family $\kappa_\theta$ |
-| Martingales | Corollary 6.7 | [`corollary6_7`](GrowthFragmentationMartingales/Statements/Section6.lean) | $\mathcal M^-_\theta(\infty)$ has the law of $\mathfrak S(1/(\theta+1/2))$, for $\theta\in(1/2,3/2]$ |
+| Martingales | Corollary 6.7 | [`corollary6_7`](GrowthFragmentationMartingales/Statements/Section6.lean) | $\mathcal M^-_\theta(\infty)$ has the law of $\mathfrak S(1/(\theta+1/2))$, a positive stable variable biased by the reciprocal of its value, for $\theta\in(1/2,3/2]$ |
 | Maps | Proposition 6.6 | [`proposition6_6`](GrowthFragmentationMartingales/Statements/Section6.lean) | $\ell^{-1}P(\lfloor\ell^\theta t\rfloor)$ converges to $Y^+_\theta$, $X^{(-\theta)}_\theta$, $Y^-_\theta$ at time $\mathsf c_{\mathbf q}t$ |
 | Maps | Theorem 6.8 | [`theorem6_8`](GrowthFragmentationMartingales/Statements/Section6.lean) | slicing at heights: $\ell^{-1}\mathbf L(\ell^{\theta-1}t)\to\mathbf X^{(1-\theta)}_\theta(2\mathsf c_{\mathbf q}t/\mathsf a_{\mathbf q})$, $1<\theta<3/2$, under three laws |
 
@@ -156,9 +157,11 @@ direction of Igor Kortchemski, a coauthor of the paper. The agents ran in Claude
 and Sonnet, as coordinator, workers and auditors) and OpenAI Codex (GPT-6.2 Sol for proofs, GPT-6.3
 Astra for proof routes and statement reviews), and Kimi (Moonshot AI) models wrote a few routine
 proofs. Two reviewers of different families, GPT-6.3 Astra and Gemini Carbon High (Google), read
-each key statement blind and separately against the paper. Both approved every final version, all
-but one companion statement before proof work on it began. Igor Kortchemski ratified these
-approvals and the decisions on corrected readings the same day. The kernel checked every proof. No
+each of the 24 numbered statements and 14 companion statements blind and separately against the
+paper. Both approved the final version of each of these 38 statements, all but one companion statement before
+proof work on it began. Igor Kortchemski ratified these approvals and the decisions on corrected
+readings on 20 December. The conditional forms of Theorems 4.2 and 4.7, added on 22 December, were not
+part of these blind reviews: one Claude Sonnet auditor reviewed them, after they were proved. The kernel checked every proof. No
 human line-by-line review of the proofs is claimed. The
 [report](FORMALIZATION_REPORT.md#statement-review) gives the review history.
 

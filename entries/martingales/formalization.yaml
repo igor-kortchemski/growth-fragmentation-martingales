@@ -7,7 +7,7 @@ project:
     Lean 4 formalization of the paper of the same title by Jean Bertoin, Timothy
     Budd, Nicolas Curien and Igor Kortchemski (Probab. Theory Related Fields 172
     (2018), no. 3), which proves all 24 numbered results of the paper,
-    self-contained, with 14 companion statements and the conditional forms of
+    using pinned Lean dependencies, with 14 companion statements and the conditional forms of
     Theorems 4.2 and 4.7. This entry, one of two, compares the results on growth-fragmentations, their martingales and the
     stable family: Theorems 3.3, 3.7, 4.2, 4.7 and 5.1, Corollaries 3.5 and 6.7
     and Proposition 5.2, with the two conditional forms and nine companion
@@ -75,8 +75,8 @@ project:
     where the tagged cell passes from u to its daughter ui, the side family is
     the continuation of u after the jump with the subtrees of the daughters of u
     born later; at another jump it is the daughter born and her descendants.
-    Jumps within a generation are ranked by decreasing absolute size, then
-    decreasing time. Theorem 4.7: the same under Cramer's hypothesis, for the law
+    Within a generation, only the negative jumps of the tagged cell, where a
+    daughter is born, are labelled, ranked by decreasing size, then time. Theorem 4.7: the same under Cramer's hypothesis, for the law
     P^-_1 that tags a leaf according to an intrinsic area measure A (P of
     Gamma x B equals E[A(B); Gamma]) and a marked driver with exponent
     kappa(omega- + .), with its conditional form (theorem4_7_conditional).
@@ -380,7 +380,10 @@ review:
     and led to the two conditional forms of Theorems 4.2 and 4.7, which were not
     part of the blind reviews and were reviewed by one Claude Sonnet auditor. The
     local Comparator run of comparator/martingales.json with all 19 statements
-    (comparison, axioms, leanchecker and NanoDa) passed on 22 December 2026.
+    (comparison, axioms, leanchecker and NanoDa) passed on 22 December 2026, and
+    so did CI and the full Palomar preflight of this entry on commit 7fe69d5 the
+    same day (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51066295633);
+    later commits change documentation and metadata only.
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:
