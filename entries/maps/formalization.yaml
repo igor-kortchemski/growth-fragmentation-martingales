@@ -80,8 +80,17 @@ project:
     of the paper belongs to the class for every theta in (1/2, 3/2)
     (explicitWeightInClass); the infinite Boltzmann map exists
     (existsInfiniteBoltzmann); a peeling algorithm that never stops while a hole
-    remains exists (existsExhaustiveAlgorithm). For growth-fragmentations: cell
-    systems exist for all characteristics (existsCellDriving); characteristics
+    remains exists (existsExhaustiveAlgorithm). For
+    growth-fragmentations: independent drivers indexed by the Ulam tree exist for
+    all characteristics (existsCellDriving). This is existence of drivers only:
+    the daughters of a cell are indexed by its negative jumps, ranked by
+    decreasing size, and for some characteristics a negative jump has infinitely
+    many larger ones, hence no rank and no daughter. This does not happen in
+    Proposition 6.6 and Theorem 6.8: kappa(omega) = 0 for some omega > 0 (here
+    omega = theta + 1/2 for c_L), so the omega-th powers of the absolute sizes of
+    the negative jumps of a cell have a finite sum almost surely, and every
+    negative jump has a rank (an explanation, not a compared statement).
+    Characteristics
     with exponent kappa(omega + .) exist when kappa(omega) = 0, omega > 0 and
     kappa is finite on [omega, omega + r] for some r > 0 (existsShift); for every
     theta in (1/2, 3/2], characteristics as c_L exist (existsKappaThetaCell). If
@@ -277,15 +286,16 @@ review:
     unchanged. Checks of this entry: the local Comparator run of
     comparator/maps.json (comparison, axioms, leanchecker and NanoDa) passed on
     22 December 2026; CI and the full Palomar preflight of this entry passed on
-    commit 940dcc7 on 22 December 2026 (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021197296).
+    commit 940dcc7 on 22 December 2026 (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021197296);
+    later commits change documentation, metadata and Challenge docstrings only.
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:
-    - source: 'Section 2.2, cell systems'
+    - source: 'Section 2.2, drivers of cell systems'
       lean: GrowthFragmentationMartingales.existsCellDriving
       module: GrowthFragmentationMartingales.Statements.Sections23
       status: proved
-      note: 'Cell systems exist for all characteristics; added; compared'
+      note: 'Independent drivers indexed by the Ulam tree exist for all characteristics; added; compared'
     - source: 'Lemma 2.1, shifted characteristics'
       lean: GrowthFragmentationMartingales.existsShift
       module: GrowthFragmentationMartingales.Statements.Sections23

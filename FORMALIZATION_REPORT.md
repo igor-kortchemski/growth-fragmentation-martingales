@@ -15,7 +15,7 @@ are in the namespace `GrowthFragmentationMartingales`. Notation is that of the p
   any result cited by the paper: what the paper takes from other works is proved here, in this
   repository or in its public dependencies, or is avoided by another argument.
 - **Added statements:** 14 companion statements. They show that the hypotheses of the numbered
-  results can be met, so that no statement holds vacuously for lack of objects: cell systems,
+  results can be met, so that no statement holds vacuously for lack of objects: drivers of cell systems,
   shifted characteristics, tilted laws, marked spines, the entrance law from 0, the intrinsic area
   measure, stable processes and positive stable laws, the cumulant $\kappa_\theta$, the weight
   sequences, infinite Boltzmann maps and exhaustive peeling algorithms exist.
@@ -65,7 +65,7 @@ Companion statements, proved:
 
 | Lean | Module | Entries | Statement |
 | --- | --- | --- | --- |
-| `existsCellDriving` | `Sections23` | Martingales, Maps | for all characteristics, independent drivers indexed by the Ulam tree exist |
+| `existsCellDriving` | `Sections23` | Martingales, Maps | for all characteristics, independent drivers indexed by the Ulam tree exist (drivers only, see the note below) |
 | `existsShift` | `Sections23` | Martingales, Maps | if $\kappa(\omega)=0$, $\omega>0$ and $\kappa<\infty$ on $[\omega,\omega+r]$, characteristics with exponent $\kappa(\omega+\cdot)$ exist |
 | `existsAreaMeasure` | `Sections23` | Martingales, Maps | under Cramér's hypothesis, a measurable intrinsic area measure exists on every cell system |
 | `existsTiltedLaw` | `Section4` | Martingales, Maps | on a suitable realization of the cell system, $\widehat{\mathcal P}^+_x$ exists for all $x>0$ at once |
@@ -79,6 +79,15 @@ Companion statements, proved:
 | `existsExhaustiveAlgorithm` | `Section6` | Maps | a peeling algorithm that never stops while a hole remains exists |
 | `existsPositiveStable` | `Section6` | Martingales | the positive stable law with Laplace transform $\exp(-(\Gamma(1+1/\beta)s)^\beta)$ exists, $0<\beta<1$ |
 | `existsKappaThetaCell` | `Section6` | Martingales, Maps | for $1/2<\theta\le3/2$, unkilled characteristics in locally largest form with cumulant $\kappa_\theta$ exist |
+
+**Note on `existsCellDriving`.** It gives the drivers only. The daughters of a cell are indexed by its
+negative jumps, ranked by decreasing size, then by decreasing time (`IsRankedNegJump`); for some
+characteristics a negative jump has infinitely many larger ones, hence no rank and no daughter, so the
+theorem does not claim that a daughter is born at every negative jump. If $\kappa(\omega)\le0$ for some
+$\omega>0$, the $\omega$-th powers of the absolute sizes of the negative jumps of a cell have a finite
+sum almost surely, and every negative jump has a rank. This is so in the results that assume a positive
+root of $\kappa$ and, with $\omega=\theta+1/2$, in those on $\kappa_\theta$. This remark explains the
+statement; it is not a compared theorem.
 
 ### Conditional forms
 
@@ -370,7 +379,7 @@ A to F were made on the six-entry interface.
   [CI](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51066257457) passed, with the axioms of the 40 theorems, and so did
   the full Palomar [preflight](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51066295633) of
   Martingales: status `pass`, stage `complete`, with the same single warning as below. Later commits
-  change documentation and metadata only. The CI and Palomar preflight results below are those of
+  change documentation, metadata and Challenge docstrings only. The CI and Palomar preflight results below are those of
   commit `940dcc7`, where Martingales had 17 statements.
 - **CI, two entries:** the [CI workflow](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021180306) passed on commit `940dcc7` on
   22 December 2026.

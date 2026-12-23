@@ -129,7 +129,7 @@ project:
     measurable g from [0, infinity] to [0, infinity],
     E[g(M-(inf))] = E[g(S)/S]: M-(inf) has the law of S biased by 1/S, and is
     almost surely finite.
-    Companion statements: cell systems exist for all characteristics
+    Companion statements: independent drivers exist for all characteristics
     (existsCellDriving); if kappa(omega) = 0 with omega > 0 and kappa is finite
     on [omega, omega + r] for some r > 0, characteristics with exponent
     kappa(omega + .) exist (existsShift). Under the standing assumption, on a
@@ -383,15 +383,15 @@ review:
     (comparison, axioms, leanchecker and NanoDa) passed on 22 December 2026, and
     so did CI and the full Palomar preflight of this entry on commit 7fe69d5 the
     same day (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51066295633);
-    later commits change documentation and metadata only.
+    later commits change documentation, metadata and Challenge docstrings only.
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:
-    - source: 'Section 2.2, cell systems'
+    - source: 'Section 2.2, drivers of cell systems'
       lean: GrowthFragmentationMartingales.existsCellDriving
       module: GrowthFragmentationMartingales.Statements.Sections23
       status: proved
-      note: 'Cell systems exist for all characteristics; added; compared'
+      note: 'Independent drivers indexed by the Ulam tree exist for all characteristics; added; compared'
     - source: 'Lemma 2.1, shifted characteristics'
       lean: GrowthFragmentationMartingales.existsShift
       module: GrowthFragmentationMartingales.Statements.Sections23

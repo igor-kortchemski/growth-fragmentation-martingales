@@ -255,7 +255,8 @@ end DefsPopulation
 section DefsExistence
 open MeasureTheory ProbabilityTheory Filter Set Topology
 open scoped ENNReal NNReal
-/-- Cell systems exist: every characteristics `c` has independent drivers indexed by `𝕌`. -/
+/-- Independent drivers exist: every characteristics `c` has independent drivers indexed by `𝕌`.
+Nothing is claimed on the ranking of the negative jumps of the cells built from them. -/
 def ExistsCellDriving : Prop :=
   ∀ c : Characteristics, ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω)
     (ξ : Ω → Ulam → Path) (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ
@@ -920,7 +921,7 @@ end Statements
 /-! ## The compared theorems -/
 
 set_option warn.sorry false
-/-- Companion statement: cell systems, hence drivers, exist for every characteristics. -/
+/-- Companion statement: independent drivers indexed by `𝕌` exist for every characteristics. -/
 theorem existsCellDriving : ExistsCellDriving := by
   sorry
 
