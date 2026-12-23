@@ -61,11 +61,11 @@ project:
     n + 1 equals E[X_v(0)^{omega+}; Gamma]), and every marked driver (eta+, N+),
     eta+ a Levy process with exponent kappa(omega+ + .) and N+ the number of its
     jumps coming from the image of the negative jumps of the cells by
-    y -> log(1 - e^y): (i) the tagged cell and its generation (X^(t), n_t),
+    y -> log(1 - e^y): (i) the tagged cell and its generation (X_hat(t), n_t),
     t < b_L, have the law of (Y+(t), N+(tau+_t)), t < I+, where Y+ is the Lamperti
     transform of index alpha of eta+; (ii) for every finite set of labels (n, j),
     all measurable functions G >= 0 of the tagged path and H_l >= 0 of the side
-    growth-fragmentations X^_l, E[G prod H_l(X^_l)] = E[G prod E_{x_l}[H_l]], x_l
+    growth-fragmentations X_hat_l, E[G prod H_l(X_hat_l)] = E[G prod E_{x_l}[H_l]], x_l
     being the absolute size of the jump of label l of the tagged cell and E_x the
     mean for the growth-fragmentation started from x. Conditional form
     (theorem4_2_conditional), under the same P: x_l = J_l(tagged path) almost
@@ -94,21 +94,21 @@ project:
     its killing rate is 15 F(4) - 6 F(5) - 10 F(3). Finally (d) a unique pair
     (c_L, w) with w >= 0 exists if and only if a unique w >= 0 passes these
     tests.
-    Proposition 5.2: let beta^ > 0, gamma and gamma^ in (0, 1), and c unkilled
+    Proposition 5.2: let beta_hat > 0, gamma and gamma_hat in (0, 1), and c unkilled
     characteristics with Psi(z) = -Gamma(gamma - z)/Gamma(-z) *
-    Gamma(beta^ + gamma^ + z)/Gamma(beta^ + z) for z in (0, gamma); put
-    theta = gamma + gamma^ and rho = gamma/theta. (i) Some w >= 0 has
-    characteristics c_L as in Theorem 5.1(a) if and only if beta^ = 1 and
-    gamma^ <= 1/2. (ii) Then every such pair has w = 1 + theta + gamma^ and
-    killing rate 2 cos(pi gamma^) Gamma(2 theta)/Gamma(theta), which vanishes if
-    and only if gamma^ = 1/2, and then kappa_L = kappa_theta on
+    Gamma(beta_hat + gamma_hat + z)/Gamma(beta_hat + z) for z in (0, gamma); put
+    theta = gamma + gamma_hat and rho = gamma/theta. (i) Some w >= 0 has
+    characteristics c_L as in Theorem 5.1(a) if and only if beta_hat = 1 and
+    gamma_hat <= 1/2. (ii) Then every such pair has w = 1 + theta + gamma_hat and
+    killing rate 2 cos(pi gamma_hat) Gamma(2 theta)/Gamma(theta), which vanishes if
+    and only if gamma_hat = 1/2, and then kappa_L = kappa_theta on
     (theta, 2 theta + 1), where kappa_theta(q) = cos(pi(q - theta))/pi *
     Gamma(q - theta) Gamma(1 + 2 theta - q). (iii) Then, for some time constant
     C > 0 and every strictly theta-stable process X with positivity parameter
     rho and characteristic exponent C |l|^theta exp(i pi theta (1/2 - rho)
     sgn l), the Lamperti process of c with index theta (alpha = -theta) started
     from any x > 0 has the finite-dimensional laws of the h-transform,
-    h(y) = y^{gamma^}, of x + X killed when it leaves (0, infinity): X
+    h(y) = y^{gamma_hat}, of x + X killed when it leaves (0, infinity): X
     conditioned to stay positive. (iv) For every theta in (1/2, 3/2] there are
     unkilled characteristics c_L with Levy measure carried by
     [-log 2, infinity) and kappa_L = kappa_theta on (theta, 2 theta + 1), with
