@@ -60,8 +60,8 @@ in the two Palomar entries.
 | Maps | Theorem 6.8 | [`theorem6_8`](GrowthFragmentationMartingales/Statements/Section6.lean) | slicing at heights: $\ell^{-1}\mathbf L(\ell^{\theta-1}t)\to\mathbf X^{(1-\theta)}_\theta(2\mathsf c_{\mathbf q}t/\mathsf a_{\mathbf q})$, $1<\theta<3/2$, under three laws |
 
 The other numbered results, also proved, are Lemmas 2.1, 2.3, 3.2, 3.4, 3.6 and 4.3, Corollaries 4.4
-and 4.5, and Propositions 2.2, 4.1, 4.6, 6.1, 6.3 and 6.4. The 14 companion statements show that the hypotheses can be met, from cell
-systems to infinite Boltzmann maps. The [report](FORMALIZATION_REPORT.md#result-correspondence)
+and 4.5, and Propositions 2.2, 4.1, 4.6, 6.1, 6.3 and 6.4. The 14 companion statements show that the objects in the
+hypotheses exist, from the independent drivers of cell systems to infinite Boltzmann maps. The [report](FORMALIZATION_REPORT.md#result-correspondence)
 lists all 38 theorems, and the conditional forms of Theorems 4.2 and 4.7
 (`theorem4_2_conditional` and `theorem4_7_conditional`, in
 [Conditional.lean](GrowthFragmentationMartingales/Conditional.lean)), which state the independence of
