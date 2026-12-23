@@ -60,7 +60,8 @@ noncomputable def pathFiltration {Ω : Type*} (X : Ω → Path) (t : ℝ≥0) : 
 
 /-! ## Companion statements: existence -/
 
-/-- Cell systems exist: every characteristics `c` has independent drivers indexed by `𝕌`. -/
+/-- Independent drivers exist: every characteristics `c` has independent drivers indexed by `𝕌`.
+Nothing is claimed on the ranking of the negative jumps of the cells built from them. -/
 def ExistsCellDriving : Prop :=
   ∀ c : Characteristics, ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω)
     (ξ : Ω → Ulam → Path) (ζ : Ω → Ulam → ℝ≥0∞), IsCellDriving c ξ ζ μ

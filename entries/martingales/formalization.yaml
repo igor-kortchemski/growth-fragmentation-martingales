@@ -383,7 +383,7 @@ review:
     (comparison, axioms, leanchecker and NanoDa) passed on 22 December 2026, and
     so did CI and the full Palomar preflight of this entry on commit 7fe69d5 the
     same day (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51066295633);
-    later commits change documentation, metadata and Challenge docstrings only.
+    later commits change documentation, metadata and docstrings only.
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:

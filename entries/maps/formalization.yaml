@@ -287,7 +287,7 @@ review:
     comparator/maps.json (comparison, axioms, leanchecker and NanoDa) passed on
     22 December 2026; CI and the full Palomar preflight of this entry passed on
     commit 940dcc7 on 22 December 2026 (https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021197296);
-    later commits change documentation, metadata and Challenge docstrings only.
+    later commits change documentation, metadata and docstrings only.
 alignment:
   namespace: GrowthFragmentationMartingales
   statements:

@@ -379,7 +379,7 @@ A to F were made on the six-entry interface.
   [CI](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51066257457) passed, with the axioms of the 40 theorems, and so did
   the full Palomar [preflight](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51066295633) of
   Martingales: status `pass`, stage `complete`, with the same single warning as below. Later commits
-  change documentation, metadata and Challenge docstrings only. The CI and Palomar preflight results below are those of
+  change documentation, metadata and docstrings only. The CI and Palomar preflight results below are those of
   commit `940dcc7`, where Martingales had 17 statements.
 - **CI, two entries:** the [CI workflow](https://github.com/igor-kortchemski/growth-fragmentation-martingales/actions/runs/51021180306) passed on commit `940dcc7` on
   22 December 2026.
