@@ -21,7 +21,8 @@ Section 4 of the paper.
 * The tagged cell `𝒳̂(t)` and its generation `n_t`, before `b_𝓛`, as a path in `ℝ × ℕ`, with the
   value `(0, 0)` from `b_𝓛` on.
 * `IsMarkedDriver`: the Lévy process `η` with exponent `Φ(q) = κ(q + ω)` together with the counting
-  process `N` of its marked negative jumps, those coming from `Λ̃` (Poisson of rate `-Ψ(ω)`).
+  process `N` of its marked jumps with intensity measure `e^{ω y} Λ̃(dy)`. At a root `ω` of `κ`,
+  `N` is a Poisson process of rate `daughterIntegral ω = -Ψ(ω)`.
 * The labels `(n, j)` of the negative jumps of the tagged cell and the side families
   `𝐗̂_{n,j}`, in the corrected form (decision P7): at a jump of the tagged cell that does not change
   its generation, the subtree of the new daughter; at the jump where the generation increases from
@@ -144,16 +145,19 @@ noncomputable def labelJumpSize (ℓ : ℕ → ℕ) (n j : ℕ) : ℝ :=
 
 /-! ## The spine -/
 
-/-- `∫_{(-∞, 0)} (1 - e^y)^p Λ(dy)`: for `p = q + ω` this is the rate `∫ e^{(q + ω) y} Λ̃(dy)` of
-the marked jumps of `η`, weighted by `e^{q y}`. -/
+/-- Let `Λ̃` be the image of `Λ` restricted to negative jumps under `x ↦ y = log(1 - e^x)`.
+Then `daughterIntegral p = ∫_{x < 0} (1 - e^x)^p Λ(dx) = ∫ e^{p y} Λ̃(dy)`.
+For a root `ω` of `κ`, the marked jumps have intensity measure `M_ω(dy) = e^{ω y} Λ̃(dy)`.
+Its Laplace transform at `q ≥ 0` is `daughterIntegral (q + ω) = ∫ e^{q y} M_ω(dy)`.
+At `q = 0` this gives the rate of the counting process `N`, namely `daughterIntegral ω`. -/
 noncomputable def Characteristics.daughterIntegral (c : Characteristics) (p : ℝ) : ℝ≥0∞ :=
   ∫⁻ y in Iio 0, ENNReal.ofReal ((1 - Real.exp y) ^ p) ∂c.levy
 
-/-- `(η, N)` is the Lévy process `η` with Laplace exponent `Φ(q) = κ(q + ω)` together with the
-number `N(t)` of its marked jumps up to time `t`, the jumps coming from the image `Λ̃` of the
-negative jumps of the cells: the pair has independent increments, and for `s ≤ t`, `q ≥ 0` with
-`κ(q + ω) < ∞` and `z ∈ [0, 1]`,
-`E[e^{q (η(t) - η(s))} z^{N(t) - N(s)}] = exp((t - s)(Φ(q) + (z - 1) ∫_{y < 0} (1 - e^y)^{q + ω} Λ(dy)))`.
+/-- For a root `ω` of `κ`, the Lévy process `η` has Laplace exponent `Φ(q) = κ(q + ω)` and
+`N(t)` counts its marked jumps up to time `t`. Their intensity measure is `e^{ω y} Λ̃(dy)`,
+where `Λ̃` is the image of `Λ` restricted to `x < 0` under `x ↦ y = log(1 - e^x)`.
+The pair has independent increments. For `s ≤ t`, `q ≥ 0` with `κ(q + ω) < ∞` and `z ∈ [0, 1]`,
+`E[e^{q (η(t) - η(s))} z^{N(t) - N(s)}] = exp((t - s)(Φ(q) + (z - 1) ∫ e^{q y} e^{ω y} Λ̃(dy)))`.
 -/
 structure IsMarkedDriver (c : Characteristics) (ω : ℝ) {Ω : Type*} [MeasurableSpace Ω]
     (η : Ω → Path) (N : Ω → ℝ≥0 → ℕ) (ν : Measure Ω) : Prop where

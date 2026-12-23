@@ -4,14 +4,13 @@ version: "v0.4"
 project:
   name: "Martingales in self-similar growth-fragmentations and their connections with random planar maps"
   description: >-
-    Lean 4 formalization of the paper of the same title by Jean Bertoin, Timothy
-    Budd, Nicolas Curien and Igor Kortchemski (Probab. Theory Related Fields 172
-    (2018), no. 3), which proves all 24 numbered results of the paper,
-    using pinned Lean dependencies, with 14 companion statements and the conditional forms of
-    Theorems 4.2 and 4.7. This entry, one of two, compares the results on growth-fragmentations, their martingales and the
-    stable family: Theorems 3.3, 3.7, 4.2, 4.7 and 5.1, Corollaries 3.5 and 6.7
-    and Proposition 5.2, with the two conditional forms and nine companion
-    statements. The other entry, Maps,
+    Lean 4 formalization of all 24 numbered results of the paper by Jean Bertoin,
+    Timothy Budd, Nicolas Curien and Igor Kortchemski (Probab. Theory Related
+    Fields 172 (2018), no. 3), with pinned Lean dependencies, 14 companion
+    statements and conditional forms of Theorems 4.2 and 4.7. This entry compares
+    the results on growth-fragmentations, their martingales and the stable family:
+    Theorems 3.3, 3.7, 4.2, 4.7 and 5.1, Corollaries 3.5 and 6.7 and Proposition
+    5.2, with both conditional forms and nine companion statements. The Maps entry
     compares the scaling limits of random planar maps.
     Setting: characteristics (sigma^2, b, Lambda, k) of a possibly killed Levy
     process, with Lambda{0} = 0, the integral of min(1, y^2) finite and the
@@ -55,13 +54,14 @@ project:
     t is A(leaves born at or before t) + M-(t); (ii) if alpha >= 0, A(leaves born
     at a finite time) = 0 almost surely, sup over t of E[M-(t)^p] is finite for
     0 < p < omega+/omega-, and M-(t) tends to M-(inf) almost surely.
-    Theorem 4.2: for every alpha, every cell system started from 1, every law P
-    on pairs (cell system, leaf) that is the tilted law P^+_1 (P of an event Gamma
+    Theorem 4.2. Fix any alpha, any cell system started from 1 and any tilted
+    law P = P^+_1 on pairs (cell system, leaf) (P of an event Gamma
     of the first n generations with the leaf descending from v at generation
-    n + 1 equals E[X_v(0)^{omega+}; Gamma]), and every marked driver (eta+, N+),
-    eta+ a Levy process with exponent kappa(omega+ + .) and N+ the number of its
-    jumps coming from the image of the negative jumps of the cells by
-    y -> log(1 - e^y): (i) the tagged cell and its generation (X_hat(t), n_t),
+    n + 1 equals E[X_v(0)^{omega+}; Gamma]). Take any marked driver (eta+, N+)
+    with eta+ a Levy process of exponent kappa(omega+ + .) and N+ counting marked jumps with
+    intensity measure e^{(omega+) y} Lambda_tilde(dy), where Lambda_tilde is the
+    image of Lambda on x < 0 under x -> y = log(1 - e^x).
+    (i) The tagged cell and its generation (X_hat(t), n_t),
     t < b_L, have the law of (Y+(t), N+(tau+_t)), t < I+, where Y+ is the Lamperti
     transform of index alpha of eta+; (ii) for every finite set of labels (n, j),
     all measurable functions G >= 0 of the tagged path and H_l >= 0 of the side
@@ -76,10 +76,11 @@ project:
     the continuation of u after the jump with the subtrees of the daughters of u
     born later; at another jump it is the daughter born and her descendants.
     Within a generation, only the negative jumps of the tagged cell, where a
-    daughter is born, are labelled, ranked by decreasing size, then time. Theorem 4.7: the same under Cramer's hypothesis, for the law
+    daughter is born, are labelled, ranked by decreasing size, then time.
+    Theorem 4.7 gives the same conclusions under Cramer's hypothesis for the law
     P^-_1 that tags a leaf according to an intrinsic area measure A (P of
-    Gamma x B equals E[A(B); Gamma]) and a marked driver with exponent
-    kappa(omega- + .), with its conditional form (theorem4_7_conditional).
+    Gamma x B equals E[A(B); Gamma]) and a marked driver as above with omega-
+    replacing omega+, including the conditional form (theorem4_7_conditional).
     Theorem 5.1: let Phi = Psi for characteristics c, and r > 0 with the integral
     over y > 1 of e^{ry} Lambda(dy) finite. For every w >= 0: (a) characteristics
     c_L with Levy measure carried by [-log 2, infinity) and
@@ -321,15 +322,14 @@ fidelity:
     later daughters. Their second clause is an identity between means that
     involve the sizes of the jumps; theorem4_2_conditional and
     theorem4_7_conditional add that these sizes are measurable functions of the
-    tagged path, which gives the printed conditional independence. (4) Theorem 5.1 is stated for each shift w, with the Levy
-    measure of the representation carried by [-log 2, infinity) and half the
-    mass of e^{-wy} Lambda(dy) at -log 2 (the printed statement misses equal
-    splits), with the analytic test asked from a germ (w, w + r) and extended to
-    (min(w, 2), infinity) (the printed finiteness on [1, w + 1] can fail), and
-    with the printed "unique quintuple iff unique w" as its last clause; two
-    examples recorded by the reviews show that both printed implications fail,
-    and so does Phi(q) = -q: every w >= 0 passes the symmetry test, but only
-    w = 0 has a representation, so the printed (i) holds and (ii) does not.
+    tagged path, which gives the printed conditional independence.
+    (4) Theorem 5.1 is stated for each shift w. The Levy measure of the
+    representation is carried by [-log 2, infinity) with half the mass of
+    e^{-wy} Lambda(dy) at -log 2 to account for equal splits. The analytic
+    continuation starts from (w, w + r) and extends to (min(w, 2), infinity)
+    because the printed finiteness on [1, w + 1] can fail. The final equivalence
+    concerns uniqueness among shifts satisfying symmetry, analytic continuation
+    and the inequality for the killing rate. Symmetry alone need not determine w.
     (5) Proposition 5.2: its hypergeometric exponent has a pole at gamma < 1, so
     the moment hypothesis of the printed Theorem 5.1 fails; Lean states it under
     the cut-off convention, reads "the assertions of Theorem 5.1 are satisfied"

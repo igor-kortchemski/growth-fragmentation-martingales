@@ -18,7 +18,8 @@ namespace GrowthFragmentationMartingales.N13
 
 open N2Shift
 
-/-- The images of the negative jumps of the mother weighted by the daughter's relative size. -/
+/-- The image of the mother's negative jumps under `jumpMap`, weighted by `e^{w z}` in the
+image coordinate `z` (the daughter's relative size raised to the power `w`). -/
 noncomputable def daughterLevy (c : Characteristics) (w : ℝ) : Measure ℝ :=
   ((c.levy.restrict (Iio 0)).map jumpMap).withDensity
     (fun z => ENNReal.ofReal (Real.exp (w * z)))

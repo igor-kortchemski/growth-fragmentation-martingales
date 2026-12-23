@@ -515,17 +515,19 @@ noncomputable def labelJumpSize (ℓ : ℕ → ℕ) (n j : ℕ) : ℝ :=
   | none => 0
   | some k => taggedJumpSize α x y ζ ℓ n k
 
-/-- `∫_{(-∞, 0)} (1 - e^y)^p Λ(dy) = ∫ e^{p y} Λ̃(dy)`, with `Λ̃` the image of `𝟙_{y < 0} Λ` by
-`y ↦ ln(1 - e^y)`: for `p = q + ω` this is the rate of the marked jumps of `η`. -/
+/-- Let `Λ̃` be the image of `Λ` restricted to negative jumps under `x ↦ y = log(1 - e^x)`.
+Then `daughterIntegral p = ∫_{x < 0} (1 - e^x)^p Λ(dx) = ∫ e^{p y} Λ̃(dy)`.
+For a root `ω` of `κ`, the marked jumps have intensity measure `M_ω(dy) = e^{ω y} Λ̃(dy)`.
+Its Laplace transform at `q ≥ 0` is `daughterIntegral (q + ω) = ∫ e^{q y} M_ω(dy)`.
+At `q = 0` this gives the rate of the counting process `N`, namely `daughterIntegral ω`. -/
 noncomputable def Characteristics.daughterIntegral (c : Characteristics) (p : ℝ) : ℝ≥0∞ :=
   ∫⁻ y in Iio 0, ENNReal.ofReal ((1 - Real.exp y) ^ p) ∂c.levy
 
-/-- `(η, N)` is the Lévy process `η` with Laplace exponent `Φ(q) = κ(q + ω)` together with the
-number `N(t)` of its marked jumps up to time `t`, the jumps coming from the image `Λ̃` of the
-negative jumps of the cells (`∫_{y < 0} (1 - e^y)^p Λ(dy) = ∫ e^{p y} Λ̃(dy)`, `Λ̃` the image of
-`𝟙_{y < 0} Λ` by `y ↦ ln(1 - e^y)`): the pair has independent increments, and for `s ≤ t`, `q ≥ 0` with
-`κ(q + ω) < ∞` and `z ∈ [0, 1]`,
-`E[e^{q (η(t) - η(s))} z^{N(t) - N(s)}] = exp((t - s)(Φ(q) + (z - 1) ∫_{y < 0} (1 - e^y)^{q + ω} Λ(dy)))`.
+/-- For a root `ω` of `κ`, the Lévy process `η` has Laplace exponent `Φ(q) = κ(q + ω)` and
+`N(t)` counts its marked jumps up to time `t`. Their intensity measure is `e^{ω y} Λ̃(dy)`,
+where `Λ̃` is the image of `Λ` restricted to `x < 0` under `x ↦ y = log(1 - e^x)`.
+The pair has independent increments. For `s ≤ t`, `q ≥ 0` with `κ(q + ω) < ∞` and `z ∈ [0, 1]`,
+`E[e^{q (η(t) - η(s))} z^{N(t) - N(s)}] = exp((t - s)(Φ(q) + (z - 1) ∫ e^{q y} e^{ω y} Λ̃(dy)))`.
 -/
 structure IsMarkedDriver (c : Characteristics) (ω : ℝ) {Ω : Type*} [MeasurableSpace Ω]
     (η : Ω → Path) (N : Ω → ℝ≥0 → ℕ) (ν : Measure Ω) : Prop where

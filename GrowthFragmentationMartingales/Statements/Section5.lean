@@ -16,13 +16,14 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 Theorem 5.1 (`thm:kappaphi`) and Proposition 5.2 (`prop:hyper`), in the corrected forms of the
 provisional decisions P5 and P6 of the plan.
 
-* Theorem 5.1 is stated for each fixed shift `w ≥ 0`: a locally largest representation
-  `Φ(q) = κ_L(w + q)` (`Λ_L` carried by `[-log 2, ∞)`) exists iff the symmetry test and the
-  analytic test hold; it is then unique and explicit. The Lévy measure of the representation has
-  **half** the mass of `e^{-wy} Λ(dy)` at `-log 2` (the printed statement misses equal splits), and
-  the analytic continuation is only required from a positive-width germ `(w, w + r)`, `r` any
-  exponential moment of `Λ` (the cut-off convention). The printed "unique quintuple iff unique
-  `w`" is the last clause.
+* For each fixed shift `w ≥ 0`, Theorem 5.1 gives three conditions for a locally largest
+  representation `Φ(q) = κ_L(w + q)` with `Λ_L` carried by `[-log 2, ∞)`. They are symmetry,
+  analytic continuation to `(min(w, 2), ∞)` from the germ `(w, w + r)`, and the inequality
+  `15F(4) - 6F(5) - 10F(3) ≥ 0` for the continuation `F`. Here `r` is any positive exponential
+  moment of `Λ` (the cut-off convention). These conditions are necessary and sufficient.
+  The representation is then unique and assigns **half** the mass of `e^{-wy} Λ(dy)` at
+  `-log 2` to equal splits. The last clause tests uniqueness of the shift among those
+  satisfying all three conditions.
 * Proposition 5.2 assumes `Φ⁺` hypergeometric on its moment domain `(0, γ)`; the identification
   with stable processes conditioned to stay positive (resp. to die continuously at `0`) is stated
   through the `h`-transform of the killed stable process, with the normalization of the stable

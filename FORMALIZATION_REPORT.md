@@ -149,24 +149,34 @@ case the corrected statement is proved in Lean.
    and $\eta^+$ non-lattice, and `existsEntranceLaw` proves that such a process exists. Why: the reviews
    found that for a lattice $\eta^+$ the laws $Q^+_x$ have no weak limit. Corollaries 4.4 and 4.5
    keep their printed hypotheses: without positive jumps, the spine is not lattice.
-6. **(C6) Theorem 5.1.** Printed: (i) a unique quintuple with $\Lambda_L$ on $(-\ln2,\infty)$ is
-   equivalent to (ii) a unique $w$ passing the symmetry test, $f$ finite on $[1,w+1]$ with an
-   analytic continuation to $[1,\infty)$, and $15f(4)\ge6f(5)+10f(3)$. Lean, for each $w\ge0$: a
+6. **(C6) Theorem 5.1.** The printed statement equates (i) uniqueness of a quintuple with
+   $\Lambda_L$ on $(-\ln2,\infty)$ and (ii) uniqueness of $w$ in the symmetry condition, followed
+   by finiteness of $f$ on $[1,w+1]$, analytic continuation to $[1,\infty)$ and the inequality
+   $15f(4)\ge6f(5)+10f(3)$. In Lean, for each $w\ge0$, a
    representation $\Phi(q)=\kappa_L(w+q)$, $q\ge0$, with $\Lambda_L$ carried by $[-\log2,\infty)$,
    exists if and only if the symmetry test holds and $f$, on $(w,w+r)$ for any $r>0$ with
    $\int_{y>1}e^{ry}\Lambda(dy)<\infty$, extends to a real-analytic $F$ on $(\min(w,2),\infty)$ with
    $15F(4)-6F(5)-10F(3)\ge0$. It is then unique, with Gaussian coefficient $s^2$, Lévy measure
    $e^{-wy}\Lambda(dy)$ on $(-\log2,\infty)$ and **half** the mass of $e^{-wy}\Lambda(dy)$ at
    $-\log2$, and killing rate $15F(4)-6F(5)-10F(3)$. A unique pair (representation, shift) exists
-   if and only if a unique shift passes the tests. Why: the reviews recorded two examples, one
-   against each implication. A Lévy measure charging equal splits
-   ($\nu=\frac13\delta_{1/3}+\frac23\delta_{2/3}+\frac12\delta_{1/2}$, $w=1$) passes the tests of
-   (ii), but no representation with $\Lambda_L$ on the open interval $(-\ln2,\infty)$ exists. A
-   representation at $w=3$ whose Lévy measure has density $(1-x)^{-1-\delta}$, $1<\delta<2$, in
-   the variable $x=e^y$, satisfies (i) while $f(1)=\infty$. A simpler example against (i) $\Rightarrow$ (ii) is
-   $\Phi(q)=-q$, with $\Lambda=0$: every $w\ge0$ passes the symmetry test, while a representation
-   at $w$ would have killing rate $-w$, so only $w=0$ has one, and it is unique. The cut-off convention (F1) replaces the
-   hypothesis $\int_{y>1}e^y\Lambda(dy)<\infty$.
+   if and only if exactly one shift satisfies all three conditions.
+
+   Two examples explain the changes to the support and finiteness conditions. For equal
+   splits, take $S=\{1/3,2/3,1/2\}$ and $\Phi(q)=\sum_{x\in S}x(x^q-1)$. The image measure
+   $\nu=\sum_{x\in S}x\delta_x$ gives symmetry only at $w=1$. Then
+   $f(q)=\sum_{x\in S}x^q-3/2$ satisfies the inequality with equality, but the atom at
+   $1/2$ rules out a representation on the open interval $(-\ln2,\infty)$.
+
+   For finiteness, take $\Lambda_L$ with density $(1-x)^{-1-\delta}$ on $1/2<x<1$ in
+   the variable $x=e^y$, with $1<\delta<2$. Choose the drift so that $\kappa_L(3)=0$
+   and set $\Phi(q)=\kappa_L(3+q)$. Symmetry forces $w=3$, but $f(1)=\infty$ because
+   the daughter term contains $\int_{1/2}^1(1-x)^{-\delta}\,dx$.
+
+   Symmetry alone need not determine the shift. For $\Phi(q)=-q$ with $\Lambda=0$, every
+   $w\ge0$ passes the symmetry test. The continuation is $F(q)=w-q$, so
+   $15F(4)-6F(5)-10F(3)=-w$. Thus $w=0$ is both the only nonnegative shift passing all
+   three conditions and the only one admitting a representation.
+   The cut-off convention (F1) replaces the hypothesis $\int_{y>1}e^y\Lambda(dy)<\infty$.
 7. **(C7) Proposition 5.2.** Printed: for $\Phi^+$ of the printed hypergeometric form, "the
    assertions of Theorem 5.1 are satisfied" iff $\hat\beta=1$ and $\hat\gamma\in(0,1/2]$, with the
    stable identification and the cumulant $\kappa_\theta$. Why: $\Phi^+$ has a pole at $\gamma<1$,
@@ -230,10 +240,10 @@ These are conventions fixed by the formalization, not corrections.
   finite-dimensional laws with bounded measurable functions that are Lipschitz for the $\ell^q$
   distance, and $\asymp$ in Corollary 4.5 is a two-sided bound for large $t$. In Lemma 3.4(ii) a
   transition kernel is a measurable sub-Markovian semigroup on $(0,\infty)$ started at Dirac masses.
-- **(F4) Section 5.** Theorem 5.1 is stated for each fixed shift, its last clause being the printed
-  equivalence. Stable processes are normalized up to a time constant, and "conditioned to stay
-  positive" or "to die continuously at 0" is stated through the $h$-transform of the killed stable
-  process. $\kappa_\theta(q)=\frac{\cos(\pi(q-\theta))}{\pi}\Gamma(q-\theta)\Gamma(1+2\theta-q)$
+- **(F4) Section 5.** The last clause of Theorem 5.1 relates uniqueness of the pair to uniqueness
+  of the shift under the corrected conditions. Stable processes are normalized up to a time
+  constant. The $h$-transform of the killed stable process gives the process conditioned to stay
+  positive or to die continuously at 0. $\kappa_\theta(q)=\frac{\cos(\pi(q-\theta))}{\pi}\Gamma(q-\theta)\Gamma(1+2\theta-q)$
   on $(\theta,2\theta+1)$, the printed formula after the reflection formula. The Eve cell of the
   growth-fragmentation with cumulant $\kappa_\theta$ is specified by its cumulant
   (`IsKappaThetaCell`); the paper's integral for $\Psi_\theta$ is read in compensated form, since
